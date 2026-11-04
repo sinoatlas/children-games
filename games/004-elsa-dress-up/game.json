@@ -1,0 +1,60 @@
+{
+  "id": "004-elsa-dress-up",
+  "title": "艾莎的冰雪衣橱",
+  "version": "1.0.0",
+  "type": "web",
+  "created_at": "2026-11-05",
+  "audience": "3岁女孩，家长可协助打开网页和保存图片",
+  "duration": "自由搭配，随时暂停或结束",
+  "themes": ["换装", "审美创作", "冰雪公主"],
+  "status": "家庭网页初版，未实际家庭试玩",
+  "files": {
+    "web_entry": "src/index.html",
+    "wardrobe": "src/catalog.mjs",
+    "rulebook": "printable/家长操作说明.pdf",
+    "rules_source": "editable/操作说明.md",
+    "sources": "references/资料来源.md",
+    "asset_layout": "references/asset-layout.json"
+  },
+  "pdf_pages": {"rulebook": 1},
+  "printing": {"required": false, "optional_guide_pages": [1]},
+  "first_session_material_pages": [],
+  "web": {
+    "url": "https://youyoustar.cn/prince/",
+    "orientation": "landscape-preferred",
+    "category_count": 13,
+    "item_count": 80,
+    "character_item_count": 74,
+    "background_count": 6,
+    "preset_count": 6,
+    "favorite_limit": 12,
+    "undo_limit": 30,
+    "save_scope": "same-device-same-browser",
+    "export_format": "PNG",
+    "category_counts": {
+      "hair": 8,
+      "headwear": 8,
+      "top": 6,
+      "dress": 10,
+      "skirt": 6,
+      "outer": 6,
+      "gloves": 4,
+      "necklace": 6,
+      "bag": 4,
+      "wand": 6,
+      "shoes": 6,
+      "pants": 4,
+      "background": 6
+    }
+  },
+  "assets": [
+    "assets/mother.png",
+    "assets/backgrounds-atlas.png",
+    "assets/jewelry-atlas.png",
+    "assets/props-atlas.png",
+    "assets/dresses-atlas.png",
+    "assets/separates-atlas.png",
+    "assets/outer-atlas.png",
+    "assets/hair-atlas.png"
+  ]
+}

@@ -1,10 +1,17 @@
-"""Validate catalog links, PDFs, card IDs, packages and optional file hashes."""
+"""Validate paper/web games, complete download packages and file hashes."""
 from pathlib import Path
 from zipfile import ZipFile
-import json,re,hashlib,sys
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import subprocess
 from pypdf import PdfReader
 
 ROOT=Path(__file__).resolve().parents[1]
+EXCLUDED_DIRECTORIES={'.git','__pycache__','.cache','.pytest_cache','cache','tmp','temp','node_modules','.venv','venv'}
+EXCLUDED_FILES={'.DS_Store','Thumbs.db'}
 
 def require(condition,message):
     if not condition:raise SystemExit(message)
@@ -14,9 +21,107 @@ def inside(relative):
     require(path.is_relative_to(ROOT),'Path outside repository: '+str(relative))
     return path
 
+def game_file(game,relative):
+    path=(game/relative).resolve()
+    require(path.is_relative_to(game),'Invalid file path: '+str(relative))
+    return path
+
+def delivery_files(directory):
+    """Files intended for a kit; build previews and caches are never deliverables."""
+    return [p for p in sorted(directory.rglob('*')) if p.is_file()
+            and not any(part in EXCLUDED_DIRECTORIES for part in p.relative_to(directory).parts[:-1])
+            and p.name not in EXCLUDED_FILES and p.suffix not in {'.pyc','.pyo'}]
+
+def pdf_pages(game,meta,kinds):
+    total=0
+    for kind in kinds:
+        pages=PdfReader(game/meta['files'][kind]).pages
+        require(len(pages)==meta['pdf_pages'][kind],'PDF page mismatch: '+meta['id']+' '+kind)
+        require(all(p.extract_text() for p in pages),'PDF lacks expected text: '+meta['id'])
+        total+=len(pages)
+    return total
+
+def check_web(game,meta):
+    gid=meta['id']
+    for key in ['web_entry','wardrobe','asset_layout']:
+        require(key in meta['files'],'Missing web metadata field: '+key)
+    require('web' in meta,'Missing web metadata: '+gid)
+    entry=game_file(game,meta['files']['web_entry'])
+    require('<html' in entry.read_text(encoding='utf-8').lower(),'Invalid web entry: '+gid)
+    node=shutil.which('node')
+    require(node is not None,'Node.js is required to validate a web wardrobe')
+    exporter=('const m=await import(process.argv[1]);'
+              'process.stdout.write(JSON.stringify({categories:m.categories,items:m.items}));')
+    try:
+        result=subprocess.run([node,'--input-type=module','-e',exporter,
+                               game_file(game,meta['files']['wardrobe']).as_uri()],
+                              capture_output=True,text=True,encoding='utf-8',timeout=20)
+    except subprocess.TimeoutExpired:
+        raise SystemExit('Web wardrobe import timed out: '+gid)
+    require(result.returncode==0,'Cannot read web wardrobe: '+gid+' '+result.stderr.strip())
+    try:
+        wardrobe=json.loads(result.stdout)
+    except json.JSONDecodeError:
+        raise SystemExit('Invalid web wardrobe exports: '+gid)
+    categories=wardrobe.get('categories');items=wardrobe.get('items')
+    require(isinstance(categories,list) and isinstance(items,list),'Invalid web wardrobe exports: '+gid)
+    category_ids=[c['id'] for c in categories]
+    require(len(category_ids)==len(set(category_ids)),'Duplicate web category IDs: '+gid)
+    item_ids=[item['id'] for item in items]
+    require(len(item_ids)==len(set(item_ids)),'Duplicate web item IDs: '+gid)
+    counts=dict.fromkeys(category_ids,0)
+    declared_assets=set(meta.get('assets',[]))
+    require(declared_assets,'Missing web assets: '+gid)
+    require(len(declared_assets)==len(meta['assets']),'Duplicate web asset paths: '+gid)
+    for item in items:
+        require(item['category'] in counts,'Unknown web item category: '+gid+' '+item['id'])
+        counts[item['category']]+=1
+        require(isinstance(item.get('parts'),list) and item['parts'],'Missing web item parts: '+gid+' '+item['id'])
+        for part in item['parts']:
+            asset=part.get('asset')
+            require(isinstance(asset,str) and asset,'Missing web item asset: '+gid+' '+item['id'])
+            relative='assets/'+asset
+            require(relative in declared_assets,'Undeclared web asset: '+gid+' '+relative)
+            require(game_file(game,relative).is_file(),'Missing asset: '+relative)
+    stats=meta['web']
+    require(len(categories)==stats['category_count'],'Web category count mismatch: '+gid)
+    require(len(items)==stats['item_count'],'Web item count mismatch: '+gid)
+    require(counts==stats['category_counts'],'Web category counts mismatch: '+gid)
+    backgrounds=counts.get('background',0)
+    require(backgrounds==stats['background_count'],'Web background count mismatch: '+gid)
+    require(len(items)-backgrounds==stats['character_item_count'],'Web character item count mismatch: '+gid)
+    layout=json.loads(game_file(game,meta['files']['asset_layout']).read_text(encoding='utf-8'))
+    layout_assets=layout.get('assets',[])
+    layout_paths=[asset['file'] for asset in layout_assets]
+    require(len(layout_paths)==len(set(layout_paths)) and set(layout_paths)==declared_assets,
+            'Asset layout files mismatch: '+gid)
+    layout_categories=layout.get('categories',[])
+    layout_counts={category['id']:category['count'] for category in layout_categories}
+    require(len(layout_categories)==len(layout_counts) and layout_counts==counts,
+            'Asset layout category counts mismatch: '+gid)
+    require(layout.get('item_count')==len(items),'Asset layout item count mismatch: '+gid)
+    canvas=layout.get('canvas',{})
+    require(all(isinstance(canvas.get(dimension),int) and canvas[dimension]>0 for dimension in ['width','height']),
+            'Invalid asset layout canvas: '+gid)
+    for asset in layout_assets:
+        path=game_file(game,asset['file'])
+        require(path.is_file(),'Missing asset: '+asset['file'])
+        if 'sha256' in asset:
+            require(hashlib.sha256(path.read_bytes()).hexdigest()==asset['sha256'],
+                    'Asset layout hash mismatch: '+gid+' '+asset['file'])
+    return pdf_pages(game,meta,meta.get('pdf_pages',{}))
+
+def check_complete_zip(z,game,gid):
+    local={gid+'/'+p.relative_to(game).as_posix():p for p in delivery_files(game)}
+    names=[entry.filename for entry in z.infolist() if not entry.is_dir()]
+    require(len(names)==len(set(names)),'Duplicate ZIP entries: '+gid)
+    require(set(names)==set(local),'ZIP file list mismatch: '+gid)
+    for name,path in local.items():
+        require(z.read(name)==path.read_bytes(),'Stale ZIP content: '+gid+' '+path.relative_to(game).as_posix())
+
 def check():
     index=json.loads((ROOT/'catalog.json').read_text(encoding='utf-8'))
-    seen=set();total_pages=0;total_cards=0
+    seen=set();total_pages=0;total_cards=0;web_games=0
     for entry in index['games']:
         gid=entry['id'];require(gid not in seen,'Duplicate game ID: '+gid);seen.add(gid)
         require(re.fullmatch(r'\d{3}-[a-z0-9-]+',gid) is not None,'Invalid game ID: '+gid)
@@ -24,21 +129,24 @@ def check():
         meta=json.loads((game/'game.json').read_text(encoding='utf-8'))
         require(meta['id']==gid and meta['version']==entry['version'],'Catalog metadata mismatch: '+gid)
         for key,relative in meta['files'].items():
-            path=(game/relative).resolve();require(path.is_relative_to(game),'Invalid file path')
+            path=game_file(game,relative)
             require(path.is_file(),'Missing '+key+': '+str(path))
-        for kind in ['rulebook','materials']:
-            pages=PdfReader(game/meta['files'][kind]).pages
-            require(len(pages)==meta['pdf_pages'][kind],'PDF page mismatch: '+gid+' '+kind)
-            require(all(p.extract_text() for p in pages),'PDF lacks expected text: '+gid)
-            total_pages+=len(pages)
-        require(all(1<=p<=meta['pdf_pages']['materials'] for p in meta['first_session_material_pages']),'Invalid first print pages')
-        cards=json.loads((game/meta['files']['cards_data']).read_text(encoding='utf-8'))
-        require(len(cards)==len({c['id'] for c in cards}),'Duplicate card IDs: '+gid);total_cards+=len(cards)
-        for asset in meta.get('assets',[]):require((game/asset).is_file(),'Missing asset: '+asset)
+        for asset in meta.get('assets',[]):require(game_file(game,asset).is_file(),'Missing asset: '+asset)
+        game_type=meta.get('type','paper')
+        require(game_type in {'paper','web'},'Unknown game type: '+str(game_type))
+        if game_type=='web':
+            total_pages+=check_web(game,meta);web_games+=1
+        else:
+            total_pages+=pdf_pages(game,meta,['rulebook','materials'])
+            require(all(1<=p<=meta['pdf_pages']['materials'] for p in meta['first_session_material_pages']),'Invalid first print pages')
+            cards=json.loads((game/meta['files']['cards_data']).read_text(encoding='utf-8'))
+            require(len(cards)==len({c['id'] for c in cards}),'Duplicate card IDs: '+gid);total_cards+=len(cards)
         archive=inside(entry['download']);require(archive.is_file(),'Missing ZIP: '+gid)
         with ZipFile(archive) as z:
             require(z.testzip() is None,'Corrupt ZIP: '+gid)
-            if meta.get('builder'):
+            if game_type=='web' or not meta.get('builder'):
+                check_complete_zip(z,game,gid)
+            else:
                 config=meta['builder'];folder=config['working_directory_name']
                 for original,relative in config['outputs'].items():
                     # Markdown line endings in old download kits may be CRLF.
@@ -48,14 +156,19 @@ def check():
                     require(bundled==local,'Stale ZIP content: '+gid+' '+original)
     directory_ids={p.name for p in (ROOT/'games').iterdir() if p.is_dir()}
     require(directory_ids==seen,'Unregistered game directory')
-    print(f'Validated {len(seen)} games, {total_pages} PDF pages, {total_cards} unique cards and matching ZIPs')
+    print(f'Validated {len(seen)} games ({web_games} web games), {total_pages} PDF pages, {total_cards} unique cards and matching ZIPs')
 
 def hashes(write=False):
-    files=[p for p in sorted(ROOT.rglob('*')) if p.is_file() and '.git' not in p.parts and '__pycache__' not in p.parts and p.name!='SHA256SUMS.txt']
+    files=[p for p in delivery_files(ROOT) if p.name!='SHA256SUMS.txt']
     content='\n'.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.relative_to(ROOT).as_posix() for p in files)+'\n'
     path=ROOT/'SHA256SUMS.txt'
     if write:path.write_text(content,encoding='utf-8',newline='\n');print('Updated SHA256SUMS.txt')
     elif path.exists():require(path.read_text(encoding='utf-8')==content,'File hashes changed; run check_library.py --write-hashes')
 
 if __name__=='__main__':
-    check();hashes('--write-hashes' in sys.argv)
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root',type=Path,default=ROOT,help='Repository or clean delivery snapshot to validate')
+    parser.add_argument('--write-hashes',action='store_true',help='Update the selected root SHA256SUMS.txt after validation')
+    args=parser.parse_args()
+    ROOT=args.root.resolve()
+    check();hashes(args.write_hashes)

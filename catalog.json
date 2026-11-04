@@ -29,6 +29,18 @@
       ],
       "path": "games/002-poetry-dance",
       "download": "downloads/002-poetry-dance/诗画小舞会亲子套装.zip"
+    },
+    {
+      "id": "004-elsa-dress-up",
+      "title": "艾莎的冰雪衣橱",
+      "version": "1.0.0",
+      "type": "web",
+      "audience": "3岁女孩，家长可协助",
+      "duration": "自由搭配，随时暂停或结束",
+      "themes": ["换装", "审美创作", "冰雪公主"],
+      "path": "games/004-elsa-dress-up",
+      "url": "https://youyoustar.cn/prince/",
+      "download": "downloads/004-elsa-dress-up/艾莎的冰雪衣橱完整套装.zip"
     }
   ]
 }

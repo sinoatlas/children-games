@@ -1,6 +1,6 @@
 # 儿童游戏
 
-持续积累的家庭儿童游戏资料库。每款游戏独立保存规则、打印材料、可修改源稿、插画和生成脚本，今后新增游戏都放在这个仓库。
+持续积累的家庭儿童游戏资料库，包含纸面游戏和可直接打开的网页游戏。每款游戏独立保存说明、可修改源稿、插画和代码，今后新增游戏都放在这个仓库。
 
 ## 游戏总目录
 
@@ -8,8 +8,9 @@
 |---|---|---|---|
 | [玩偶小医院·苏教生物与图画版](games/001-puppet-hospital/README.md) | 3岁妹妹、初一哥哥与父母 | 角色扮演、家庭合作、初一生物 | [ZIP](downloads/001-puppet-hospital/玩偶小医院苏教生物图画版.zip?raw=true) |
 | [诗画小舞会](games/002-poetry-dance/README.md) | 3岁女孩与父母 | 舞蹈动作、古诗、汉字、亲子合作 | [ZIP](downloads/002-poetry-dance/诗画小舞会亲子套装.zip?raw=true) |
+| [艾莎的冰雪衣橱](games/004-elsa-dress-up/README.md) | 3岁女孩，家长可协助 | [在线换装](https://youyoustar.cn/prince/)、13类80项、无需打印 | [ZIP](downloads/004-elsa-dress-up/艾莎的冰雪衣橱完整套装.zip?raw=true) |
 
-点击游戏名称查看首局打印页码和玩法；下载ZIP后打开其中的“开始这里”。直接使用PDF，无需运行代码。
+点击游戏名称查看玩法与开始步骤。纸面游戏下载ZIP后打开其中的“开始这里”，直接使用PDF；网页游戏可以直接点在线入口，也提供完整源码与可选家长说明。
 
 ## 目录结构
 
@@ -20,13 +21,15 @@ children-games/
 ├── games/
 │   ├── 001-puppet-hospital/    玩偶小医院
 │   ├── 002-poetry-dance/       诗画小舞会
-│   └── 003-游戏短名/           以后新增的游戏
+│   ├── 004-elsa-dress-up/      艾莎的冰雪衣橱（网页）
+│   └── 三位编号-游戏短名/     以后新增的游戏
 │       ├── README.md          这款游戏的玩法入口与首局打印页码
 │       ├── game.json          版本、对象、材料与生成配置
-│       ├── printable/         规则书.pdf、打印材料.pdf
-│       ├── editable/          规则源稿、卡片源稿、cards.json
+│       ├── printable/         纸面材料或可选操作说明PDF
+│       ├── editable/          可修改文字和结构化数据
 │       ├── assets/            图片原稿
-│       ├── src/               生成脚本
+│       ├── src/               生成脚本或网页源码
+│       ├── tools/             预览、构建等维护工具（如有）
 │       └── references/        资料来源、图画提示词
 ├── downloads/                 按游戏编号保存的完整ZIP
 ├── docs/
@@ -35,20 +38,21 @@ children-games/
 ├── scripts/
 │   ├── build_game.py          重新生成一款游戏的PDF与源稿
 │   ├── package_game.py        更新对应完整ZIP
-│   └── check_library.py       检查目录、页码、卡片编号和下载包
+│   └── check_library.py       检查纸面/网页目录、PDF、素材和下载包
 ├── requirements.txt          PDF生成依赖
 ├── SHA256SUMS.txt             文件完整性清单
 └── AGENTS.md                  本仓库后续维护约定
 ```
 
-游戏目录使用稳定编号和短名，版本记在`game.json`中；更新同一款游戏时沿用原目录。第三款从`003-...`开始，不必新建仓库。
+游戏目录使用稳定编号和短名，版本记在`game.json`中；更新同一款游戏时沿用原目录。编号允许留空，不改动其他进行中的游戏，不必新建仓库。
 
 ## 第一次建议
 
 - **玩偶小医院**：小熊＋S1细胞证件。规则书第2页；材料第1、3、6、8、10、13、14、17、18页，共九页。
 - **诗画小舞会**：小鹅池塘。规则书第2页；材料第1、2、5、7、10页，共五页，只拿水图与水字这一对。
+- **艾莎的冰雪衣橱 1.0.0**：平板横屏打开[网页](https://youyoustar.cn/prince/)，点部位、点款式即可换装。无需打印；可选家长说明只有1页。
 
-A4、实际大小100%、单面打印，图卡建议彩色。孩子可以指图、坐着做动作或观看，任何环节都能跳过、休息或提前结束。两套PDF已核对排版，尚未实际家庭试玩。
+纸面材料按A4、实际大小100%、单面打印，图卡建议彩色。孩子可以指图、坐着做动作或观看，任何环节都能跳过、休息或提前结束。已有两套纸面PDF已核对排版；游戏均尚未实际家庭试玩。
 
 ## 修改、生成与新增
 
@@ -58,12 +62,14 @@ A4、实际大小100%、单面打印，图卡建议彩色。孩子可以指图�
 python -m pip install -r requirements.txt
 python scripts/build_game.py 001-puppet-hospital
 python scripts/build_game.py 002-poetry-dance
+python games/004-elsa-dress-up/tools/build_guide.py
+node games/004-elsa-dress-up/tools/serve.mjs
 python scripts/package_game.py 001-puppet-hospital
 python scripts/check_library.py
 ```
 
-当前生成器使用Windows黑体`C:\Windows\Fonts\simhei.ttf`；其他系统需替换源脚本中的字体路径。改Markdown不会自动更新PDF；需修改对应生成脚本。更新后渲染检查PDF，再更新ZIP及目录中的版本信息。
+网页预览地址为`http://127.0.0.1:5181/prince/`，结束预览按`Ctrl+C`。纸面生成器使用Windows黑体`C:\Windows\Fonts\simhei.ttf`；其他系统需替换字体路径。纸面游戏改Markdown不会自动更新PDF，需修改对应生成脚本；冰雪衣橱的家长说明由`editable/操作说明.md`生成。更新后渲染检查PDF，再更新ZIP及目录中的版本信息。校验器可用`--root 路径`验证干净交付快照，仍会检查其中未登记的游戏目录。
 
 新增游戏见[新增游戏规范](docs/新增游戏规范.md)。古诗、生物核对资料和内置ImageGen生成提示词保留在每款游戏的`references/`目录中，插画为虚构人物。
 
-整理日期：2026年10月12日。
+整理日期：2026年11月5日。

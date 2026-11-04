@@ -1,0 +1,2203 @@
+{
+  "schema_version": 1,
+  "canvas": {
+    "width": 1024,
+    "height": 1536
+  },
+  "assets": [
+    {
+      "file": "assets/mother.png",
+      "bytes": 123722,
+      "sha256": "d273f1c8da80fe1b543c0c58b49a9cd1bacef0fef9b3055bb51747912bdc36f3",
+      "source": "https://vignette.wikia.nocookie.net/book-of-heroes-and-villains/images/e/ea/Queen_Elsa.png/revision/latest?cb=20200125184237"
+    },
+    {
+      "file": "assets/backgrounds-atlas.png",
+      "bytes": 3225862,
+      "sha256": "4885ca20948975bf85ab74c3b8c92854664419169e9138f64dc75c9969e66468",
+      "source": "Built-in ImageGen; actual prompts saved in image-prompts.json"
+    },
+    {
+      "file": "assets/jewelry-atlas.png",
+      "bytes": 1724910,
+      "sha256": "c25958042783f623efdac32b4b66498fa2611a65921cc30a18b6ae85c215cd27",
+      "source": "Built-in ImageGen; actual prompts saved in image-prompts.json"
+    },
+    {
+      "file": "assets/props-atlas.png",
+      "bytes": 2109662,
+      "sha256": "d1321a397e4911319af046867d0f65f729f0e103a039a47f8d4c3ea0e149e6e7",
+      "source": "Built-in ImageGen; actual prompts saved in image-prompts.json"
+    },
+    {
+      "file": "assets/dresses-atlas.png",
+      "bytes": 2270124,
+      "sha256": "8225c65c6f5d24291be32146b2df6873eea21d1214347b842409d18ea25ef36e",
+      "source": "Built-in ImageGen; actual prompts saved in image-prompts.json"
+    },
+    {
+      "file": "assets/separates-atlas.png",
+      "bytes": 1971699,
+      "sha256": "688c06069a80122c803aff6ad16307d791a9c310997869bb4048ea63292c187d",
+      "source": "Built-in ImageGen; actual prompts saved in image-prompts.json"
+    },
+    {
+      "file": "assets/outer-atlas.png",
+      "bytes": 1555010,
+      "sha256": "fec260db33b1470ded264d6cca01c97a921ba6944f002f8abfaa00dc406f8320",
+      "source": "Built-in ImageGen; actual prompts saved in image-prompts.json"
+    },
+    {
+      "file": "assets/hair-atlas.png",
+      "bytes": 1495674,
+      "sha256": "e6a134ee5f02dd2b7697521a4fe2e5d4088bbd46a4701af80860fb2e3a7387eb",
+      "source": "Built-in ImageGen; actual prompts saved in image-prompts.json"
+    }
+  ],
+  "categories": [
+    {
+      "id": "hair",
+      "count": 8
+    },
+    {
+      "id": "headwear",
+      "count": 8
+    },
+    {
+      "id": "top",
+      "count": 6
+    },
+    {
+      "id": "dress",
+      "count": 10
+    },
+    {
+      "id": "skirt",
+      "count": 6
+    },
+    {
+      "id": "outer",
+      "count": 6
+    },
+    {
+      "id": "gloves",
+      "count": 4
+    },
+    {
+      "id": "necklace",
+      "count": 6
+    },
+    {
+      "id": "bag",
+      "count": 4
+    },
+    {
+      "id": "wand",
+      "count": 6
+    },
+    {
+      "id": "shoes",
+      "count": 6
+    },
+    {
+      "id": "pants",
+      "count": 4
+    },
+    {
+      "id": "background",
+      "count": 6
+    }
+  ],
+  "item_count": 80,
+  "items": [
+    {
+      "id": "hair-01",
+      "category": "hair",
+      "parts": [
+        {
+          "asset": "mother.png",
+          "source": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "normalized": true,
+          "destination": [
+            95,
+            64,
+            667,
+            1376
+          ],
+          "z": 94,
+          "region": "classicHair",
+          "thumbnail": [
+            317,
+            0,
+            257,
+            485
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hair-02",
+      "category": "hair",
+      "parts": [
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            0.25,
+            0,
+            0.25,
+            0.5
+          ],
+          "destination": [
+            202,
+            51.42615558060879,
+            620,
+            500
+          ],
+          "normalized": true,
+          "z": 94
+        }
+      ]
+    },
+    {
+      "id": "hair-03",
+      "category": "hair",
+      "parts": [
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            0.5,
+            0,
+            0.25,
+            0.5
+          ],
+          "destination": [
+            202,
+            58.19052987598647,
+            620,
+            500
+          ],
+          "normalized": true,
+          "z": 94
+        }
+      ]
+    },
+    {
+      "id": "hair-04",
+      "category": "hair",
+      "parts": [
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            0.75,
+            0,
+            0.25,
+            0.5
+          ],
+          "destination": [
+            202,
+            60.445321307779025,
+            620,
+            500
+          ],
+          "normalized": true,
+          "z": 94
+        }
+      ]
+    },
+    {
+      "id": "hair-05",
+      "category": "hair",
+      "parts": [
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            0,
+            0.5,
+            0.25,
+            0.5
+          ],
+          "destination": [
+            202,
+            49.17136414881624,
+            620,
+            500
+          ],
+          "normalized": true,
+          "z": 94
+        }
+      ]
+    },
+    {
+      "id": "hair-06",
+      "category": "hair",
+      "parts": [
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            0.25,
+            0.5,
+            0.25,
+            0.5
+          ],
+          "destination": [
+            202,
+            51.42615558060879,
+            620,
+            500
+          ],
+          "normalized": true,
+          "z": 94
+        }
+      ]
+    },
+    {
+      "id": "hair-07",
+      "category": "hair",
+      "parts": [
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            0.5,
+            0.5,
+            0.25,
+            0.5
+          ],
+          "destination": [
+            202,
+            46.91657271702367,
+            620,
+            500
+          ],
+          "normalized": true,
+          "z": 94
+        }
+      ]
+    },
+    {
+      "id": "hair-08",
+      "category": "hair",
+      "parts": [
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            0.75,
+            0.5,
+            0.25,
+            0.5
+          ],
+          "destination": [
+            202,
+            36.77001127395715,
+            620,
+            500
+          ],
+          "normalized": true,
+          "z": 94
+        }
+      ]
+    },
+    {
+      "id": "headwear-01",
+      "category": "headwear",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            0,
+            0,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            369,
+            30,
+            286,
+            154
+          ],
+          "normalized": true,
+          "z": 100
+        }
+      ]
+    },
+    {
+      "id": "headwear-02",
+      "category": "headwear",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            0.25,
+            0,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            369,
+            30,
+            286,
+            154
+          ],
+          "normalized": true,
+          "z": 100
+        }
+      ]
+    },
+    {
+      "id": "headwear-03",
+      "category": "headwear",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            0.5,
+            0,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            369,
+            30,
+            286,
+            154
+          ],
+          "normalized": true,
+          "z": 100
+        }
+      ]
+    },
+    {
+      "id": "headwear-04",
+      "category": "headwear",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            0.75,
+            0,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            369,
+            30,
+            286,
+            154
+          ],
+          "normalized": true,
+          "z": 100
+        }
+      ]
+    },
+    {
+      "id": "headwear-05",
+      "category": "headwear",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            0,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            369,
+            30,
+            286,
+            154
+          ],
+          "normalized": true,
+          "z": 100
+        }
+      ]
+    },
+    {
+      "id": "headwear-06",
+      "category": "headwear",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            369,
+            30,
+            286,
+            154
+          ],
+          "normalized": true,
+          "z": 100
+        }
+      ]
+    },
+    {
+      "id": "headwear-07",
+      "category": "headwear",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            0.5,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            369,
+            30,
+            286,
+            154
+          ],
+          "normalized": true,
+          "z": 100
+        }
+      ]
+    },
+    {
+      "id": "headwear-08",
+      "category": "headwear",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            0.75,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            369,
+            30,
+            286,
+            154
+          ],
+          "normalized": true,
+          "z": 100
+        }
+      ]
+    },
+    {
+      "id": "top-01",
+      "category": "top",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            0,
+            0,
+            280,
+            260
+          ],
+          "destination": [
+            314,
+            340,
+            396,
+            305
+          ],
+          "normalized": false,
+          "z": 51
+        }
+      ]
+    },
+    {
+      "id": "top-02",
+      "category": "top",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            280,
+            0,
+            281,
+            260
+          ],
+          "destination": [
+            314,
+            340,
+            396,
+            305
+          ],
+          "normalized": false,
+          "z": 51
+        }
+      ]
+    },
+    {
+      "id": "top-03",
+      "category": "top",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            561,
+            0,
+            280,
+            260
+          ],
+          "destination": [
+            314,
+            340,
+            396,
+            305
+          ],
+          "normalized": false,
+          "z": 51
+        }
+      ]
+    },
+    {
+      "id": "top-04",
+      "category": "top",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            841,
+            0,
+            281,
+            260
+          ],
+          "destination": [
+            314,
+            340,
+            396,
+            305
+          ],
+          "normalized": false,
+          "z": 51
+        }
+      ]
+    },
+    {
+      "id": "top-05",
+      "category": "top",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            0,
+            260,
+            280,
+            260
+          ],
+          "destination": [
+            314,
+            340,
+            396,
+            305
+          ],
+          "normalized": false,
+          "z": 51
+        }
+      ]
+    },
+    {
+      "id": "top-06",
+      "category": "top",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            280,
+            260,
+            281,
+            260
+          ],
+          "destination": [
+            314,
+            340,
+            396,
+            305
+          ],
+          "normalized": false,
+          "z": 51
+        }
+      ]
+    },
+    {
+      "id": "dress-01",
+      "category": "dress",
+      "parts": [
+        {
+          "asset": "dresses-atlas.png",
+          "source": [
+            0,
+            0,
+            0.2,
+            0.5
+          ],
+          "destination": [
+            205,
+            339,
+            614,
+            1167
+          ],
+          "normalized": true,
+          "z": 60,
+          "upperScale": 1.7,
+          "waistSource": 0.32,
+          "waistTarget": 0.23
+        }
+      ]
+    },
+    {
+      "id": "dress-02",
+      "category": "dress",
+      "parts": [
+        {
+          "asset": "dresses-atlas.png",
+          "source": [
+            0.2,
+            0,
+            0.2,
+            0.5
+          ],
+          "destination": [
+            205,
+            339,
+            614,
+            1167
+          ],
+          "normalized": true,
+          "z": 60,
+          "upperScale": 1.7,
+          "waistSource": 0.32,
+          "waistTarget": 0.23
+        }
+      ]
+    },
+    {
+      "id": "dress-03",
+      "category": "dress",
+      "parts": [
+        {
+          "asset": "dresses-atlas.png",
+          "source": [
+            0.4,
+            0,
+            0.2,
+            0.5
+          ],
+          "destination": [
+            205,
+            339,
+            614,
+            1167
+          ],
+          "normalized": true,
+          "z": 60,
+          "upperScale": 1.7,
+          "waistSource": 0.32,
+          "waistTarget": 0.23
+        }
+      ]
+    },
+    {
+      "id": "dress-04",
+      "category": "dress",
+      "parts": [
+        {
+          "asset": "dresses-atlas.png",
+          "source": [
+            0.6,
+            0,
+            0.2,
+            0.5
+          ],
+          "destination": [
+            205,
+            339,
+            614,
+            1167
+          ],
+          "normalized": true,
+          "z": 60,
+          "upperScale": 1.7,
+          "waistSource": 0.32,
+          "waistTarget": 0.23
+        }
+      ]
+    },
+    {
+      "id": "dress-05",
+      "category": "dress",
+      "parts": [
+        {
+          "asset": "dresses-atlas.png",
+          "source": [
+            0.8,
+            0,
+            0.2,
+            0.5
+          ],
+          "destination": [
+            205,
+            339,
+            614,
+            1167
+          ],
+          "normalized": true,
+          "z": 60,
+          "upperScale": 1.7,
+          "waistSource": 0.32,
+          "waistTarget": 0.23
+        }
+      ]
+    },
+    {
+      "id": "dress-06",
+      "category": "dress",
+      "parts": [
+        {
+          "asset": "dresses-atlas.png",
+          "source": [
+            0,
+            0.5,
+            0.2,
+            0.5
+          ],
+          "destination": [
+            205,
+            339,
+            614,
+            1167
+          ],
+          "normalized": true,
+          "z": 60,
+          "upperScale": 1.7,
+          "waistSource": 0.32,
+          "waistTarget": 0.23
+        }
+      ]
+    },
+    {
+      "id": "dress-07",
+      "category": "dress",
+      "parts": [
+        {
+          "asset": "dresses-atlas.png",
+          "source": [
+            0.2,
+            0.5,
+            0.2,
+            0.5
+          ],
+          "destination": [
+            205,
+            339,
+            614,
+            1167
+          ],
+          "normalized": true,
+          "z": 60,
+          "upperScale": 1.7,
+          "waistSource": 0.32,
+          "waistTarget": 0.23
+        }
+      ]
+    },
+    {
+      "id": "dress-08",
+      "category": "dress",
+      "parts": [
+        {
+          "asset": "dresses-atlas.png",
+          "source": [
+            0.4,
+            0.5,
+            0.2,
+            0.5
+          ],
+          "destination": [
+            205,
+            339,
+            614,
+            1167
+          ],
+          "normalized": true,
+          "z": 60,
+          "upperScale": 1.7,
+          "waistSource": 0.32,
+          "waistTarget": 0.23
+        }
+      ]
+    },
+    {
+      "id": "dress-09",
+      "category": "dress",
+      "parts": [
+        {
+          "asset": "dresses-atlas.png",
+          "source": [
+            0.6,
+            0.5,
+            0.2,
+            0.5
+          ],
+          "destination": [
+            205,
+            339,
+            614,
+            1167
+          ],
+          "normalized": true,
+          "z": 60,
+          "upperScale": 1.7,
+          "waistSource": 0.32,
+          "waistTarget": 0.23
+        }
+      ]
+    },
+    {
+      "id": "dress-10",
+      "category": "dress",
+      "parts": [
+        {
+          "asset": "dresses-atlas.png",
+          "source": [
+            0.8,
+            0.5,
+            0.2,
+            0.5
+          ],
+          "destination": [
+            205,
+            339,
+            614,
+            1167
+          ],
+          "normalized": true,
+          "z": 60,
+          "upperScale": 1.7,
+          "waistSource": 0.32,
+          "waistTarget": 0.23
+        }
+      ]
+    },
+    {
+      "id": "skirt-01",
+      "category": "skirt",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            561,
+            273,
+            280,
+            233
+          ],
+          "destination": [
+            272,
+            610,
+            480,
+            455
+          ],
+          "normalized": false,
+          "z": 60
+        }
+      ]
+    },
+    {
+      "id": "skirt-02",
+      "category": "skirt",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            841,
+            271,
+            281,
+            234
+          ],
+          "destination": [
+            272,
+            610,
+            480,
+            455
+          ],
+          "normalized": false,
+          "z": 60
+        }
+      ]
+    },
+    {
+      "id": "skirt-03",
+      "category": "skirt",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            0,
+            538,
+            280,
+            236
+          ],
+          "destination": [
+            272,
+            610,
+            480,
+            455
+          ],
+          "normalized": false,
+          "z": 60
+        }
+      ]
+    },
+    {
+      "id": "skirt-04",
+      "category": "skirt",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            280,
+            541,
+            281,
+            226
+          ],
+          "destination": [
+            272,
+            610,
+            480,
+            455
+          ],
+          "normalized": false,
+          "z": 60
+        }
+      ]
+    },
+    {
+      "id": "skirt-05",
+      "category": "skirt",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            561,
+            538,
+            280,
+            233
+          ],
+          "destination": [
+            272,
+            610,
+            480,
+            455
+          ],
+          "normalized": false,
+          "z": 60
+        }
+      ]
+    },
+    {
+      "id": "skirt-06",
+      "category": "skirt",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            841,
+            539,
+            281,
+            235
+          ],
+          "destination": [
+            272,
+            610,
+            480,
+            455
+          ],
+          "normalized": false,
+          "z": 60
+        }
+      ]
+    },
+    {
+      "id": "outer-01",
+      "category": "outer",
+      "parts": [
+        {
+          "asset": "outer-atlas.png",
+          "source": [
+            0,
+            0,
+            0.3333333333333333,
+            0.5
+          ],
+          "destination": [
+            176,
+            240,
+            672,
+            1150
+          ],
+          "normalized": true,
+          "z": 18
+        },
+        {
+          "asset": "outer-atlas.png",
+          "source": [
+            0,
+            0,
+            0.3333333333333333,
+            0.5
+          ],
+          "destination": [
+            176,
+            240,
+            672,
+            1150
+          ],
+          "normalized": true,
+          "z": 70,
+          "region": "collar"
+        }
+      ]
+    },
+    {
+      "id": "outer-02",
+      "category": "outer",
+      "parts": [
+        {
+          "asset": "outer-atlas.png",
+          "source": [
+            0.3333333333333333,
+            0,
+            0.3333333333333333,
+            0.5
+          ],
+          "destination": [
+            176,
+            290,
+            672,
+            510
+          ],
+          "normalized": true,
+          "z": 18
+        },
+        {
+          "asset": "outer-atlas.png",
+          "source": [
+            0.3333333333333333,
+            0,
+            0.3333333333333333,
+            0.5
+          ],
+          "destination": [
+            176,
+            290,
+            672,
+            510
+          ],
+          "normalized": true,
+          "z": 70,
+          "region": "collar"
+        }
+      ]
+    },
+    {
+      "id": "outer-03",
+      "category": "outer",
+      "parts": [
+        {
+          "asset": "outer-atlas.png",
+          "source": [
+            0.6666666666666666,
+            0,
+            0.3333333333333333,
+            0.5
+          ],
+          "destination": [
+            176,
+            240,
+            672,
+            1150
+          ],
+          "normalized": true,
+          "z": 18
+        },
+        {
+          "asset": "outer-atlas.png",
+          "source": [
+            0.6666666666666666,
+            0,
+            0.3333333333333333,
+            0.5
+          ],
+          "destination": [
+            176,
+            240,
+            672,
+            1150
+          ],
+          "normalized": true,
+          "z": 70,
+          "region": "collar"
+        }
+      ]
+    },
+    {
+      "id": "outer-04",
+      "category": "outer",
+      "parts": [
+        {
+          "asset": "outer-atlas.png",
+          "source": [
+            0,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ],
+          "destination": [
+            176,
+            260,
+            672,
+            600
+          ],
+          "normalized": true,
+          "z": 18
+        },
+        {
+          "asset": "outer-atlas.png",
+          "source": [
+            0,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ],
+          "destination": [
+            176,
+            260,
+            672,
+            600
+          ],
+          "normalized": true,
+          "z": 70,
+          "region": "collar"
+        }
+      ]
+    },
+    {
+      "id": "outer-05",
+      "category": "outer",
+      "parts": [
+        {
+          "asset": "outer-atlas.png",
+          "source": [
+            0.3333333333333333,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ],
+          "destination": [
+            176,
+            240,
+            672,
+            1150
+          ],
+          "normalized": true,
+          "z": 18
+        },
+        {
+          "asset": "outer-atlas.png",
+          "source": [
+            0.3333333333333333,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ],
+          "destination": [
+            176,
+            240,
+            672,
+            1150
+          ],
+          "normalized": true,
+          "z": 70,
+          "region": "collar"
+        }
+      ]
+    },
+    {
+      "id": "outer-06",
+      "category": "outer",
+      "parts": [
+        {
+          "asset": "outer-atlas.png",
+          "source": [
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ],
+          "destination": [
+            176,
+            240,
+            672,
+            1150
+          ],
+          "normalized": true,
+          "z": 18
+        },
+        {
+          "asset": "outer-atlas.png",
+          "source": [
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ],
+          "destination": [
+            176,
+            240,
+            672,
+            1150
+          ],
+          "normalized": true,
+          "z": 70,
+          "region": "collar"
+        }
+      ]
+    },
+    {
+      "id": "gloves-01",
+      "category": "gloves",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            0,
+            1125,
+            140,
+            277
+          ],
+          "destination": [
+            338,
+            530,
+            72,
+            260
+          ],
+          "normalized": false,
+          "z": 80
+        },
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            140,
+            1125,
+            140,
+            277
+          ],
+          "destination": [
+            579,
+            555,
+            72,
+            260
+          ],
+          "normalized": false,
+          "z": 80
+        }
+      ]
+    },
+    {
+      "id": "gloves-02",
+      "category": "gloves",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            280,
+            1125,
+            140.5,
+            277
+          ],
+          "destination": [
+            338,
+            660,
+            72,
+            130
+          ],
+          "normalized": false,
+          "z": 80
+        },
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            420.5,
+            1125,
+            140.5,
+            277
+          ],
+          "destination": [
+            579,
+            685,
+            72,
+            130
+          ],
+          "normalized": false,
+          "z": 80
+        }
+      ]
+    },
+    {
+      "id": "gloves-03",
+      "category": "gloves",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            561,
+            1125,
+            140,
+            277
+          ],
+          "destination": [
+            338,
+            660,
+            72,
+            130
+          ],
+          "normalized": false,
+          "z": 80
+        },
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            701,
+            1125,
+            140,
+            277
+          ],
+          "destination": [
+            579,
+            685,
+            72,
+            130
+          ],
+          "normalized": false,
+          "z": 80
+        }
+      ]
+    },
+    {
+      "id": "gloves-04",
+      "category": "gloves",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            841,
+            1125,
+            140.5,
+            277
+          ],
+          "destination": [
+            338,
+            530,
+            72,
+            260
+          ],
+          "normalized": false,
+          "z": 80
+        },
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            981.5,
+            1125,
+            140.5,
+            277
+          ],
+          "destination": [
+            579,
+            555,
+            72,
+            260
+          ],
+          "normalized": false,
+          "z": 80
+        }
+      ]
+    },
+    {
+      "id": "necklace-01",
+      "category": "necklace",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            0,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            420,
+            320,
+            185,
+            185
+          ],
+          "normalized": true,
+          "z": 76
+        }
+      ]
+    },
+    {
+      "id": "necklace-02",
+      "category": "necklace",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            0.25,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            420,
+            320,
+            185,
+            185
+          ],
+          "normalized": true,
+          "z": 76
+        }
+      ]
+    },
+    {
+      "id": "necklace-03",
+      "category": "necklace",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            0.5,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            420,
+            320,
+            185,
+            185
+          ],
+          "normalized": true,
+          "z": 76
+        }
+      ]
+    },
+    {
+      "id": "necklace-04",
+      "category": "necklace",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            0.75,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            420,
+            320,
+            185,
+            185
+          ],
+          "normalized": true,
+          "z": 76
+        }
+      ]
+    },
+    {
+      "id": "necklace-05",
+      "category": "necklace",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            0,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            420,
+            320,
+            185,
+            185
+          ],
+          "normalized": true,
+          "z": 76
+        }
+      ]
+    },
+    {
+      "id": "necklace-06",
+      "category": "necklace",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            0.25,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            420,
+            320,
+            185,
+            185
+          ],
+          "normalized": true,
+          "z": 76
+        }
+      ]
+    },
+    {
+      "id": "bag-01",
+      "category": "bag",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            0,
+            0,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            260,
+            690,
+            200,
+            230
+          ],
+          "normalized": true,
+          "z": 82
+        }
+      ]
+    },
+    {
+      "id": "bag-02",
+      "category": "bag",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            0.25,
+            0,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            260,
+            690,
+            200,
+            230
+          ],
+          "normalized": true,
+          "z": 82
+        }
+      ]
+    },
+    {
+      "id": "bag-03",
+      "category": "bag",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            0.5,
+            0,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            260,
+            690,
+            200,
+            230
+          ],
+          "normalized": true,
+          "z": 82
+        }
+      ]
+    },
+    {
+      "id": "bag-04",
+      "category": "bag",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            0.75,
+            0,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            260,
+            690,
+            200,
+            230
+          ],
+          "normalized": true,
+          "z": 82
+        }
+      ]
+    },
+    {
+      "id": "wand-01",
+      "category": "wand",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            0,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            505,
+            420,
+            190,
+            520
+          ],
+          "normalized": true,
+          "z": 82,
+          "rotation": 20,
+          "pivot": [
+            600,
+            780
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wand-02",
+      "category": "wand",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            505,
+            420,
+            190,
+            520
+          ],
+          "normalized": true,
+          "z": 82,
+          "rotation": 20,
+          "pivot": [
+            600,
+            780
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wand-03",
+      "category": "wand",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            0.5,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            505,
+            420,
+            190,
+            520
+          ],
+          "normalized": true,
+          "z": 82,
+          "rotation": 20,
+          "pivot": [
+            600,
+            780
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wand-04",
+      "category": "wand",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            0.75,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            505,
+            420,
+            190,
+            520
+          ],
+          "normalized": true,
+          "z": 82,
+          "rotation": 20,
+          "pivot": [
+            600,
+            780
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wand-05",
+      "category": "wand",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            0,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            505,
+            420,
+            190,
+            520
+          ],
+          "normalized": true,
+          "z": 82,
+          "rotation": 20,
+          "pivot": [
+            600,
+            780
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wand-06",
+      "category": "wand",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            0.25,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            505,
+            420,
+            190,
+            520
+          ],
+          "normalized": true,
+          "z": 82,
+          "rotation": 20,
+          "pivot": [
+            600,
+            780
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shoes-01",
+      "category": "shoes",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            0.5,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            389,
+            1330,
+            246,
+            190
+          ],
+          "normalized": true,
+          "z": 34
+        }
+      ]
+    },
+    {
+      "id": "shoes-02",
+      "category": "shoes",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            0.75,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            389,
+            1330,
+            246,
+            190
+          ],
+          "normalized": true,
+          "z": 34
+        }
+      ]
+    },
+    {
+      "id": "shoes-03",
+      "category": "shoes",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            0,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            389,
+            1330,
+            246,
+            190
+          ],
+          "normalized": true,
+          "z": 34
+        }
+      ]
+    },
+    {
+      "id": "shoes-04",
+      "category": "shoes",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            0.25,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            389,
+            1330,
+            246,
+            190
+          ],
+          "normalized": true,
+          "z": 34
+        }
+      ]
+    },
+    {
+      "id": "shoes-05",
+      "category": "shoes",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            0.5,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            389,
+            1330,
+            246,
+            190
+          ],
+          "normalized": true,
+          "z": 34
+        }
+      ]
+    },
+    {
+      "id": "shoes-06",
+      "category": "shoes",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            0.75,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "destination": [
+            389,
+            1330,
+            246,
+            190
+          ],
+          "normalized": true,
+          "z": 34
+        }
+      ]
+    },
+    {
+      "id": "pants-01",
+      "category": "pants",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            90,
+            796,
+            109,
+            319
+          ],
+          "destination": [
+            369.5,
+            610,
+            285,
+            820
+          ],
+          "normalized": false,
+          "z": 35
+        }
+      ]
+    },
+    {
+      "id": "pants-02",
+      "category": "pants",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            308,
+            826,
+            228,
+            227
+          ],
+          "destination": [
+            362,
+            610,
+            300,
+            440
+          ],
+          "normalized": false,
+          "z": 35
+        }
+      ]
+    },
+    {
+      "id": "pants-03",
+      "category": "pants",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            638,
+            798,
+            125,
+            315
+          ],
+          "destination": [
+            352,
+            610,
+            320,
+            820
+          ],
+          "normalized": false,
+          "z": 35
+        }
+      ]
+    },
+    {
+      "id": "pants-04",
+      "category": "pants",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            887,
+            798,
+            173,
+            316
+          ],
+          "destination": [
+            304,
+            610,
+            416,
+            820
+          ],
+          "normalized": false,
+          "z": 35
+        }
+      ]
+    },
+    {
+      "id": "background-01",
+      "category": "background",
+      "parts": [
+        {
+          "asset": "backgrounds-atlas.png",
+          "source": [
+            0,
+            0,
+            0.3333333333333333,
+            0.5
+          ],
+          "destination": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "normalized": true,
+          "z": 0,
+          "cover": true
+        }
+      ]
+    },
+    {
+      "id": "background-02",
+      "category": "background",
+      "parts": [
+        {
+          "asset": "backgrounds-atlas.png",
+          "source": [
+            0.3333333333333333,
+            0,
+            0.3333333333333333,
+            0.5
+          ],
+          "destination": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "normalized": true,
+          "z": 0,
+          "cover": true
+        }
+      ]
+    },
+    {
+      "id": "background-03",
+      "category": "background",
+      "parts": [
+        {
+          "asset": "backgrounds-atlas.png",
+          "source": [
+            0.6666666666666666,
+            0,
+            0.3333333333333333,
+            0.5
+          ],
+          "destination": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "normalized": true,
+          "z": 0,
+          "cover": true
+        }
+      ]
+    },
+    {
+      "id": "background-04",
+      "category": "background",
+      "parts": [
+        {
+          "asset": "backgrounds-atlas.png",
+          "source": [
+            0,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ],
+          "destination": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "normalized": true,
+          "z": 0,
+          "cover": true
+        }
+      ]
+    },
+    {
+      "id": "background-05",
+      "category": "background",
+      "parts": [
+        {
+          "asset": "backgrounds-atlas.png",
+          "source": [
+            0.3333333333333333,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ],
+          "destination": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "normalized": true,
+          "z": 0,
+          "cover": true
+        }
+      ]
+    },
+    {
+      "id": "background-06",
+      "category": "background",
+      "parts": [
+        {
+          "asset": "backgrounds-atlas.png",
+          "source": [
+            0.6666666666666666,
+            0.5,
+            0.3333333333333333,
+            0.5
+          ],
+          "destination": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "normalized": true,
+          "z": 0,
+          "cover": true
+        }
+      ]
+    }
+  ]
+}
