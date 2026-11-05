@@ -154,12 +154,30 @@
           ],
           "destination": [
             202,
-            51.42615558060879,
+            69.42615558060879,
             620,
             500
           ],
           "normalized": true,
-          "z": 94
+          "z": 28
+        },
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            0.25,
+            0,
+            0.25,
+            0.5
+          ],
+          "destination": [
+            202,
+            69.42615558060879,
+            620,
+            500
+          ],
+          "normalized": true,
+          "z": 94,
+          "region": "hairFront"
         }
       ]
     },
@@ -177,12 +195,30 @@
           ],
           "destination": [
             202,
-            58.19052987598647,
+            76.19052987598647,
             620,
             500
           ],
           "normalized": true,
-          "z": 94
+          "z": 28
+        },
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            0.5,
+            0,
+            0.25,
+            0.5
+          ],
+          "destination": [
+            202,
+            76.19052987598647,
+            620,
+            500
+          ],
+          "normalized": true,
+          "z": 94,
+          "region": "hairFront"
         }
       ]
     },
@@ -200,12 +236,30 @@
           ],
           "destination": [
             202,
-            60.445321307779025,
+            78.44532130777903,
             620,
             500
           ],
           "normalized": true,
-          "z": 94
+          "z": 28
+        },
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            0.75,
+            0,
+            0.25,
+            0.5
+          ],
+          "destination": [
+            202,
+            78.44532130777903,
+            620,
+            500
+          ],
+          "normalized": true,
+          "z": 94,
+          "region": "hairFront"
         }
       ]
     },
@@ -223,12 +277,30 @@
           ],
           "destination": [
             202,
-            49.17136414881624,
+            67.17136414881624,
             620,
             500
           ],
           "normalized": true,
-          "z": 94
+          "z": 28
+        },
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            0,
+            0.5,
+            0.25,
+            0.5
+          ],
+          "destination": [
+            202,
+            67.17136414881624,
+            620,
+            500
+          ],
+          "normalized": true,
+          "z": 94,
+          "region": "hairFront"
         }
       ]
     },
@@ -246,12 +318,30 @@
           ],
           "destination": [
             202,
-            51.42615558060879,
+            69.42615558060879,
             620,
             500
           ],
           "normalized": true,
-          "z": 94
+          "z": 28
+        },
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            0.25,
+            0.5,
+            0.25,
+            0.5
+          ],
+          "destination": [
+            202,
+            69.42615558060879,
+            620,
+            500
+          ],
+          "normalized": true,
+          "z": 94,
+          "region": "hairFront"
         }
       ]
     },
@@ -269,12 +359,30 @@
           ],
           "destination": [
             202,
-            46.91657271702367,
+            64.91657271702367,
             620,
             500
           ],
           "normalized": true,
-          "z": 94
+          "z": 28
+        },
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            0.5,
+            0.5,
+            0.25,
+            0.5
+          ],
+          "destination": [
+            202,
+            64.91657271702367,
+            620,
+            500
+          ],
+          "normalized": true,
+          "z": 94,
+          "region": "hairFront"
         }
       ]
     },
@@ -292,12 +400,30 @@
           ],
           "destination": [
             202,
-            36.77001127395715,
+            54.77001127395715,
             620,
             500
           ],
           "normalized": true,
-          "z": 94
+          "z": 28
+        },
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            0.75,
+            0.5,
+            0.25,
+            0.5
+          ],
+          "destination": [
+            202,
+            54.77001127395715,
+            620,
+            500
+          ],
+          "normalized": true,
+          "z": 94,
+          "region": "hairFront"
         }
       ]
     },
@@ -315,7 +441,7 @@
           ],
           "destination": [
             369,
-            30,
+            48,
             286,
             154
           ],
@@ -338,7 +464,7 @@
           ],
           "destination": [
             369,
-            30,
+            48,
             286,
             154
           ],
@@ -361,7 +487,7 @@
           ],
           "destination": [
             369,
-            30,
+            48,
             286,
             154
           ],
@@ -384,7 +510,7 @@
           ],
           "destination": [
             369,
-            30,
+            48,
             286,
             154
           ],
@@ -407,7 +533,7 @@
           ],
           "destination": [
             369,
-            30,
+            48,
             286,
             154
           ],
@@ -430,7 +556,7 @@
           ],
           "destination": [
             369,
-            30,
+            48,
             286,
             154
           ],
@@ -453,7 +579,7 @@
           ],
           "destination": [
             369,
-            30,
+            48,
             286,
             154
           ],
@@ -476,7 +602,7 @@
           ],
           "destination": [
             369,
-            30,
+            48,
             286,
             154
           ],
@@ -644,8 +770,9 @@
           "normalized": true,
           "z": 60,
           "upperScale": 1.7,
-          "waistSource": 0.32,
-          "waistTarget": 0.23
+          "waistScale": 1.6,
+          "waistSource": 0.28,
+          "waistTarget": 0.232
         }
       ]
     },
@@ -670,8 +797,9 @@
           "normalized": true,
           "z": 60,
           "upperScale": 1.7,
-          "waistSource": 0.32,
-          "waistTarget": 0.23
+          "waistScale": 1.6,
+          "waistSource": 0.28,
+          "waistTarget": 0.232
         }
       ]
     },
@@ -696,8 +824,9 @@
           "normalized": true,
           "z": 60,
           "upperScale": 1.7,
-          "waistSource": 0.32,
-          "waistTarget": 0.23
+          "waistScale": 1.6,
+          "waistSource": 0.28,
+          "waistTarget": 0.232
         }
       ]
     },
@@ -722,8 +851,9 @@
           "normalized": true,
           "z": 60,
           "upperScale": 1.7,
-          "waistSource": 0.32,
-          "waistTarget": 0.23
+          "waistScale": 1.6,
+          "waistSource": 0.28,
+          "waistTarget": 0.232
         }
       ]
     },
@@ -748,8 +878,9 @@
           "normalized": true,
           "z": 60,
           "upperScale": 1.7,
-          "waistSource": 0.32,
-          "waistTarget": 0.23
+          "waistScale": 1.6,
+          "waistSource": 0.28,
+          "waistTarget": 0.232
         }
       ]
     },
@@ -774,8 +905,9 @@
           "normalized": true,
           "z": 60,
           "upperScale": 1.7,
-          "waistSource": 0.32,
-          "waistTarget": 0.23
+          "waistScale": 1.6,
+          "waistSource": 0.28,
+          "waistTarget": 0.232
         }
       ]
     },
@@ -800,8 +932,9 @@
           "normalized": true,
           "z": 60,
           "upperScale": 1.7,
-          "waistSource": 0.32,
-          "waistTarget": 0.23
+          "waistScale": 1.6,
+          "waistSource": 0.28,
+          "waistTarget": 0.232
         }
       ]
     },
@@ -826,8 +959,9 @@
           "normalized": true,
           "z": 60,
           "upperScale": 1.7,
-          "waistSource": 0.32,
-          "waistTarget": 0.23
+          "waistScale": 1.6,
+          "waistSource": 0.28,
+          "waistTarget": 0.232
         }
       ]
     },
@@ -852,8 +986,9 @@
           "normalized": true,
           "z": 60,
           "upperScale": 1.7,
-          "waistSource": 0.32,
-          "waistTarget": 0.23
+          "waistScale": 1.6,
+          "waistSource": 0.28,
+          "waistTarget": 0.232
         }
       ]
     },
@@ -878,8 +1013,9 @@
           "normalized": true,
           "z": 60,
           "upperScale": 1.7,
-          "waistSource": 0.32,
-          "waistTarget": 0.23
+          "waistScale": 1.6,
+          "waistSource": 0.28,
+          "waistTarget": 0.232
         }
       ]
     },
@@ -1440,10 +1576,10 @@
             0.25
           ],
           "destination": [
-            420,
-            320,
-            185,
-            185
+            430,
+            331,
+            164,
+            150
           ],
           "normalized": true,
           "z": 76
@@ -1463,10 +1599,10 @@
             0.25
           ],
           "destination": [
-            420,
-            320,
-            185,
-            185
+            430,
+            331,
+            164,
+            150
           ],
           "normalized": true,
           "z": 76
@@ -1486,10 +1622,10 @@
             0.25
           ],
           "destination": [
-            420,
-            320,
-            185,
-            185
+            430,
+            331,
+            164,
+            150
           ],
           "normalized": true,
           "z": 76
@@ -1509,10 +1645,10 @@
             0.25
           ],
           "destination": [
-            420,
-            320,
-            185,
-            185
+            430,
+            331,
+            164,
+            150
           ],
           "normalized": true,
           "z": 76
@@ -1532,10 +1668,10 @@
             0.25
           ],
           "destination": [
-            420,
-            320,
-            185,
-            185
+            430,
+            331,
+            164,
+            150
           ],
           "normalized": true,
           "z": 76
@@ -1555,10 +1691,10 @@
             0.25
           ],
           "destination": [
-            420,
-            320,
-            185,
-            185
+            430,
+            331,
+            164,
+            150
           ],
           "normalized": true,
           "z": 76
@@ -1578,10 +1714,10 @@
             0.25
           ],
           "destination": [
-            260,
-            690,
-            200,
-            230
+            287,
+            724,
+            180,
+            210
           ],
           "normalized": true,
           "z": 82
@@ -1601,10 +1737,10 @@
             0.25
           ],
           "destination": [
-            260,
-            690,
-            200,
-            230
+            287,
+            724,
+            180,
+            210
           ],
           "normalized": true,
           "z": 82
@@ -1624,10 +1760,10 @@
             0.25
           ],
           "destination": [
-            260,
-            690,
-            200,
-            230
+            287,
+            724,
+            180,
+            210
           ],
           "normalized": true,
           "z": 82
@@ -1647,10 +1783,10 @@
             0.25
           ],
           "destination": [
-            260,
-            690,
-            200,
-            230
+            287,
+            724,
+            180,
+            210
           ],
           "normalized": true,
           "z": 82
@@ -1670,17 +1806,17 @@
             0.25
           ],
           "destination": [
-            505,
+            500,
             420,
-            190,
-            520
+            180,
+            410
           ],
           "normalized": true,
           "z": 82,
-          "rotation": 20,
+          "rotation": 18,
           "pivot": [
-            600,
-            780
+            590,
+            748
           ]
         }
       ]
@@ -1698,17 +1834,17 @@
             0.25
           ],
           "destination": [
-            505,
+            500,
             420,
-            190,
-            520
+            180,
+            410
           ],
           "normalized": true,
           "z": 82,
-          "rotation": 20,
+          "rotation": 18,
           "pivot": [
-            600,
-            780
+            590,
+            748
           ]
         }
       ]
@@ -1726,17 +1862,17 @@
             0.25
           ],
           "destination": [
-            505,
+            500,
             420,
-            190,
-            520
+            180,
+            410
           ],
           "normalized": true,
           "z": 82,
-          "rotation": 20,
+          "rotation": 18,
           "pivot": [
-            600,
-            780
+            590,
+            748
           ]
         }
       ]
@@ -1754,17 +1890,17 @@
             0.25
           ],
           "destination": [
-            505,
+            500,
             420,
-            190,
-            520
+            180,
+            410
           ],
           "normalized": true,
           "z": 82,
-          "rotation": 20,
+          "rotation": 18,
           "pivot": [
-            600,
-            780
+            590,
+            748
           ]
         }
       ]
@@ -1782,17 +1918,17 @@
             0.25
           ],
           "destination": [
-            505,
+            500,
             420,
-            190,
-            520
+            180,
+            410
           ],
           "normalized": true,
           "z": 82,
-          "rotation": 20,
+          "rotation": 18,
           "pivot": [
-            600,
-            780
+            590,
+            748
           ]
         }
       ]
@@ -1810,17 +1946,17 @@
             0.25
           ],
           "destination": [
-            505,
+            500,
             420,
-            190,
-            520
+            180,
+            410
           ],
           "normalized": true,
           "z": 82,
-          "rotation": 20,
+          "rotation": 18,
           "pivot": [
-            600,
-            780
+            590,
+            748
           ]
         }
       ]

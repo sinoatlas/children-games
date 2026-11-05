@@ -9,7 +9,7 @@ const imageCache = new Map();
 const overlayCache = new WeakMap();
 
 function overlayTexture(image, region) {
-  if (!['hands', 'grip', 'classicHair', 'face'].includes(region)) return image;
+  if (!['hands', 'grip', 'classicHair', 'face', 'foundation'].includes(region)) return image;
   const key = region === 'grip' ? 'hands' : region;
   if (!overlayCache.has(image)) overlayCache.set(image, new Map());
   const cache = overlayCache.get(image);
@@ -18,9 +18,14 @@ function overlayTexture(image, region) {
     const ctx = canvas.getContext('2d', { willReadFrequently: true }); ctx.drawImage(image, 0, 0);
     const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
     for (let y = 0; y < canvas.height; y++) for (let x = 0; x < canvas.width; x++) {
-      if (['classicHair', 'face'].includes(key) && y < 245) continue;
+      if (['classicHair', 'face'].includes(key) && y < 215) continue;
       const i = (y * canvas.width + x) * 4;
       const r = pixels.data[i], g = pixels.data[i + 1], b = pixels.data[i + 2];
+      if (key === 'foundation') {
+        const light = .2126*r + .7152*g + .0722*b;
+        pixels.data[i] = Math.min(255,100 + .65*light); pixels.data[i+1] = Math.min(255,68 + .65*light); pixels.data[i+2] = Math.min(255,80 + .65*light); continue;
+      }
+      if (key === 'classicHair' && y >= 215 && x < 470) { pixels.data[i+3]=0; continue; }
       const keep = ['hands', 'face'].includes(key) ? r > b + 4 && r > g + 7 : r + 8 >= b && g + 12 >= b;
       if (!keep) pixels.data[i + 3] = 0;
     }
@@ -43,7 +48,7 @@ export function loadImage(name) {
 
 const body = (region, z, filter) => ({ asset: 'mother.png', source: [0, 0, 1, 1], destination: [95, 64, 667, 1376], normalized: true, z, role: 'body', region, filter });
 export function collectParts(outfit) {
-  const parts = [{ role: 'shadow', z: 10 }, body('foundation', 30, 'saturate(.12) brightness(1.65)'), body('face', 31), body('hands', 32)];
+  const parts = [{ role: 'shadow', z: 10 }, { role: 'neckline', z: 30 }, body('foundation', 30), body('face', 31), body('hands', 32)];
   if (!outfit.dress && (outfit.skirt || outfit.pants === 'pants-02')) parts.push({ role: 'legs', z: 30 });
   for (const [category, id] of Object.entries(outfit)) {
     if (outfit.dress && ['top', 'skirt', 'pants'].includes(category)) continue;
@@ -86,11 +91,12 @@ function sourceRect(part, image) {
 }
 
 function clipRegion(ctx, region) {
+  if (region === 'hairFront') { ctx.beginPath(); ctx.rect(0,0,1024,285); ctx.rect(0,285,470,1251); ctx.rect(554,285,470,1251); ctx.clip(); }
   if (region === 'collar') { ctx.beginPath(); ctx.moveTo(340,385); ctx.quadraticCurveTo(390,330,460,340); ctx.lineTo(475,355); ctx.quadraticCurveTo(512,390,549,355); ctx.lineTo(564,340); ctx.quadraticCurveTo(634,330,684,385); ctx.lineTo(660,418); ctx.quadraticCurveTo(615,381,560,392); ctx.quadraticCurveTo(512,426,464,392); ctx.quadraticCurveTo(408,381,364,418); ctx.closePath(); ctx.clip(); }
   const point = (x, y) => [95 + x * 667 / 702, 64 + y * 1376 / 1448];
   const polygon = points => { ctx.moveTo(...point(...points[0])); for (const p of points.slice(1)) ctx.lineTo(...point(...p)); ctx.closePath(); };
-  if (region === 'face') { ctx.beginPath(); const [x, y] = point(433, 166); ctx.ellipse(x, y, 83 * 667 / 702, 98 * 1376 / 1448, 0, 0, Math.PI * 2); polygon([[399,230],[467,230],[470,310],[496,352],[363,352],[403,305]]); ctx.clip(); }
-  if (region === 'foundation') { ctx.beginPath(); polygon([[307,291],[355,313],[335,503],[305,696],[276,706],[285,561],[296,409]]); polygon([[516,302],[558,304],[576,524],[557,685],[529,701],[517,549]]); ctx.clip(); }
+  if (region === 'face') { ctx.beginPath(); const [x, y] = point(433, 166); ctx.ellipse(x, y, 83 * 667 / 702, 98 * 1376 / 1448, 0, 0, Math.PI * 2); polygon([[397,217],[448,217],[441,260],[439,300],[458,331],[421,350],[379,331],[391,300],[394,258]]); ctx.clip(); }
+  if (region === 'foundation') { ctx.beginPath(); polygon([[307,315],[355,333],[335,503],[305,696],[276,706],[285,561],[296,409]]); polygon([[516,322],[558,324],[576,524],[557,685],[529,701],[517,549]]); ctx.clip(); }
   if (region === 'hands' || region === 'grip') { ctx.beginPath(); polygon([[276,671],[312,684],[310,726],[298,765],[281,759],[272,712]]); polygon([[515,665],[553,674],[548,725],[514,790],[499,778],[514,728],[502,711]]); ctx.clip(); }
   if (region === 'classicHair') { ctx.beginPath(); const [x, y] = point(433, 143); ctx.ellipse(x, y, 110 * 667 / 702, 145 * 1376 / 1448, 0, 0, Math.PI * 2); polygon([[489,198],[524,221],[521,276],[509,318],[511,350],[501,383],[503,407],[485,450],[479,489],[465,479],[469,438],[459,409],[466,374],[461,337],[475,292],[475,247]]); ctx.clip(); }
 }
@@ -105,6 +111,21 @@ export function drawPart(ctx, part, image) {
     else { const next = sw / ratio; sy += (sh - next) / 2; sh = next; }
   }
   ctx.save();
+  if (part.region === 'face' || part.region === 'classicHair') {
+    const layer = document.createElement('canvas'); layer.width = 1024; layer.height = 1536;
+    const local = layer.getContext('2d'); local.save(); clipRegion(local, part.region);
+    local.drawImage(image, sx, sy, sw, sh, dx, dy, dw, dh); local.restore();
+    // Keep the original movie face. Shorten and straighten the neck below it.
+    const chin = 282, chest = 399;
+    ctx.drawImage(layer, 0, 0, 1024, chin, 13, 18, 1024, chin);
+    if (part.region === 'face') { ctx.save(); ctx.transform(1,0,.11,1,-33,0); ctx.drawImage(layer,0,chin,1024,chest-chin,13,chin+18,1024,99); ctx.restore(); ctx.restore(); return; }
+    for (let y = chin; y < chest; y += 1) {
+      const t = (y - chin) / (chest - chin);
+      ctx.drawImage(layer, 0, y, 1024, 1, 13 + 8 * t, chin + 18 + t * 99, 1024, 1.1);
+    }
+    ctx.drawImage(layer, 0, chest, 1024, 1536 - chest, 21, chest, 1024, 1536 - chest);
+    ctx.restore(); return;
+  }
   if (part.region) clipRegion(ctx, part.region);
   if (part.opacity !== undefined) ctx.globalAlpha = part.opacity;
   if (part.filter) ctx.filter = part.filter;
@@ -114,7 +135,9 @@ export function drawPart(ctx, part, image) {
     const step = 2;
     for (let row = 0; row < sh; row += step) {
       const height = Math.min(step + .25, sh - row);
-      const scale = 1 + (part.upperScale - 1) * Math.max(0, 1 - row / sh / .31);
+      const t = row / sh;
+      const waist = part.waistScale || 1;
+      const scale = t <= part.waistSource ? part.upperScale + (waist - part.upperScale) * t / part.waistSource : waist + (1 - waist) * Math.min(1, (t - part.waistSource) / .42);
       const width = dw * scale;
       const mapY = t => t <= part.waistSource ? t * part.waistTarget / part.waistSource : part.waistTarget + (t - part.waistSource) * (1 - part.waistTarget) / (1 - part.waistSource);
       const y = mapY(row / sh); const nextY = mapY((row + height) / sh);
@@ -133,6 +156,12 @@ export function drawScene(canvas, outfit, assets) {
   for (const part of collectParts(outfit)) {
     if (part.role === 'shadow') {
       ctx.save(); ctx.translate(512, 1434); ctx.scale(1, .18); ctx.fillStyle = 'rgba(67,70,112,.15)'; ctx.beginPath(); ctx.ellipse(0, 0, 130, 70, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    } else if (part.role === 'neckline') {
+      ctx.save(); ctx.beginPath(); ctx.moveTo(484,292); ctx.lineTo(535,292);
+      ctx.bezierCurveTo(534,327,546,337,578,340); ctx.bezierCurveTo(614,338,636,343,635,379);
+      ctx.lineTo(603,481); ctx.lineTo(421,481); ctx.lineTo(389,379);
+      ctx.bezierCurveTo(388,343,410,338,446,340); ctx.bezierCurveTo(478,337,485,327,484,292); ctx.closePath();
+      const skin = ctx.createLinearGradient(389,0,635,0); skin.addColorStop(0,'#c68f9e'); skin.addColorStop(.38,'#edc1cb'); skin.addColorStop(.7,'#f3ccd2'); skin.addColorStop(1,'#cc98a8'); ctx.fillStyle=skin; ctx.fill(); ctx.clip(); const shade=ctx.createLinearGradient(0,292,0,344); shade.addColorStop(0,'rgba(116,65,91,.34)'); shade.addColorStop(.8,'rgba(116,65,91,0)'); ctx.fillStyle=shade; ctx.fillRect(380,292,270,190); ctx.restore();
     } else if (part.role === 'legs') {
       for (const x of [468, 568]) {
         ctx.save(); ctx.beginPath(); ctx.moveTo(x - 31, 948); ctx.bezierCurveTo(x - 38, 1060, x - 29, 1160, x - 24, 1240); ctx.bezierCurveTo(x - 21, 1320, x - 17, 1375, x - 14, 1433); ctx.lineTo(x + 14, 1433); ctx.bezierCurveTo(x + 17, 1375, x + 24, 1300, x + 27, 1240); ctx.bezierCurveTo(x + 33, 1150, x + 31, 1060, x + 31, 948); ctx.closePath();

@@ -39,3 +39,8 @@ test('failed image loading leaves the previous scene intact and permits retry', 
   assert.equal(await select('recovered', value => { visible = value; }), true);
   assert.equal(visible, 'recovered');
 });
+
+test('updo back hair stays behind the neck while front hair stays above clothing', async () => {
+ const { collectParts } = await load(); const { defaultOutfit } = await import('../catalog.mjs');
+ for (const hair of ['hair-02','hair-07']) { const parts = collectParts({...defaultOutfit,hair}); const layers=parts.filter(p=>p.itemId===hair); assert.equal(layers.length,2); assert.ok(layers[0].z < parts.find(p=>p.role==='neckline').z); assert.ok(layers[1].z > parts.find(p=>p.itemId==='dress-01').z); assert.equal(layers[1].region,'hairFront'); }
+});

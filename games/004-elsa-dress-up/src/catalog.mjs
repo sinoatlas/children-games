@@ -1,4 +1,4 @@
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 export const WIDTH = 1024;
 export const HEIGHT = 1536;
 export const categories = [
@@ -44,13 +44,13 @@ function separateFrame(index, destination, z) {
 }
 function partsFor(category, i) {
   if (category === 'background') return [frame('backgrounds-atlas.png', i, 3, 2, [0, 0, WIDTH, HEIGHT], 0, { cover: true })];
-  if (category === 'headwear') return [frame('jewelry-atlas.png', i, 4, 4, [369, 30, 286, 154], 100)];
-  if (category === 'necklace') return [frame('jewelry-atlas.png', i + 8, 4, 4, [420, 320, 185, 185], 76)];
-  if (category === 'bag') return [frame('props-atlas.png', i, 4, 4, [260, 690, 200, 230], 82)];
-  if (category === 'wand') return [frame('props-atlas.png', i + 4, 4, 4, [505, 420, 190, 520], 82, { rotation: 20, pivot: [600, 780] })];
+  if (category === 'headwear') return [frame('jewelry-atlas.png', i, 4, 4, [369, 48, 286, 154], 100)];
+  if (category === 'necklace') return [frame('jewelry-atlas.png', i + 8, 4, 4, [430, 331, 164, 150], 76)];
+  if (category === 'bag') return [frame('props-atlas.png', i, 4, 4, [287, 724, 180, 210], 82)];
+  if (category === 'wand') return [frame('props-atlas.png', i + 4, 4, 4, [500, 420, 180, 410], 82, { rotation: 18, pivot: [590, 748] })];
   if (category === 'shoes') return [frame('props-atlas.png', i + 10, 4, 4, [389, 1330, 246, 190], 34)];
-  if (category === 'hair') return i === 0 ? [{ asset: 'mother.png', source: [0, 0, 1, 1], normalized: true, destination: [95, 64, 667, 1376], z: 94, region: 'classicHair', thumbnail: [317, 0, 257, 485] }] : [frame('hair-atlas.png', i, 4, 2, [202, 145 - [81, 83, 77, 75, 85, 83, 87, 96][i] * 500 / 443.5, 620, 500], 94)];
-  if (category === 'dress') return [frame('dresses-atlas.png', i, 5, 2, [205, 339, 614, 1167], 60, { upperScale: 1.7, waistSource: .32, waistTarget: .23 })];
+  if (category === 'hair') return i === 0 ? [{ asset: 'mother.png', source: [0, 0, 1, 1], normalized: true, destination: [95, 64, 667, 1376], z: 94, region: 'classicHair', thumbnail: [317, 0, 257, 485] }] : [frame('hair-atlas.png', i, 4, 2, [202, 163 - [81, 83, 77, 75, 85, 83, 87, 96][i] * 500 / 443.5, 620, 500], 28), frame('hair-atlas.png', i, 4, 2, [202, 163 - [81, 83, 77, 75, 85, 83, 87, 96][i] * 500 / 443.5, 620, 500], 94, { region: 'hairFront' })];
+  if (category === 'dress') return [frame('dresses-atlas.png', i, 5, 2, [205, 339, 614, 1167], 60, { upperScale: 1.7, waistScale: 1.6, waistSource: .28, waistTarget: .232 })];
   if (category === 'top') return [separateFrame(i, [314, 340, 396, 305], 51)];
   if (category === 'skirt') return [separateFrame(i + 6, [272, 610, 480, 455], 60)];
   if (category === 'pants') { const width = [285, 300, 320, 416][i]; return [separateFrame(i + 12, [512 - width / 2, 610, width, i === 1 ? 440 : 820], 35)]; }

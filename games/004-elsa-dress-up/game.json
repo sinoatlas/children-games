@@ -1,12 +1,16 @@
 {
   "id": "004-elsa-dress-up",
   "title": "艾莎的冰雪衣橱",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "web",
   "created_at": "2026-11-05",
   "audience": "3岁女孩，家长可协助打开网页和保存图片",
   "duration": "自由搭配，随时暂停或结束",
-  "themes": ["换装", "审美创作", "冰雪公主"],
+  "themes": [
+    "换装",
+    "审美创作",
+    "冰雪公主"
+  ],
   "status": "家庭网页初版，未实际家庭试玩",
   "files": {
     "web_entry": "src/index.html",
@@ -16,8 +20,15 @@
     "sources": "references/资料来源.md",
     "asset_layout": "references/asset-layout.json"
   },
-  "pdf_pages": {"rulebook": 1},
-  "printing": {"required": false, "optional_guide_pages": [1]},
+  "pdf_pages": {
+    "rulebook": 1
+  },
+  "printing": {
+    "required": false,
+    "optional_guide_pages": [
+      1
+    ]
+  },
   "first_session_material_pages": [],
   "web": {
     "url": "https://youyoustar.cn/prince/",
