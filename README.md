@@ -8,7 +8,7 @@
 |---|---|---|---|
 | [玩偶小医院·苏教生物与图画版](games/001-puppet-hospital/README.md) | 3岁妹妹、初一哥哥与父母 | 角色扮演、家庭合作、初一生物 | [ZIP](downloads/001-puppet-hospital/玩偶小医院苏教生物图画版.zip?raw=true) |
 | [诗画小舞会](games/002-poetry-dance/README.md) | 3岁女孩与父母 | 舞蹈动作、古诗、汉字、亲子合作 | [ZIP](downloads/002-poetry-dance/诗画小舞会亲子套装.zip?raw=true) |
-| [艾莎的冰雪衣橱](games/004-elsa-dress-up/README.md) | 3岁女孩，家长可协助 | [离线 HTML](games/004-elsa-dress-up/艾莎的冰雪衣橱.html?raw=true) · 15 类 109 项 · 无需打印 | [ZIP](downloads/004-elsa-dress-up/艾莎的冰雪衣橱完整套装.zip?raw=true) |
+| [艾莎的冰雪衣橱](games/004-elsa-dress-up/README.md) | 3岁女孩，家长可协助 | [在线玩](https://youyoustar.cn/prince/) · [离线 HTML](games/004-elsa-dress-up/艾莎的冰雪衣橱.html?raw=true) · 15 类 109 项 · 无需打印 | [ZIP](downloads/004-elsa-dress-up/艾莎的冰雪衣橱完整套装.zip?raw=true) |
 
 点击游戏名称查看玩法与开始步骤。纸面游戏下载ZIP后打开其中的“开始这里”，直接使用PDF；网页游戏可下载单文件 HTML 离线打开，完整套装另含源码与家长说明。
 
@@ -50,7 +50,7 @@ children-games/
 
 - **玩偶小医院**：小熊＋S1细胞证件。规则书第2页；材料第1、3、6、8、10、13、14、17、18页，共九页。
 - **诗画小舞会**：小鹅池塘。规则书第2页；材料第1、2、5、7、10页，共五页，只拿水图与水字这一对。
-- **艾莎的冰雪衣橱 2.0.0**　下载并双击 HTML，点一件礼服试穿，再选发型和背景。无需打印，可选家长说明只有 1 页。[原网站](https://youyoustar.cn/prince/)保留旧版入口。
+- **艾莎的冰雪衣橱 2.0.0**　[直接打开衣橱](https://youyoustar.cn/prince/)，点一件礼服试穿，再选发型和背景。也可下载 HTML 离线玩。无需打印，可选家长说明只有 1 页。
 
 纸面材料按A4、实际大小100%、单面打印，图卡建议彩色。孩子可以指图、坐着做动作或观看，任何环节都能跳过、休息或提前结束。已有两套纸面PDF已核对排版；游戏均尚未实际家庭试玩。
 

@@ -1,8 +1,8 @@
 # 艾莎的冰雪衣橱
 
-**[下载单文件 HTML](艾莎的冰雪衣橱.html?raw=true)　[完整 ZIP](../../downloads/004-elsa-dress-up/艾莎的冰雪衣橱完整套装.zip?raw=true)　[操作说明](printable/家长操作说明.pdf)**
+**[在线玩](https://youyoustar.cn/prince/)　[下载单文件 HTML](艾莎的冰雪衣橱.html?raw=true)　[完整 ZIP](../../downloads/004-elsa-dress-up/艾莎的冰雪衣橱完整套装.zip?raw=true)　[操作说明](printable/家长操作说明.pdf)**
 
-离线版 2.0.0，2026 年 12 月 12 日。只要把 HTML 保存在电脑上，用浏览器双击打开。完整包请先解压。无需安装、联网或打印。可选家长说明只有 1 页。手机和平板如只显示文件预览，可把文件交给支持本地 HTML 脚本的浏览器打开。
+2.0.0 于 2026 年 12 月 12 日上线。电脑、手机和平板可直接打开网址。第一次打开需加载约 8.4 MB 的压缩文件。想离线玩，可把 HTML 保存在电脑上，双击用浏览器打开。完整包请先解压。无需安装或打印，可选家长说明只有 1 页。
 
 ![电脑上的试衣镜和衣橱](references/桌面预览.jpg)
 
@@ -21,12 +21,12 @@
 
 - 弯箭头可以撤销和重做。最多保留 50 步，同一套衣服联动替换算一步。「随机」和「还原」也能撤销。
 - 收藏最多 24 套，点击照片穿回。「移出」需要再次确认。当前搭配、音效和收藏尝试保存在本机浏览器。清理数据、移动文件、隐私浏览或禁用存储都可能让收藏无法恢复。重要照片请另存。
-- 旧版 [网站入口](https://youyoustar.cn/prince/) 和 `src/index.html` 独立保留。本次未部署网站。新旧存档互相独立。
+- 线上和离线版各自保存搭配。新版不会自动导入旧版收藏。网站只提供 2.0.0。[查看上线检查记录](references/deployment-2026-12-12.md)
 - [手机预览](references/手机预览.jpg) · [贴合设计与验收](references/离线版说明.md) · [图像来源](references/资料来源.md) · [新增图像提示词](references/studio-prompts.json)
 
 ## 维护
 
-`src/studio/` 存放离线版的界面、目录、人物渲染和交互。运行成品无需任何依赖。重新构建时使用 Node.js 和 sharp，测试用 Playwright 与 Chromium。可用环境变量 CHROME 指向本机 Chromium。说明书使用根目录的 Python 依赖和 Windows 黑体。
+`src/studio/` 存放线上和离线共用的界面、目录、人物渲染和交互。两种入口使用同一份 HTML。运行成品无需任何依赖。重新构建时使用 Node.js 和 sharp，测试用 Playwright 与 Chromium。可用环境变量 CHROME 指向本机 Chromium。说明书使用根目录的 Python 依赖和 Windows 黑体。
 
 在仓库根目录运行
 
@@ -38,4 +38,4 @@ python scripts/package_game.py 004-elsa-dress-up
 python scripts/check_library.py
 ```
 
-验证前应将目录、ZIP 和校验清单同步。工作区有未登记草案时，使用 `--root` 检查只含交付文件的快照。旧网页源码、测试、素材清单和部署记录保留供回查。家庭实际试玩尚未进行。
+验证前应将目录、ZIP 和校验清单同步。工作区有未登记草案时，使用 `--root` 检查只含交付文件的快照。发布 2.0.0 时，将上面构建的 HTML 作为网站的 `prince/index.html`。仓库中较早的 `tools/build.mjs` 和 `tools/publish.py` 用于 1.x，不能用于发布当前版本。家庭实际试玩尚未进行。
