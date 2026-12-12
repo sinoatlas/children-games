@@ -1,0 +1,76 @@
+{
+  "id": "005-mulan-wardrobe",
+  "title": "花木兰的锦绣衣橱",
+  "version": "1.0.0",
+  "type": "web",
+  "audience": "3岁起，家长可陪玩",
+  "duration": "自由搭配，一次也可以只完成一张花笺",
+  "themes": [
+    "国风换装",
+    "图形配对",
+    "亲子创作"
+  ],
+  "created_at": "2026-12-12",
+  "status": "离线单文件 HTML，未进行家庭实际试玩。",
+  "files": {
+    "web_entry": "花木兰的锦绣衣橱.html",
+    "wardrobe": "src/catalog.mjs",
+    "rules_source": "editable/玩法说明.md",
+    "sources": "references/创作与验收.md",
+    "asset_layout": "references/layout.json",
+    "prompts": "references/prompts.json",
+    "desktop": "references/电脑预览.jpg",
+    "mobile": "references/手机预览.jpg"
+  },
+  "pdf_pages": {},
+  "printing": {
+    "required": false
+  },
+  "first_session_material_pages": [],
+  "web": {
+    "orientation": "portrait-and-landscape",
+    "category_count": 15,
+    "item_count": 101,
+    "character_item_count": 92,
+    "background_count": 9,
+    "preset_count": 12,
+    "quest_count": 6,
+    "favorite_limit": 24,
+    "undo_limit": 50,
+    "save_scope": "same-device-same-browser-same-file",
+    "export_format": "PNG",
+    "category_counts": {
+      "dress": 18,
+      "hair": 9,
+      "headwear": 8,
+      "top": 8,
+      "skirt": 7,
+      "pants": 3,
+      "ear": 4,
+      "necklace": 4,
+      "pendant": 4,
+      "silk": 6,
+      "fan": 4,
+      "lantern": 4,
+      "pet": 9,
+      "bird": 4,
+      "background": 9
+    },
+    "offline": true
+  },
+  "assets": [
+    "assets/robes.png",
+    "assets/rides.png",
+    "assets/festival.png",
+    "assets/faces.png",
+    "assets/pieces.png",
+    "assets/lower.png",
+    "assets/charms.png",
+    "assets/adorn.png",
+    "assets/pals.png",
+    "assets/silks.png",
+    "assets/courtyard.png",
+    "assets/places.png",
+    "assets/scenery.png"
+  ]
+}

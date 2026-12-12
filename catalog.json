@@ -46,6 +46,22 @@
       "download": "downloads/004-elsa-dress-up/艾莎的冰雪衣橱完整套装.zip",
       "url": "https://youyoustar.cn/prince/",
       "entry": "games/004-elsa-dress-up/艾莎的冰雪衣橱.html"
+    },
+    {
+      "id": "005-mulan-wardrobe",
+      "title": "花木兰的锦绣衣橱",
+      "version": "1.0.0",
+      "type": "web",
+      "audience": "3岁起，家长可陪玩",
+      "duration": "自由搭配，一次也可以只完成一张花笺",
+      "themes": [
+        "国风换装",
+        "图形配对",
+        "亲子创作"
+      ],
+      "path": "games/005-mulan-wardrobe",
+      "download": "downloads/005-mulan-wardrobe/花木兰的锦绣衣橱完整套装.zip",
+      "entry": "games/005-mulan-wardrobe/花木兰的锦绣衣橱.html"
     }
   ]
 }
