@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a5befc">
+<title>艾莎的冰雪衣橱</title>
+<style>/*styles*/</style>
+</head>
+<body>
+<canvas id="backdrop" aria-hidden="true"></canvas>
+<div class="veil"></div><div id="glints" aria-hidden="true"></div>
+<main>
+<section class="stage" aria-label="艾莎的试衣镜">
+ <div id="mirror"><canvas id="doll" width="1380" height="1800" role="img" aria-label="艾莎"></canvas></div>
+ <div class="logo"><span class="jewel" aria-hidden="true"></span><h1>冰雪衣橱</h1><div class="lace"></div></div>
+ <div class="undoBar">
+   <button data-do="undo" class="round" data-icon="undo" aria-label="撤销"></button>
+   <button data-do="redo" class="round" data-icon="redo" aria-label="重做"></button>
+   <button data-do="sound" class="round" data-icon="sound" aria-label="音效"></button>
+ </div>
+ <div id="rail">
+   <button data-do="random"><span data-icon="magic"></span>随机</button>
+   <button data-do="reset"><span data-icon="reset"></span>还原</button>
+   <button data-do="zoom"><span data-icon="zoom"></span><b>放大</b></button>
+   <button data-do="album"><span data-icon="album"></span>相册</button>
+ </div>
+ <div class="ctas">
+   <button class="action pink" data-do="save"><span data-icon="heart"></span><b>收藏搭配</b></button>
+   <button class="action iris" data-do="photo"><span data-icon="camera"></span>拍照保存</button>
+ </div>
+</section>
+<section id="wardrobe" aria-label="衣橱">
+ <nav id="groups" aria-label="分类"></nav>
+ <div class="panel">
+  <div class="crest" aria-hidden="true"></div>
+  <div class="cap">
+   <div class="cabinet"><span data-icon="hanger"></span><h2>我的衣橱</h2></div>
+   <div id="pager"><button data-do="prev" aria-label="上一页" data-icon="prev"></button><span id="counter"></span><button data-do="next" aria-label="下一页" data-icon="next"></button></div>
+  </div>
+  <div class="subrow"><div id="tabs" role="group" aria-label="部位"></div></div>
+  <div id="grid" role="group" aria-label="选择款式"></div>
+  <div id="tint"></div>
+ </div>
+</section>
+</main>
+<dialog id="popup" aria-labelledby="modalTitle"><header><h2 id="modalTitle"></h2><button data-do="close" data-icon="x" aria-label="关闭"></button></header><div id="inside"></div></dialog>
+<div id="message" role="status" aria-live="polite"></div>
+<div id="loading"><span>正在打开冰雪衣橱…</span></div>
+<script>'use strict';
+const payload=/*data*/;
+/*code*/
+</script></body></html>

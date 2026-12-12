@@ -8,9 +8,9 @@
 |---|---|---|---|
 | [玩偶小医院·苏教生物与图画版](games/001-puppet-hospital/README.md) | 3岁妹妹、初一哥哥与父母 | 角色扮演、家庭合作、初一生物 | [ZIP](downloads/001-puppet-hospital/玩偶小医院苏教生物图画版.zip?raw=true) |
 | [诗画小舞会](games/002-poetry-dance/README.md) | 3岁女孩与父母 | 舞蹈动作、古诗、汉字、亲子合作 | [ZIP](downloads/002-poetry-dance/诗画小舞会亲子套装.zip?raw=true) |
-| [艾莎的冰雪衣橱](games/004-elsa-dress-up/README.md) | 3岁女孩，家长可协助 | [在线换装](https://youyoustar.cn/prince/)、13类80项、无需打印 | [ZIP](downloads/004-elsa-dress-up/艾莎的冰雪衣橱完整套装.zip?raw=true) |
+| [艾莎的冰雪衣橱](games/004-elsa-dress-up/README.md) | 3岁女孩，家长可协助 | [离线 HTML](games/004-elsa-dress-up/艾莎的冰雪衣橱.html?raw=true) · 15 类 109 项 · 无需打印 | [ZIP](downloads/004-elsa-dress-up/艾莎的冰雪衣橱完整套装.zip?raw=true) |
 
-点击游戏名称查看玩法与开始步骤。纸面游戏下载ZIP后打开其中的“开始这里”，直接使用PDF；网页游戏可以直接点在线入口，也提供完整源码与可选家长说明。
+点击游戏名称查看玩法与开始步骤。纸面游戏下载ZIP后打开其中的“开始这里”，直接使用PDF；网页游戏可下载单文件 HTML 离线打开，完整套装另含源码与家长说明。
 
 ## 目录结构
 
@@ -50,7 +50,7 @@ children-games/
 
 - **玩偶小医院**：小熊＋S1细胞证件。规则书第2页；材料第1、3、6、8、10、13、14、17、18页，共九页。
 - **诗画小舞会**：小鹅池塘。规则书第2页；材料第1、2、5、7、10页，共五页，只拿水图与水字这一对。
-- **艾莎的冰雪衣橱 1.0.1**：平板横屏打开[网页](https://youyoustar.cn/prince/)，点部位、点款式即可换装。无需打印；可选家长说明只有1页。
+- **艾莎的冰雪衣橱 2.0.0**　下载并双击 HTML，点一件礼服试穿，再选发型和背景。无需打印，可选家长说明只有 1 页。[原网站](https://youyoustar.cn/prince/)保留旧版入口。
 
 纸面材料按A4、实际大小100%、单面打印，图卡建议彩色。孩子可以指图、坐着做动作或观看，任何环节都能跳过、休息或提前结束。已有两套纸面PDF已核对排版；游戏均尚未实际家庭试玩。
 
@@ -63,13 +63,14 @@ python -m pip install -r requirements.txt
 python scripts/build_game.py 001-puppet-hospital
 python scripts/build_game.py 002-poetry-dance
 python games/004-elsa-dress-up/tools/build_guide.py
-node games/004-elsa-dress-up/tools/serve.mjs
+node games/004-elsa-dress-up/tools/offline.cjs
+node games/004-elsa-dress-up/tools/test-offline.cjs
 python scripts/package_game.py 001-puppet-hospital
 python scripts/check_library.py
 ```
 
-网页预览地址为`http://127.0.0.1:5181/prince/`，结束预览按`Ctrl+C`。纸面生成器使用Windows黑体`C:\Windows\Fonts\simhei.ttf`；其他系统需替换字体路径。纸面游戏改Markdown不会自动更新PDF，需修改对应生成脚本；冰雪衣橱的家长说明由`editable/操作说明.md`生成。更新后渲染检查PDF，再更新ZIP及目录中的版本信息。校验器可用`--root 路径`验证干净交付快照，仍会检查其中未登记的游戏目录。
+离线换装游戏可直接打开。重新打包 HTML 需要 Node.js 和 sharp，浏览器测试另需 Playwright。纸面生成器使用Windows黑体`C:\Windows\Fonts\simhei.ttf`；其他系统需替换字体路径。纸面游戏改Markdown不会自动更新PDF，需修改对应生成脚本；冰雪衣橱的家长说明由`editable/操作说明.md`生成。更新后渲染检查PDF，再更新ZIP及目录中的版本信息。校验器可用`--root 路径`验证干净交付快照，仍会检查其中未登记的游戏目录。
 
 新增游戏见[新增游戏规范](docs/新增游戏规范.md)。古诗、生物核对资料和内置ImageGen生成提示词保留在每款游戏的`references/`目录中，插画为虚构人物。
 
-整理日期：2026年11月5日。
+整理日期为 2026 年 12 月 12 日。

@@ -1,0 +1,2005 @@
+{
+  "version": "2.0.0",
+  "canvas": {
+    "width": 1200,
+    "height": 1600
+  },
+  "figure": {
+    "width": 460,
+    "height": 600,
+    "scale": 3,
+    "waist": 199
+  },
+  "categories": [
+    {
+      "id": "dress",
+      "name": "连衣裙",
+      "count": 18
+    },
+    {
+      "id": "outer",
+      "name": "披风",
+      "count": 6
+    },
+    {
+      "id": "hair",
+      "name": "发型",
+      "count": 9
+    },
+    {
+      "id": "headwear",
+      "name": "头饰",
+      "count": 8
+    },
+    {
+      "id": "top",
+      "name": "上衣",
+      "count": 6
+    },
+    {
+      "id": "skirt",
+      "name": "半裙",
+      "count": 6
+    },
+    {
+      "id": "pants",
+      "name": "裤子",
+      "count": 4
+    },
+    {
+      "id": "shoes",
+      "name": "鞋子",
+      "count": 6
+    },
+    {
+      "id": "necklace",
+      "name": "项链",
+      "count": 6
+    },
+    {
+      "id": "gloves",
+      "name": "手套",
+      "count": 4
+    },
+    {
+      "id": "bag",
+      "name": "手包",
+      "count": 4
+    },
+    {
+      "id": "wand",
+      "name": "魔法杖",
+      "count": 6
+    },
+    {
+      "id": "wing",
+      "name": "翅膀",
+      "count": 8
+    },
+    {
+      "id": "pet",
+      "name": "伙伴",
+      "count": 6
+    },
+    {
+      "id": "background",
+      "name": "背景",
+      "count": 12
+    }
+  ],
+  "item_count": 109,
+  "preset_count": 12,
+  "assets": [
+    {
+      "file": "assets/places.png",
+      "sha256": "611b463d16efd0af0993ac03d91e2c04373ce3090d5e552d94275b032ee0ddf8"
+    },
+    {
+      "file": "assets/silk.png",
+      "sha256": "0e11ccad50f046ef2c664865c3ca362a2f736c94b99b5531b0e68f844e1c9a43"
+    },
+    {
+      "file": "assets/dresses-atlas.png",
+      "sha256": "8225c65c6f5d24291be32146b2df6873eea21d1214347b842409d18ea25ef36e"
+    },
+    {
+      "file": "assets/gown.png",
+      "sha256": "12c5d9dc4cd45e73feb307c31a765270fef8db9d2d6f0423e2f9c79ebb7e257f"
+    },
+    {
+      "file": "assets/hair-atlas.png",
+      "sha256": "e6a134ee5f02dd2b7697521a4fe2e5d4088bbd46a4701af80860fb2e3a7387eb"
+    },
+    {
+      "file": "assets/jewelry-atlas.png",
+      "sha256": "c25958042783f623efdac32b4b66498fa2611a65921cc30a18b6ae85c215cd27"
+    },
+    {
+      "file": "assets/outer-atlas.png",
+      "sha256": "fec260db33b1470ded264d6cca01c97a921ba6944f002f8abfaa00dc406f8320"
+    },
+    {
+      "file": "assets/props-atlas.png",
+      "sha256": "d1321a397e4911319af046867d0f65f729f0e103a039a47f8d4c3ea0e149e6e7"
+    },
+    {
+      "file": "assets/separates-atlas.png",
+      "sha256": "688c06069a80122c803aff6ad16307d791a9c310997869bb4048ea63292c187d"
+    },
+    {
+      "file": "assets/pet.png",
+      "sha256": "6753015dacc963fe9a7bc38a2cd01cad3521fdd148f4ca124cbf3ca22a2b2c4c"
+    },
+    {
+      "file": "assets/wing.png",
+      "sha256": "67e74d36b760053463087e4d5041947fa238814b1d9a8da433f1d580bf4524bb"
+    },
+    {
+      "file": "assets/reference.jpg",
+      "sha256": "b53374aa8b1176c304f4021279202c98a6cc5db83aa47f01460dafa3efc1f1af"
+    },
+    {
+      "file": "assets/bg.png",
+      "sha256": "6dd8930824ac95093146ab75f2457bcb33dae38084b6fae79cc0c48cd607d3d7"
+    },
+    {
+      "file": "assets/backgrounds-atlas.png",
+      "sha256": "4885ca20948975bf85ab74c3b8c92854664419169e9138f64dc75c9969e66468"
+    }
+  ],
+  "items": [
+    {
+      "category": "dress",
+      "id": "dress-0",
+      "i": 0,
+      "name": "冰晶之心",
+      "parts": [
+        {
+          "asset": "silk.png",
+          "source": [
+            0,
+            38,
+            619,
+            1187
+          ]
+        }
+      ]
+    },
+    {
+      "category": "dress",
+      "id": "dress-1",
+      "i": 1,
+      "name": "桃花朵朵",
+      "parts": [
+        {
+          "asset": "silk.png",
+          "source": [
+            620,
+            36,
+            634,
+            1189
+          ]
+        }
+      ]
+    },
+    {
+      "category": "dress",
+      "id": "dress-2",
+      "i": 2,
+      "name": "蝶影轻纱",
+      "parts": [
+        {
+          "asset": "dresses-atlas.png",
+          "source": [
+            1200,
+            8,
+            368,
+            378
+          ]
+        }
+      ]
+    },
+    {
+      "category": "dress",
+      "id": "dress-3",
+      "i": 3,
+      "name": "月光星河",
+      "parts": [
+        {
+          "asset": "gown.png",
+          "source": [
+            774,
+            5,
+            375,
+            489
+          ]
+        }
+      ]
+    },
+    {
+      "category": "dress",
+      "id": "dress-4",
+      "i": 4,
+      "name": "金色玫瑰",
+      "parts": [
+        {
+          "asset": "gown.png",
+          "source": [
+            388,
+            15,
+            379,
+            479
+          ]
+        }
+      ]
+    },
+    {
+      "category": "dress",
+      "id": "dress-5",
+      "i": 5,
+      "name": "翡翠森林",
+      "parts": [
+        {
+          "asset": "gown.png",
+          "source": [
+            388,
+            522,
+            378,
+            495
+          ]
+        }
+      ]
+    },
+    {
+      "category": "dress",
+      "id": "dress-6",
+      "i": 6,
+      "name": "冬日红绒",
+      "parts": [
+        {
+          "asset": "gown.png",
+          "source": [
+            2,
+            7,
+            380,
+            486
+          ]
+        }
+      ]
+    },
+    {
+      "category": "dress",
+      "id": "dress-7",
+      "i": 7,
+      "name": "人鱼之歌",
+      "parts": [
+        {
+          "asset": "gown.png",
+          "source": [
+            1157,
+            11,
+            374,
+            484
+          ]
+        }
+      ]
+    },
+    {
+      "category": "dress",
+      "id": "dress-8",
+      "i": 8,
+      "name": "彩虹花瓣",
+      "parts": [
+        {
+          "asset": "dresses-atlas.png",
+          "source": [
+            12,
+            404,
+            385,
+            378
+          ]
+        }
+      ]
+    },
+    {
+      "category": "dress",
+      "id": "dress-9",
+      "i": 9,
+      "name": "银雪舞会",
+      "parts": [
+        {
+          "asset": "dresses-atlas.png",
+          "source": [
+            425,
+            8,
+            355,
+            378
+          ]
+        }
+      ]
+    },
+    {
+      "category": "dress",
+      "id": "dress-10",
+      "i": 10,
+      "name": "暮蓝星海",
+      "parts": [
+        {
+          "asset": "dresses-atlas.png",
+          "source": [
+            1595,
+            9,
+            367,
+            375
+          ]
+        }
+      ]
+    },
+    {
+      "category": "dress",
+      "id": "dress-11",
+      "i": 11,
+      "name": "晨露珍珠",
+      "parts": [
+        {
+          "asset": "dresses-atlas.png",
+          "source": [
+            397,
+            404,
+            391,
+            379
+          ]
+        }
+      ]
+    },
+    {
+      "category": "dress",
+      "id": "dress-12",
+      "i": 12,
+      "name": "春日雏菊",
+      "parts": [
+        {
+          "asset": "dresses-atlas.png",
+          "source": [
+            806,
+            404,
+            372,
+            378
+          ]
+        }
+      ]
+    },
+    {
+      "category": "dress",
+      "id": "dress-13",
+      "i": 13,
+      "name": "玫瑰缎带",
+      "parts": [
+        {
+          "asset": "dresses-atlas.png",
+          "source": [
+            1193,
+            404,
+            384,
+            378
+          ]
+        }
+      ]
+    },
+    {
+      "category": "dress",
+      "id": "dress-14",
+      "i": 14,
+      "name": "极光水晶",
+      "parts": [
+        {
+          "asset": "dresses-atlas.png",
+          "source": [
+            1589,
+            404,
+            381,
+            378
+          ]
+        }
+      ]
+    },
+    {
+      "category": "dress",
+      "id": "dress-15",
+      "i": 15,
+      "name": "桃花锦绣",
+      "parts": [
+        {
+          "asset": "gown.png",
+          "source": [
+            3,
+            512,
+            380,
+            501
+          ]
+        }
+      ]
+    },
+    {
+      "category": "dress",
+      "id": "dress-16",
+      "i": 16,
+      "name": "莓果甜心",
+      "parts": [
+        {
+          "asset": "gown.png",
+          "source": [
+            770,
+            522,
+            382,
+            493
+          ]
+        }
+      ]
+    },
+    {
+      "category": "dress",
+      "id": "dress-17",
+      "i": 17,
+      "name": "青花瓷语",
+      "parts": [
+        {
+          "asset": "gown.png",
+          "source": [
+            1152,
+            512,
+            381,
+            502
+          ]
+        }
+      ]
+    },
+    {
+      "category": "outer",
+      "id": "outer-0",
+      "i": 0,
+      "name": "飞雪轻纱",
+      "parts": [
+        {
+          "asset": "outer-atlas.png",
+          "source": [
+            46,
+            22,
+            464,
+            468
+          ]
+        }
+      ]
+    },
+    {
+      "category": "outer",
+      "id": "outer-1",
+      "i": 1,
+      "name": "雪绒斗篷",
+      "parts": [
+        {
+          "asset": "outer-atlas.png",
+          "source": [
+            533,
+            68,
+            473,
+            316
+          ]
+        }
+      ]
+    },
+    {
+      "category": "outer",
+      "id": "outer-2",
+      "i": 2,
+      "name": "落樱花雨",
+      "parts": [
+        {
+          "asset": "outer-atlas.png",
+          "source": [
+            1025,
+            21,
+            471,
+            472
+          ]
+        }
+      ]
+    },
+    {
+      "category": "outer",
+      "id": "outer-3",
+      "i": 3,
+      "name": "蝶翼披肩",
+      "parts": [
+        {
+          "asset": "outer-atlas.png",
+          "source": [
+            44,
+            591,
+            453,
+            380
+          ]
+        }
+      ]
+    },
+    {
+      "category": "outer",
+      "id": "outer-4",
+      "i": 4,
+      "name": "流星夜幕",
+      "parts": [
+        {
+          "asset": "outer-atlas.png",
+          "source": [
+            521,
+            523,
+            481,
+            470
+          ]
+        }
+      ]
+    },
+    {
+      "category": "outer",
+      "id": "outer-5",
+      "i": 5,
+      "name": "绿野花藤",
+      "parts": [
+        {
+          "asset": "outer-atlas.png",
+          "source": [
+            1035,
+            523,
+            448,
+            473
+          ]
+        }
+      ]
+    },
+    {
+      "category": "hair",
+      "id": "hair-0",
+      "i": 0,
+      "name": "冰雪侧辫",
+      "parts": [
+        {
+          "asset": "reference.jpg",
+          "source": [
+            128,
+            8,
+            86,
+            181
+          ]
+        }
+      ]
+    },
+    {
+      "category": "hair",
+      "id": "hair-1",
+      "i": 1,
+      "name": "典雅盘发",
+      "parts": [
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            556,
+            19,
+            218,
+            308
+          ]
+        }
+      ]
+    },
+    {
+      "category": "hair",
+      "id": "hair-2",
+      "i": 2,
+      "name": "柔顺长发",
+      "parts": [
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            974,
+            13,
+            269,
+            424
+          ]
+        }
+      ]
+    },
+    {
+      "category": "hair",
+      "id": "hair-3",
+      "i": 3,
+      "name": "浪漫卷发",
+      "parts": [
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            1394,
+            9,
+            311,
+            427
+          ]
+        }
+      ]
+    },
+    {
+      "category": "hair",
+      "id": "hair-4",
+      "i": 4,
+      "name": "花冠编发",
+      "parts": [
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            77,
+            456,
+            287,
+            417
+          ]
+        }
+      ]
+    },
+    {
+      "category": "hair",
+      "id": "hair-5",
+      "i": 5,
+      "name": "俏皮双辫",
+      "parts": [
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            558,
+            458,
+            214,
+            421
+          ]
+        }
+      ]
+    },
+    {
+      "category": "hair",
+      "id": "hair-6",
+      "i": 6,
+      "name": "花环盘发",
+      "parts": [
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            999,
+            458,
+            220,
+            302
+          ]
+        }
+      ]
+    },
+    {
+      "category": "hair",
+      "id": "hair-7",
+      "i": 7,
+      "name": "高马尾",
+      "parts": [
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            1383,
+            450,
+            270,
+            429
+          ]
+        }
+      ]
+    },
+    {
+      "category": "hair",
+      "id": "hair-8",
+      "i": 8,
+      "name": "蓬松编发",
+      "parts": [
+        {
+          "asset": "hair-atlas.png",
+          "source": [
+            117,
+            12,
+            221,
+            428
+          ]
+        }
+      ]
+    },
+    {
+      "category": "headwear",
+      "id": "headwear-0",
+      "i": 0,
+      "name": "水晶冠",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            33,
+            26,
+            259,
+            222
+          ]
+        }
+      ]
+    },
+    {
+      "category": "headwear",
+      "id": "headwear-1",
+      "i": 1,
+      "name": "雪花皇冠",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            334,
+            41,
+            277,
+            196
+          ]
+        }
+      ]
+    },
+    {
+      "category": "headwear",
+      "id": "headwear-2",
+      "i": 2,
+      "name": "珍珠发箍",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            650,
+            48,
+            268,
+            196
+          ]
+        }
+      ]
+    },
+    {
+      "category": "headwear",
+      "id": "headwear-3",
+      "i": 3,
+      "name": "樱花花环",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            955,
+            57,
+            289,
+            182
+          ]
+        }
+      ]
+    },
+    {
+      "category": "headwear",
+      "id": "headwear-4",
+      "i": 4,
+      "name": "紫蝶花冠",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            27,
+            348,
+            280,
+            186
+          ]
+        }
+      ]
+    },
+    {
+      "category": "headwear",
+      "id": "headwear-5",
+      "i": 5,
+      "name": "金星王冠",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            339,
+            340,
+            281,
+            190
+          ]
+        }
+      ]
+    },
+    {
+      "category": "headwear",
+      "id": "headwear-6",
+      "i": 6,
+      "name": "蓝色丝结",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            670,
+            381,
+            238,
+            150
+          ]
+        }
+      ]
+    },
+    {
+      "category": "headwear",
+      "id": "headwear-7",
+      "i": 7,
+      "name": "银叶发带",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            956,
+            350,
+            294,
+            185
+          ]
+        }
+      ]
+    },
+    {
+      "category": "top",
+      "id": "top-0",
+      "i": 0,
+      "name": "冰晶上衣",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            62,
+            11,
+            171,
+            232
+          ]
+        }
+      ]
+    },
+    {
+      "category": "top",
+      "id": "top-1",
+      "i": 1,
+      "name": "奶油泡袖",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            299,
+            27,
+            255,
+            199
+          ]
+        }
+      ]
+    },
+    {
+      "category": "top",
+      "id": "top-2",
+      "i": 2,
+      "name": "樱花小衫",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            574,
+            25,
+            265,
+            207
+          ]
+        }
+      ]
+    },
+    {
+      "category": "top",
+      "id": "top-3",
+      "i": 3,
+      "name": "紫蝶短衫",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            857,
+            21,
+            256,
+            196
+          ]
+        }
+      ]
+    },
+    {
+      "category": "top",
+      "id": "top-4",
+      "i": 4,
+      "name": "星星衬衣",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            20,
+            268,
+            251,
+            235
+          ]
+        }
+      ]
+    },
+    {
+      "category": "top",
+      "id": "top-5",
+      "i": 5,
+      "name": "雏菊背心",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            341,
+            271,
+            159,
+            231
+          ]
+        }
+      ]
+    },
+    {
+      "category": "skirt",
+      "id": "skirt-0",
+      "i": 0,
+      "name": "冰蓝纱裙",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            562,
+            273,
+            268,
+            233
+          ]
+        }
+      ]
+    },
+    {
+      "category": "skirt",
+      "id": "skirt-1",
+      "i": 1,
+      "name": "珍珠百褶",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            854,
+            271,
+            250,
+            233
+          ]
+        }
+      ]
+    },
+    {
+      "category": "skirt",
+      "id": "skirt-2",
+      "i": 2,
+      "name": "樱花花瓣",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            17,
+            538,
+            251,
+            236
+          ]
+        }
+      ]
+    },
+    {
+      "category": "skirt",
+      "id": "skirt-3",
+      "i": 3,
+      "name": "紫蝶蓬裙",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            287,
+            541,
+            267,
+            226
+          ]
+        }
+      ]
+    },
+    {
+      "category": "skirt",
+      "id": "skirt-4",
+      "i": 4,
+      "name": "金星缎裙",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            566,
+            538,
+            270,
+            233
+          ]
+        }
+      ]
+    },
+    {
+      "category": "skirt",
+      "id": "skirt-5",
+      "i": 5,
+      "name": "薄荷蕾丝",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            849,
+            539,
+            266,
+            235
+          ]
+        }
+      ]
+    },
+    {
+      "category": "pants",
+      "id": "pants-0",
+      "i": 0,
+      "name": "冰蓝长裤",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            90,
+            796,
+            109,
+            318
+          ]
+        }
+      ]
+    },
+    {
+      "category": "pants",
+      "id": "pants-1",
+      "i": 1,
+      "name": "珍珠短裤",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            309,
+            826,
+            227,
+            227
+          ]
+        }
+      ]
+    },
+    {
+      "category": "pants",
+      "id": "pants-2",
+      "i": 2,
+      "name": "紫晶灯笼裤",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            638,
+            799,
+            125,
+            314
+          ]
+        }
+      ]
+    },
+    {
+      "category": "pants",
+      "id": "pants-3",
+      "i": 3,
+      "name": "绿野长裤",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            887,
+            798,
+            173,
+            315
+          ]
+        }
+      ]
+    },
+    {
+      "category": "shoes",
+      "id": "shoes-0",
+      "i": 0,
+      "name": "冰晶舞鞋",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            656,
+            649,
+            256,
+            263
+          ]
+        }
+      ]
+    },
+    {
+      "category": "shoes",
+      "id": "shoes-1",
+      "i": 1,
+      "name": "珍珠鞋",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            972,
+            647,
+            255,
+            265
+          ]
+        }
+      ]
+    },
+    {
+      "category": "shoes",
+      "id": "shoes-2",
+      "i": 2,
+      "name": "蝴蝶缎鞋",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            25,
+            963,
+            270,
+            270
+          ]
+        }
+      ]
+    },
+    {
+      "category": "shoes",
+      "id": "shoes-3",
+      "i": 3,
+      "name": "紫晶小鞋",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            338,
+            962,
+            267,
+            271
+          ]
+        }
+      ]
+    },
+    {
+      "category": "shoes",
+      "id": "shoes-4",
+      "i": 4,
+      "name": "白雪短靴",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            667,
+            960,
+            235,
+            268
+          ]
+        }
+      ]
+    },
+    {
+      "category": "shoes",
+      "id": "shoes-5",
+      "i": 5,
+      "name": "雪花绒鞋",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            955,
+            975,
+            286,
+            254
+          ]
+        }
+      ]
+    },
+    {
+      "category": "necklace",
+      "id": "necklace-0",
+      "i": 0,
+      "name": "雪花吊坠",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            39,
+            615,
+            247,
+            281
+          ]
+        }
+      ]
+    },
+    {
+      "category": "necklace",
+      "id": "necklace-1",
+      "i": 1,
+      "name": "蓝水晶",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            351,
+            618,
+            249,
+            261
+          ]
+        }
+      ]
+    },
+    {
+      "category": "necklace",
+      "id": "necklace-2",
+      "i": 2,
+      "name": "珍珠链",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            653,
+            621,
+            259,
+            205
+          ]
+        }
+      ]
+    },
+    {
+      "category": "necklace",
+      "id": "necklace-3",
+      "i": 3,
+      "name": "蝴蝶坠",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            967,
+            619,
+            255,
+            260
+          ]
+        }
+      ]
+    },
+    {
+      "category": "necklace",
+      "id": "necklace-4",
+      "i": 4,
+      "name": "紫晶颈链",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            26,
+            980,
+            275,
+            203
+          ]
+        }
+      ]
+    },
+    {
+      "category": "necklace",
+      "id": "necklace-5",
+      "i": 5,
+      "name": "金星项链",
+      "parts": [
+        {
+          "asset": "jewelry-atlas.png",
+          "source": [
+            345,
+            943,
+            258,
+            259
+          ]
+        }
+      ]
+    },
+    {
+      "category": "gloves",
+      "id": "gloves-0",
+      "i": 0,
+      "name": "冰蓝长纱",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            48,
+            1139,
+            189,
+            253
+          ]
+        }
+      ]
+    },
+    {
+      "category": "gloves",
+      "id": "gloves-1",
+      "i": 1,
+      "name": "珍珠蕾丝",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            305,
+            1176,
+            218,
+            206
+          ]
+        }
+      ]
+    },
+    {
+      "category": "gloves",
+      "id": "gloves-2",
+      "i": 2,
+      "name": "樱粉短缎",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            589,
+            1195,
+            214,
+            182
+          ]
+        }
+      ]
+    },
+    {
+      "category": "gloves",
+      "id": "gloves-3",
+      "i": 3,
+      "name": "紫晶长纱",
+      "parts": [
+        {
+          "asset": "separates-atlas.png",
+          "source": [
+            885,
+            1139,
+            175,
+            256
+          ]
+        }
+      ]
+    },
+    {
+      "category": "bag",
+      "id": "bag-0",
+      "i": 0,
+      "name": "冰晶手包",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            36,
+            18,
+            247,
+            269
+          ]
+        }
+      ]
+    },
+    {
+      "category": "bag",
+      "id": "bag-1",
+      "i": 1,
+      "name": "珍珠小包",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            351,
+            19,
+            244,
+            266
+          ]
+        }
+      ]
+    },
+    {
+      "category": "bag",
+      "id": "bag-2",
+      "i": 2,
+      "name": "樱花小包",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            662,
+            22,
+            245,
+            264
+          ]
+        }
+      ]
+    },
+    {
+      "category": "bag",
+      "id": "bag-3",
+      "i": 3,
+      "name": "紫缎雪花",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            964,
+            19,
+            269,
+            266
+          ]
+        }
+      ]
+    },
+    {
+      "category": "wand",
+      "id": "wand-0",
+      "i": 0,
+      "name": "冰霜之杖",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            92,
+            320,
+            135,
+            295
+          ]
+        }
+      ]
+    },
+    {
+      "category": "wand",
+      "id": "wand-1",
+      "i": 1,
+      "name": "紫星之杖",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            392,
+            320,
+            164,
+            294
+          ]
+        }
+      ]
+    },
+    {
+      "category": "wand",
+      "id": "wand-2",
+      "i": 2,
+      "name": "蝶梦之杖",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            689,
+            334,
+            191,
+            279
+          ]
+        }
+      ]
+    },
+    {
+      "category": "wand",
+      "id": "wand-3",
+      "i": 3,
+      "name": "金色流星",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            1024,
+            320,
+            165,
+            294
+          ]
+        }
+      ]
+    },
+    {
+      "category": "wand",
+      "id": "wand-4",
+      "i": 4,
+      "name": "纯白花语",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            90,
+            634,
+            144,
+            297
+          ]
+        }
+      ]
+    },
+    {
+      "category": "wand",
+      "id": "wand-5",
+      "i": 5,
+      "name": "海洋之心",
+      "parts": [
+        {
+          "asset": "props-atlas.png",
+          "source": [
+            394,
+            634,
+            153,
+            297
+          ]
+        }
+      ]
+    },
+    {
+      "category": "wing",
+      "id": "wing-0",
+      "i": 0,
+      "name": "冰晶之翼",
+      "parts": [
+        {
+          "asset": "wing.png",
+          "source": [
+            16,
+            4,
+            739,
+            250
+          ]
+        }
+      ]
+    },
+    {
+      "category": "wing",
+      "id": "wing-1",
+      "i": 1,
+      "name": "蔷薇蝶翼",
+      "parts": [
+        {
+          "asset": "wing.png",
+          "source": [
+            792,
+            5,
+            721,
+            249
+          ]
+        }
+      ]
+    },
+    {
+      "category": "wing",
+      "id": "wing-2",
+      "i": 2,
+      "name": "天鹅羽翼",
+      "parts": [
+        {
+          "asset": "wing.png",
+          "source": [
+            9,
+            257,
+            751,
+            250
+          ]
+        }
+      ]
+    },
+    {
+      "category": "wing",
+      "id": "wing-3",
+      "i": 3,
+      "name": "月夜星辰",
+      "parts": [
+        {
+          "asset": "wing.png",
+          "source": [
+            776,
+            258,
+            753,
+            240
+          ]
+        }
+      ]
+    },
+    {
+      "category": "wing",
+      "id": "wing-4",
+      "i": 4,
+      "name": "薄荷蜻蜓",
+      "parts": [
+        {
+          "asset": "wing.png",
+          "source": [
+            12,
+            513,
+            745,
+            229
+          ]
+        }
+      ]
+    },
+    {
+      "category": "wing",
+      "id": "wing-5",
+      "i": 5,
+      "name": "凤凰之羽",
+      "parts": [
+        {
+          "asset": "wing.png",
+          "source": [
+            783,
+            501,
+            739,
+            249
+          ]
+        }
+      ]
+    },
+    {
+      "category": "wing",
+      "id": "wing-6",
+      "i": 6,
+      "name": "紫蝶星光",
+      "parts": [
+        {
+          "asset": "wing.png",
+          "source": [
+            11,
+            752,
+            747,
+            267
+          ]
+        }
+      ]
+    },
+    {
+      "category": "wing",
+      "id": "wing-7",
+      "i": 7,
+      "name": "彩虹精灵",
+      "parts": [
+        {
+          "asset": "wing.png",
+          "source": [
+            777,
+            752,
+            751,
+            267
+          ]
+        }
+      ]
+    },
+    {
+      "category": "pet",
+      "id": "pet-0",
+      "i": 0,
+      "name": "小雪狐",
+      "parts": [
+        {
+          "asset": "pet.png",
+          "source": [
+            49,
+            6,
+            391,
+            479
+          ]
+        }
+      ]
+    },
+    {
+      "category": "pet",
+      "id": "pet-1",
+      "i": 1,
+      "name": "垂耳兔",
+      "parts": [
+        {
+          "asset": "pet.png",
+          "source": [
+            565,
+            48,
+            399,
+            428
+          ]
+        }
+      ]
+    },
+    {
+      "category": "pet",
+      "id": "pet-2",
+      "i": 2,
+      "name": "紫晶龙",
+      "parts": [
+        {
+          "asset": "pet.png",
+          "source": [
+            1078,
+            1,
+            413,
+            488
+          ]
+        }
+      ]
+    },
+    {
+      "category": "pet",
+      "id": "pet-3",
+      "i": 3,
+      "name": "梅花鹿",
+      "parts": [
+        {
+          "asset": "pet.png",
+          "source": [
+            74,
+            500,
+            348,
+            504
+          ]
+        }
+      ]
+    },
+    {
+      "category": "pet",
+      "id": "pet-4",
+      "i": 4,
+      "name": "星星猫",
+      "parts": [
+        {
+          "asset": "pet.png",
+          "source": [
+            531,
+            500,
+            423,
+            502
+          ]
+        }
+      ]
+    },
+    {
+      "category": "pet",
+      "id": "pet-5",
+      "i": 5,
+      "name": "小企鹅",
+      "parts": [
+        {
+          "asset": "pet.png",
+          "source": [
+            1087,
+            532,
+            373,
+            470
+          ]
+        }
+      ]
+    },
+    {
+      "category": "background",
+      "id": "background-0",
+      "i": 0,
+      "name": "极光雪境",
+      "parts": [
+        {
+          "asset": "bg.png",
+          "source": [
+            0,
+            0,
+            1254,
+            1254
+          ]
+        }
+      ]
+    },
+    {
+      "category": "background",
+      "id": "background-1",
+      "i": 1,
+      "name": "落日城堡",
+      "parts": [
+        {
+          "asset": "backgrounds-atlas.png",
+          "source": [
+            3,
+            3,
+            506,
+            506
+          ]
+        }
+      ]
+    },
+    {
+      "category": "background",
+      "id": "background-2",
+      "i": 2,
+      "name": "水晶冰宫",
+      "parts": [
+        {
+          "asset": "backgrounds-atlas.png",
+          "source": [
+            515,
+            3,
+            506,
+            506
+          ]
+        }
+      ]
+    },
+    {
+      "category": "background",
+      "id": "background-3",
+      "i": 3,
+      "name": "春日花园",
+      "parts": [
+        {
+          "asset": "backgrounds-atlas.png",
+          "source": [
+            1027,
+            3,
+            506,
+            506
+          ]
+        }
+      ]
+    },
+    {
+      "category": "background",
+      "id": "background-4",
+      "i": 4,
+      "name": "星月露台",
+      "parts": [
+        {
+          "asset": "backgrounds-atlas.png",
+          "source": [
+            3,
+            515,
+            506,
+            506
+          ]
+        }
+      ]
+    },
+    {
+      "category": "background",
+      "id": "background-5",
+      "i": 5,
+      "name": "缤纷花田",
+      "parts": [
+        {
+          "asset": "backgrounds-atlas.png",
+          "source": [
+            515,
+            515,
+            506,
+            506
+          ]
+        }
+      ]
+    },
+    {
+      "category": "background",
+      "id": "background-6",
+      "i": 6,
+      "name": "静谧湖畔",
+      "parts": [
+        {
+          "asset": "backgrounds-atlas.png",
+          "source": [
+            1027,
+            515,
+            506,
+            506
+          ]
+        }
+      ]
+    },
+    {
+      "category": "background",
+      "id": "background-7",
+      "i": 7,
+      "name": "海底宫殿",
+      "parts": [
+        {
+          "asset": "places.png",
+          "source": [
+            3,
+            3,
+            506,
+            506
+          ]
+        }
+      ]
+    },
+    {
+      "category": "background",
+      "id": "background-8",
+      "i": 8,
+      "name": "梅林灯会",
+      "parts": [
+        {
+          "asset": "places.png",
+          "source": [
+            515,
+            3,
+            506,
+            506
+          ]
+        }
+      ]
+    },
+    {
+      "category": "background",
+      "id": "background-9",
+      "i": 9,
+      "name": "流金舞厅",
+      "parts": [
+        {
+          "asset": "places.png",
+          "source": [
+            1027,
+            3,
+            506,
+            506
+          ]
+        }
+      ]
+    },
+    {
+      "category": "background",
+      "id": "background-10",
+      "i": 10,
+      "name": "萤火森林",
+      "parts": [
+        {
+          "asset": "places.png",
+          "source": [
+            3,
+            515,
+            506,
+            506
+          ]
+        }
+      ]
+    },
+    {
+      "category": "background",
+      "id": "background-11",
+      "i": 11,
+      "name": "糖果乐园",
+      "parts": [
+        {
+          "asset": "places.png",
+          "source": [
+            515,
+            515,
+            506,
+            506
+          ]
+        }
+      ]
+    }
+  ]
+}
