@@ -11,12 +11,13 @@
     "亲子创作"
   ],
   "created_at": "2026-12-12",
-  "status": "离线单文件 HTML，未进行家庭实际试玩。",
+  "status": "1.0.1 已上线，另提供离线单文件。未进行家庭实际试玩。",
   "files": {
     "web_entry": "花木兰的锦绣衣橱.html",
     "wardrobe": "src/catalog.mjs",
     "rules_source": "editable/玩法说明.md",
     "sources": "references/创作与验收.md",
+    "deployment": "references/deployment-2026-12-12.md",
     "asset_layout": "references/layout.json",
     "prompts": "references/prompts.json",
     "figure_comparison": "references/头颈比例对比.jpg",
@@ -29,6 +30,7 @@
   },
   "first_session_material_pages": [],
   "web": {
+    "url": "https://youyoustar.cn/mulan/",
     "orientation": "portrait-and-landscape",
     "category_count": 15,
     "item_count": 101,

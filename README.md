@@ -9,7 +9,7 @@
 | [玩偶小医院·苏教生物与图画版](games/001-puppet-hospital/README.md) | 3岁妹妹、初一哥哥与父母 | 角色扮演、家庭合作、初一生物 | [ZIP](downloads/001-puppet-hospital/玩偶小医院苏教生物图画版.zip?raw=true) |
 | [诗画小舞会](games/002-poetry-dance/README.md) | 3岁女孩与父母 | 舞蹈动作、古诗、汉字、亲子合作 | [ZIP](downloads/002-poetry-dance/诗画小舞会亲子套装.zip?raw=true) |
 | [艾莎的冰雪衣橱](games/004-elsa-dress-up/README.md) | 3岁女孩，家长可协助 | [在线玩](https://youyoustar.cn/prince/) · [离线 HTML](games/004-elsa-dress-up/艾莎的冰雪衣橱.html?raw=true) · 15 类 109 项 · 无需打印 | [ZIP](downloads/004-elsa-dress-up/艾莎的冰雪衣橱完整套装.zip?raw=true) |
-| [花木兰的锦绣衣橱](games/005-mulan-wardrobe/README.md) | 3岁起，家长可陪玩 | [离线 HTML](games/005-mulan-wardrobe/花木兰的锦绣衣橱.html?raw=true) · 101 项搭配 · 6 张花笺 · 无需打印 | [ZIP](downloads/005-mulan-wardrobe/花木兰的锦绣衣橱完整套装.zip?raw=true) |
+| [花木兰的锦绣衣橱](games/005-mulan-wardrobe/README.md) | 3岁起，家长可陪玩 | [在线玩](https://youyoustar.cn/mulan/) · [离线 HTML](games/005-mulan-wardrobe/花木兰的锦绣衣橱.html?raw=true) · 101 项搭配 · 6 张花笺 · 无需打印 | [ZIP](downloads/005-mulan-wardrobe/花木兰的锦绣衣橱完整套装.zip?raw=true) |
 
 点击游戏名称查看玩法与开始步骤。纸面游戏下载ZIP后打开其中的“开始这里”，直接使用PDF；网页游戏可下载单文件 HTML 离线打开，完整套装另含源码与家长说明。
 
@@ -36,10 +36,12 @@ children-games/
 ├── downloads/                 按游戏编号保存的完整ZIP
 ├── docs/
 │   ├── 新增游戏规范.md        后续统一按这个结构添加
+│   ├── 儿童换装游戏设计规范.md 人物、试穿、操作与验收
 │   └── templates/            游戏信息与说明模板
 ├── scripts/
 │   ├── build_game.py          重新生成一款游戏的PDF与源稿
 │   ├── package_game.py        更新对应完整ZIP
+│   ├── preview_dressup.cjs    生成换装游戏试穿对照图
 │   └── check_library.py       检查纸面/网页目录、PDF、素材和下载包
 ├── requirements.txt          PDF生成依赖
 ├── SHA256SUMS.txt             文件完整性清单
@@ -53,11 +55,13 @@ children-games/
 - **玩偶小医院**：小熊＋S1细胞证件。规则书第2页；材料第1、3、6、8、10、13、14、17、18页，共九页。
 - **诗画小舞会**：小鹅池塘。规则书第2页；材料第1、2、5、7、10页，共五页，只拿水图与水字这一对。
 - **艾莎的冰雪衣橱 2.0.0**　[直接打开衣橱](https://youyoustar.cn/prince/)，点一件礼服试穿，再选发型和背景。也可下载 HTML 离线玩。无需打印，可选家长说明只有 1 页。
-- **花木兰的锦绣衣橱 1.0.1**　双击 HTML，选裙装或骑装。也可以点「花笺」，和木兰一起找齐三样图案，收集花印。无需打印。
+- **花木兰的锦绣衣橱 1.0.1**　[直接打开衣橱](https://youyoustar.cn/mulan/)，选裙装或骑装。也可以点「花笺」，和木兰一起找齐三样图案，收集花印。可离线玩，无需打印。
 
 纸面材料按A4、实际大小100%、单面打印，图卡建议彩色。孩子可以指图、坐着做动作或观看，任何环节都能跳过、休息或提前结束。已有两套纸面PDF已核对排版；游戏均尚未实际家庭试玩。
 
 ## 修改、生成与新增
+
+做下一款换装游戏时，先看[儿童换装游戏设计规范](docs/儿童换装游戏设计规范.md)，复制[设计与验收单](docs/templates/换装游戏设计与验收单.md)。[试穿图工具](scripts/preview_dressup.cjs)可将同一人物的衣领、发式、全身和整套搭配分别排在一起检查。
 
 先安装依赖，然后在仓库根目录执行：
 
