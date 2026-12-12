@@ -14,6 +14,23 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('node:url'),path=
  const state=()=>p.evaluate(()=>current);
  await p.goto(pathToFileURL(path.join(game,'花木兰的锦绣衣橱.html')).href);await ready();
  const first=await state();
+ // Draw the real composite at the game resolution and check the centre seam.
+ // A narrow strip bridging face and collar should be opaque for every pairing.
+ const joints=await p.evaluate(()=>{
+  const z=3,w=48,h=126,canvas=canvasOf(w,h),c=canvas.getContext('2d',{willReadFrequently:true});
+  const bad=[];let count=0;
+  for(const kind of ['dress','top']){
+   for(let i=0;i<wardrobe[kind].length;i++)for(let j=0;j<wardrobe.hair.length;j++){
+    const o={...initial,pet:-1,ear:-1,headwear:-1,dress:-1,hair:j,[kind]:i};
+    const y=ground+(chinFor(o)-ground)*figure.frameScale;
+    c.clearRect(0,0,w,h);c.save();c.translate(w/2-mid*z,h/2-y*z);c.scale(z,z);doll(c,o);c.restore();
+    const a=c.getImageData(w/2-9,0,18,h).data;count++;
+    if(a.some((n,index)=>index%4===3&&n<240))bad.push([kind,i,j]);
+   }
+  }
+  return {count,bad}
+ });
+ console.log('Neckline coverage',joints);assert.equal(joints.count,234);assert.deepEqual(joints.bad,[]);
  let layoutIssues=[];
  for(const [width,height] of [[320,568],[390,844],[768,1024],[1024,768],[844,390],[1280,720],[1440,900]]){
   await p.setViewportSize({width,height});await snap('viewport-'+width);

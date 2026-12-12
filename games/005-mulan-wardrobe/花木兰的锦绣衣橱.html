@@ -370,6 +370,17 @@ const sets=[
  look('杏花小雨',{dress:-1,top:4,skirt:6,hair:6,headwear:2,necklace:1,bird:3,background:2,pet:6})
 ];
 
+// Source coordinates are independent of the camera. The jaw rests lower on open collars.
+// Values follow the display order in shelf, not the order in the sprite sheets.
+const figure={
+ width:460,height:600,headScale:.84,neckTop:129,waist:242,feet:578,frameScale:1.035,
+ collarScale:{dress:.90,top:.86},
+ chinY:{
+  dress:[143,141,141,141,141,141,143,142,140,141,141,142,142,140,141,141,141,143],
+  top:[138,136,139,136,137,137,137,137]
+ }
+};
+
 // All layers are anchored to the same 460 × 600 figure. Atlas bounds stay in original pixels.
 const sheets={},cache=new Map();
 const canvasOf=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
@@ -432,7 +443,9 @@ function sprite(k,i,t=0){
     }
    }
   }
-  c.putImageData(pixels,0,0);return im
+  c.putImageData(pixels,0,0);
+  if(!t&&(k==='dress'||k==='top'))fitCollar(im,k,i,x,y);
+  return im
  })
 }
 function paintBG(c,im,x,y,w,h){
@@ -459,13 +472,37 @@ const heads=[
  [146,506,.488,58,450,91,310],[439,504,.49,56,448,94,310],[713,511,.487,56,453,86,302],
  [151,797,.49,57,737,90,317],[431,794,.465,56,741,89,308],[723,805,.473,57,748,82,312]
 ];
-const mid=230,chin=138,ground=578;
+const mid=figure.width/2,ground=figure.feet;
+const topAxes=[135,390,636,890];
+// Fit the uppermost part of the collar once per cached sprite. Its width returns
+// smoothly to 100% before the shoulder line. Fur-trimmed pieces flare out earlier.
+function fitCollar(im,k,i,atlasX,atlasY){
+ const dress=k==='dress',m=dress?metrics[gowns[i]]:null;
+ const axis=(dress?m[0]:topAxes[i%4])-atlasX;
+ const unitsPerRow=dress?(figure.waist-figure.neckTop)/(m[1]-atlasY):(i<4?202:207)/im.height;
+ const span=dress?({8:14,14:17}[i]||29):({6:15,7:10}[i]||23);
+ const rows=Math.ceil(span/unitsPerRow),w=im.width;
+ const slice=canvasOf(w,rows),ctx=slice.getContext('2d');
+ for(let j=0;j<rows;j++){
+  const u=Math.max(0,(j/rows-.36)/.64);
+  const ratio=figure.collarScale[k]+(1-figure.collarScale[k])*u*u*(3-2*u);
+  ctx.drawImage(im,0,j,w,1,axis*(1-ratio),j,w*ratio,1)
+ }
+ const dest=im.getContext('2d');dest.clearRect(0,0,w,rows);dest.drawImage(slice,0,0)
+}
+function chinFor(o){
+ return o.dress>=0?figure.chinY.dress[o.dress]:figure.chinY.top[o.top]
+}
 function head(c,o,get){
+ // A single transform keeps hair, ears and jewellery registered to the chin.
+ const chin=chinFor(o);
+ c.save();c.translate(mid,chin);c.scale(figure.headScale,figure.headScale);c.translate(-mid,-chin);
  const [cx,cy,s,earX,earY,pinRise,crown]=heads[o.hair];
  const [sx,sy]=wardrobe.hair[o.hair].parts[0].source;
  const img=get('hair'),r=s/1.5;
  const left=mid+(sx-cx*1.5)*r,top=chin+(sy-cy*1.5)*r;
- shadow(c,mid,chin,15,10,.57);
+ c.save();c.globalCompositeOperation='source-atop';
+ shadow(c,mid,chin-1.5,18,11,.49);c.restore();
  c.save();c.shadowColor='#48231d35';c.shadowBlur=4;c.shadowOffsetY=2;
  c.drawImage(img,left,top,img.width*r,img.height*r);c.restore();
  const ear=get('ear');
@@ -488,6 +525,7 @@ function head(c,o,get){
    }
    c.restore()
  }
+ c.restore()
 }
 // neck centre, belt height, width scale, hand x offsets, hand height in atlas coordinates
 const metrics=[
@@ -499,7 +537,7 @@ const metrics=[
  [170,929,.668,94,94,1065],[500,936,.665,95,96,1065],[836,920,.64,92,90,1066]
 ];
 function clothes(c,o,get){
- const y0=chin-9,wy=242;
+ const y0=figure.neckTop,wy=figure.waist;
  let lx,rx,hy;
  if(o.dress>=0){
   const im=get('dress'),[x,y]=wardrobe.dress[o.dress].parts[0].source;
@@ -509,7 +547,7 @@ function clothes(c,o,get){
   lx=mid-l*s;rx=mid+r*s;hy=wy+(a-cut)/bot*(ground-wy)
  }else{
   const i=o.top,im=get('top'),[x]=wardrobe.top[i].parts[0].source;
-  const axis=[135,390,636,890][i%4],s=.546,h=i<4?202:207;
+  const axis=topAxes[i%4],s=.546,h=i<4?202:207;
   const bottom=o.pants>=0?'pants':'skirt',n=o[bottom];
   const skirt=get(bottom),[sx]=wardrobe[bottom][n].parts[0].source;
   const waist=bottom==='pants'?[202,602,990][n]:[135,390,636,889,201,601,989][n];
@@ -527,11 +565,11 @@ function clothes(c,o,get){
  if(neck){
   // Tuck the ends under the collar and widen the lower arc across the garment.
   c.save();
-  const v=.366;
+  const v=.366,neckY=chinFor(o)+5;
   for(let j=0;j<18;j++){
-   const width=17+Math.min(1,j/9)*22;
+   const width=15+Math.min(1,j/9)*21;
    const sy=neck.height*(v+(1-v)*j/18);
-   c.drawImage(neck,0,sy,neck.width,neck.height*(1-v)/18,mid-width/2,chin+7+1.62*j,width,1.78)
+   c.drawImage(neck,0,sy,neck.width,neck.height*(1-v)/18,mid-width/2,neckY+1.57*j,width,1.74)
   }
   c.restore()
  }
@@ -543,6 +581,8 @@ function clothes(c,o,get){
 }
 
 function doll(c,o){
+ // Preserve foot contact while using the empty space above the crown.
+ c.save();c.translate(mid,ground);c.scale(figure.frameScale,figure.frameScale);c.translate(-mid,-ground);
  const get=k=>sprite(k,o[k],o.tones[k]||0);
  const silk=get('silk');
  if(silk)center(c,silk,mid,324,339,345);
@@ -557,7 +597,8 @@ function doll(c,o){
   center(c,friend,x,y-friend.height*s/2,friend.width*s,friend.height*s)
  }
  const bird=get('bird');
- if(bird)contain(c,bird,mid-106,166,92,98)
+ if(bird)contain(c,bird,mid-106,166,92,98);
+ c.restore()
 }
 function picture(o,w=1200,h=1600){
  const el=canvasOf(w,h),c=el.getContext('2d');

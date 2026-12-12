@@ -71,3 +71,14 @@ export const sets=[
  look('飞天花雨',{dress:13,hair:2,headwear:7,silk:5,background:7,bird:1}),
  look('杏花小雨',{dress:-1,top:4,skirt:6,hair:6,headwear:2,necklace:1,bird:3,background:2,pet:6})
 ];
+
+// Source coordinates are independent of the camera. The jaw rests lower on open collars.
+// Values follow the display order in shelf, not the order in the sprite sheets.
+export const figure={
+ width:460,height:600,headScale:.84,neckTop:129,waist:242,feet:578,frameScale:1.035,
+ collarScale:{dress:.90,top:.86},
+ chinY:{
+  dress:[143,141,141,141,141,141,143,142,140,141,141,142,142,140,141,141,141,143],
+  top:[138,136,139,136,137,137,137,137]
+ }
+};
