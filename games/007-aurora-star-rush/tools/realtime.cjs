@@ -19,9 +19,11 @@ const edge='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
   })
   await page.click('#start')
   await page.waitForTimeout(2700)
+  await page.keyboard.press('ArrowUp')
   await page.keyboard.press('ArrowLeft')
   await page.waitForTimeout(1550)
   await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowUp')
   await page.waitForSelector('body[data-phase=end]',{timeout:80000})
   const r=await page.evaluate(()=>{
     const number=id=>Number(document.getElementById(id).textContent.replace('×',''))
@@ -29,7 +31,7 @@ const edge='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
   })
   console.log('Real time, ms and counts',r)
   assert.ok(r.elapsed>59000&&r.elapsed<61500)
-  assert.ok(r.score>0&&r.score<=600)
+  assert.ok(r.score>0)
   assert.deepEqual(problems,[])
  } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

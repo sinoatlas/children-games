@@ -62,13 +62,19 @@ def check_music_rush(game,meta):
     rules=json.loads(raw('rules'))
     phrases=rules['phrases']
     count=sum(map(len,phrases))
-    notes=len(phrases)*len(set(rules['noteSlots']))
-    points=rules['points']
-    require(stats['seconds']==rules['seconds']==len(phrases)*10==60 and stats['pickups']==count
+    require(stats['seconds']==rules['seconds']==60 and stats['scoring']=='continuous'
             and all(len(p)==len(rules['beats']) for p in phrases)
             and all(0<=i<count for i in rules['trickSlots'])
-            and stats['max_points']==notes*points['note']+(count-notes)*points['star'],
+            and all(0<=i<len(rules['beats']) for i in rules['noteSlots'])
+            and rules['points']['note']>rules['points']['star']>0>rules['points']['trick'],
             'Music game timing or score mismatch: '+gid)
+    for name in ('drivers','rides'):
+        choices=rules[name]
+        require(choices==stats[name] and len(set(choices))==len(choices)==4
+                and all(c.encode() in entry for c in choices),'Music game options mismatch: '+name)
+    speeds=rules['speeds']
+    require(speeds==stats['speeds'] and len(speeds)==3 and 0<speeds[0]<speeds[1]<speeds[2],
+            'Music game gears mismatch: '+gid)
     return pdf_pages(game,meta,meta.get('pdf_pages',{}))
 
 def check_web(game,meta):

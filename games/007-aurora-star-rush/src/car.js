@@ -10,60 +10,22 @@ function flake(g,x,y,z,r){
   for(let v of sides)rod(s,glow,[0,r*.6,0],[v*r*.22,r*.78,0],.01)
  }
 }
-function bunny(body){
- const g=group(body,0,1.6,0)
- const pink=0xff3972,fur=0xfff9f2
- oval(g,0xff7ab6,0,-.23,0,.39,.35,.31)
- for(const s of sides){
-   rod(g,fur,[s*.28,-.12,0],[s*.20,-.23,-.49],.13,.107)
-   oval(g,fur,s*.207,-.22,-.49,.126,.13,.135)
- }
- const head=group(g,0,.365,-.06),face=group(head)
- oval(face,fur,0,0,0,.508,.463,.441)
- for(const s of sides){
-   oval(face,ink,s*.194,.016,-.415,.049,.071,.033)
-   oval(face,white,s*.183,.043,-.445,.016,.019,.008)
-   oval(face,0xff9d9f,s*.299,-.066,-.359,.08,.047,.021)
- }
- oval(face,pink,0,-.062,-.449,.037,.025,.03)
- // Pink knitted scarf, tied to the left, with a swinging twin tail.
- for(const y of [-.405,-.485])oval(face,pink,0,y,.032,.408,.126,.381)
- oval(face,0xff7396,-.29,-.409,.305,.127,.128,.109)
- bake(face)
- const tails=[], ears=[]
- for(const s of sides){
-   const l=group(head,-.28,-.434,.31)
-   const length=s===1?.64:.49
-   box(l,pink,0,0,length/2,.173,.068,length,.031)
-   for(let j=1;j<3;j++)box(l,0xffe0d3,0,0,length-j*.065,.174,.07,.024,.009)
-   l.rotation.y=-.43+s*.36
-   tails.push(bake(l))
-   const e=group(head,.188*s,.28,0)
-   oval(e,fur,0,.263,0,.148,.402,.111)
-   oval(e,0xff94af,0,.28,-.047,.097,.295,.076)
-   if(s===1) {
-      star(e,0xff9a13,0,.147,.098,.164)
-      star(e,light(0xffe737),0,.147,.132,.139)
-      star(e,white,-.035,.183,.17,.031,4)
-   }
-   ears.push(bake(e))
- }
- return (t,turn)=>{
-   head.rotation.z=-turn*.18+.027*Math.cos(t*3)
-   for(let i=0;i<2;i++){
-      ears[i].rotation.z=(i?-.224:.34)+.056*Math.sin(4*t+i)
-      ears[i].rotation.x=.34+.14*Math.cos(t*4+i)
-      tails[i].rotation.x=-.16+.114*Math.sin(7*t+i)
-   }
- }
-}
-export function roadster(root){
+export function roadster(root,seat){
  const body=group(root),g=group(body)
  const tyre=0x1e2945, leather=0x733957
  box(g,ink,0,.47,0,1.66,.18,3.05,.085)
  box(g,enameled,0,.712,.05,1.60,.57,2.86,.24)
  box(g,blue,0,.854,.06,1.53,.49,2.73,.22)
  box(g,teal,0,1.031,-.95,1.22,.43,1.14,.15)
+ // Front badge and grille visible in the selection view.
+ box(g,ink,0,.874,-1.55,.754,.63,.065,.03)
+ for(let i=-3;i<=3;i++)rod(g,gold,[i*.1,.608,-1.589],[i*.1,1.134,-1.589],.017)
+ const badge=group(g,0,.866,-1.607)
+ badge.rotation.y=pi
+ ring(badge,gold,0,0,0,.227,.029)
+ oval(badge,enameled,0,0,0,.218,.218,.031)
+ flake(badge,0,0,.036,.18)
+ box(g,gold,0,.418,-1.558,1.899,.106,.12,.042)
  box(g,ice,0,1.257,-.96,.135,.034,.99,.01)
  box(g,leather,0,1.011,.02,1.33,.18,1.28,.085)
  box(g,0x244c77,0,1.136,.45,1.25,.305,.23,.112)
@@ -116,9 +78,10 @@ export function roadster(root){
  }
  const glass=box(body,new T.MeshPhongMaterial({color:0xacfffe,opacity:.27,transparent:true}),0,1.313,-.549,1.305,.395,.026)
  glass.rotation.x=.22
- const animate=bunny(body)
+ body.add(seat)
+ seat.position.set(0,1.1,0)
  return (t,d,turn)=>{
-   animate(t,turn);body.position.y=.013*Math.sin(t*1.6+d*1.7)
+   body.position.y=.013*Math.sin(t*1.6+d*1.7)
    body.rotation.z=-turn*.08
    for(const w of wheels){w.rotation.x=-d/.41;if(w.position.z<0)w.rotation.y=-turn*.46}
  }

@@ -20,7 +20,7 @@
 </defs>
 </svg>
 <div id="sky"><div></div><div></div><div></div></div>
-<canvas id="world" aria-label="小兔的三条冰雪车道"></canvas>
+<canvas id="world" aria-label="三条冰雪车道"></canvas>
 <div id="effects" aria-hidden="true"></div>
 <section id="home">
   <div class="record glass"><svg><use href="#cup"/></svg>最高分 <b class="best">0</b></div>
@@ -32,7 +32,22 @@
       <span><svg><use href="#imp"/></svg>−10</span>
     </div>
     <button id="start" class="gold" disabled><svg><use href="#play"/></svg><span>准备中…</span></button>
+    <button id="choose" class="glass" disabled>
+      <span class="pair"><img id="driverIcon" alt=""><img id="rideIcon" alt=""></span>
+      选角色和座驾<svg><use href="#arrow"/></svg>
+    </button>
     <p>60 秒挑战<i></i>左右换道</p>
+  </div>
+</section>
+<section id="garage" aria-label="选角色和座驾" hidden>
+  <button id="leave" class="glass tool" aria-label="返回"><svg><use href="#arrow"/></svg></button>
+  <div id="stage" aria-hidden="true"></div>
+  <div id="lineup">
+    <h2 id="pickDriver">选角色</h2>
+    <div class="choices" id="drivers" role="group" aria-labelledby="pickDriver"></div>
+    <h2 id="pickRide">选座驾</h2>
+    <div class="choices" id="rides" role="group" aria-labelledby="pickRide"></div>
+    <button class="gold" id="drive"><svg><use href="#play"/></svg><span>开始游戏</span></button>
   </div>
 </section>
 <div id="hud" hidden>
@@ -40,8 +55,16 @@
   <div class="glass time"><svg><use href="#clock"/></svg><b id="time">60</b><small>秒</small></div>
 </div>
 <div id="steer" hidden>
-  <button class="pad" id="left" aria-label="向左换道"><svg><use href="#arrow"/></svg></button>
-  <button class="pad" id="right" aria-label="向右换道"><svg><use href="#arrow"/></svg></button>
+  <div class="pairControls"><button class="pad" id="left" aria-label="向左换道"><svg><use href="#arrow"/></svg></button>
+  <button class="pad" id="right" aria-label="向右换道"><svg><use href="#arrow"/></svg></button></div>
+  <div id="meter" class="glass" role="status" aria-live="polite">
+    <span><b id="gear">1</b> 档</span>
+    <div aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="pairControls">
+    <button class="pad speed" id="down" aria-label="减速"><svg><use href="#arrow"/></svg>减速</button>
+    <button class="pad speed" id="up" aria-label="加速"><svg><use href="#arrow"/></svg>加速</button>
+  </div>
 </div>
 <div id="tools">
   <button class="glass tool" id="sound" aria-label="静音"><svg><use href="#speaker"/></svg></button>
@@ -60,15 +83,15 @@
     </div>
   </div>
   <div id="rules" hidden>
-    <p>小兔会自己往前开。点左右箭头换道，也可以直接点星星和音符。</p>
+    <p>选好角色和座驾，点左右箭头换道，也能直接点星星和音符。</p>
     <div><svg><use href="#star"/></svg>接住小星星<b>+10</b></div>
     <div><svg><use href="#note"/></svg>接住音符<b>+20</b></div>
     <div><svg><use href="#imp"/></svg>碰到捣蛋鬼<b>−10</b></div>
-    <p class="hint">一局 60 秒，漏接不扣分。<br>电脑用 ← → 换道，空格暂停。</p>
+    <p class="hint">↑ 加速，↓ 减速，共三档。<br>一局 60 秒，分数不封顶。空格暂停。</p>
   </div>
   <p id="pauseInfo" hidden></p>
   <button class="gold" id="primary"></button>
-  <div class="options"><button id="again">重新开始</button><button id="back">回到首页</button></div>
+  <div class="options"><button id="again">重新开始</button><button id="swap">换搭档</button><button id="back">回到首页</button></div>
 </dialog>
 <div id="failure" hidden>游戏暂时无法显示，请用支持 WebGL 2 的浏览器打开。</div>
 <script>/*CODE*/</script>

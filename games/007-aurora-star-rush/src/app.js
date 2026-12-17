@@ -1,5 +1,5 @@
 import { createView } from './view.js'
-import { Round, rules } from './round.js'
+import { Round, rules, baseSpeed } from './round.js'
 import { Music } from './audio.js'
 
 const $ = id => document.getElementById(id)
@@ -14,6 +14,58 @@ let best = Number(storage.get('best')) || 0
 music.muted = storage.get('mute') === 'yes'
 let phase='home', round, view, startAt, raf, prevFrame, slow=0, lost=false
 const modal=$('modal')
+let garageFrom='home', icons
+function savedIndex(key) {
+  const i=Number(storage.get(key))
+  return Number.isInteger(i)&&i>=0&&i<rules[key].length?i:0
+}
+const selection={drivers:savedIndex('drivers'),rides:savedIndex('rides')}
+function displayChoice(){
+  view.select(selection.drivers,selection.rides)
+  for(const [i,key] of ['drivers','rides'].entries()){
+    const selected=selection[key]
+    $(i?'rideIcon':'driverIcon').src=icons[i][selected]
+    const list=$(key)
+    Array.from(list.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===selected)))
+  }
+  const pair=rules.drivers[selection.drivers]+' · '+rules.rides[selection.rides]
+  $('choose').title=pair
+  $('world').setAttribute('aria-label',pair+'，三条冰雪车道')
+  if(phase==='garage')view.preview($('stage').getBoundingClientRect())
+}
+function createChoices(){
+  icons=view.icons()
+  for(const [i,key] of ['drivers','rides'].entries()){
+    rules[key].forEach((name,j)=>{
+      const button=document.createElement('button'),img=new Image()
+      img.src=icons[i][j]
+      img.alt=''
+      button.append(img,name)
+      button.onclick=()=>{
+        if(lost)return
+        selection[key]=j
+        storage.put(key,j)
+        displayChoice()
+        music.open()
+        music.tone(12+j*2+i*4,0,.48,.132)
+      }
+      $(key).appendChild(button)
+    })
+  }
+  displayChoice()
+}
+function garage(){
+  if(lost||!view)return
+  garageFrom=phase
+  show('garage')
+  $('drive').querySelector('span').textContent=garageFrom==='pause'?'继续游戏':'开始游戏'
+  displayChoice()
+}
+function leaveGarage(){
+  if(lost)return
+  show(garageFrom)
+  if(garageFrom!=='home')view.draw(round)
+}
 function soundLabel(){
   document.body.classList.toggle('muted',music.muted)
   $('sound').setAttribute('aria-label',music.muted?'开启声音':'静音')
@@ -22,6 +74,12 @@ function updateBest(){
   document.querySelectorAll('.best').forEach(n=>n.textContent=best)
 }
 function hud(){
+  if($('meter').dataset.gear!==String(round.gear)){
+    $('gear').textContent=round.gear
+    $('meter').dataset.gear=round.gear
+    $('up').setAttribute('aria-disabled',String(round.gear===rules.speeds.length))
+    $('down').setAttribute('aria-disabled',String(round.gear===1))
+  }
   const time = Math.ceil(rules.seconds-round.time)
   if ($('time').textContent !== String(time)) $('time').textContent=time
   $('time').parentElement.classList.toggle('urgent',time<=10)
@@ -29,7 +87,9 @@ function hud(){
 }
 function show(mode){
   cancelAnimationFrame(raf)
+  finger=null
   phase=mode
+  $('garage').hidden=mode!=='garage'
   document.body.dataset.phase=mode
   const home=mode==='home'||mode==='help'
   $('home').hidden=$('help').hidden=!home
@@ -37,12 +97,12 @@ function show(mode){
   $('effects').replaceChildren()
   if (mode!=='play') music.silence()
   if (modal.open) modal.close()
-  if (mode==='home'||mode==='play') return
+  if (mode==='home'||mode==='play'||mode==='garage') return
   const end=mode==='end', help=mode==='help'
   $('rules').hidden=!help
   $('result').hidden=!end
   $('pauseInfo').hidden=mode!=='pause'
-  $('back').hidden=help
+  $('swap').hidden=$('back').hidden=help
   $('again').hidden=mode!=='pause'
   if (mode==='pause') $('pauseInfo').textContent=round.score+' 分　·　还剩 '+Math.ceil(rules.seconds-round.time)+' 秒'
   $('heading').textContent=help?'怎么玩':end?'挑战完成':'休息一下'
@@ -51,12 +111,13 @@ function show(mode){
   $('primary').focus({preventScroll:true})
 }
 function finish(){
+  best=Math.max(best, Number(storage.get('best'))||0)
   const record=round.score>best
   if (record) {
     best=round.score
     storage.put('best',best)
-    updateBest()
   }
+  updateBest()
   $('stars').textContent='×'+round.stars
   $('notes').textContent='×'+round.notes
   $('bumps').textContent='×'+round.bumps
@@ -98,7 +159,7 @@ function sync(){
 }
 function frame(){
   if(phase!=='play'||!sync())return
-  music.tick(round.time)
+  music.tick(round.progress,round.speed/baseSpeed)
   view.draw(round)
   const now=performance.now()
   slow=now-prevFrame>47?slow+1:Math.max(0,slow-1)
@@ -111,6 +172,7 @@ function start(fresh){
   music.open()
   soundLabel()
   if(fresh){
+    $('meter').dataset.gear=''
     round=new Round(reward)
     music.last=-1
   }
@@ -121,6 +183,14 @@ function start(fresh){
 }
 function pause(){
   if(phase==='play'&&sync())show('pause')
+}
+function shift(step){
+  if(phase!=='play'||!sync())return
+  const old=round.gear
+  round.shift(step)
+  if(old===round.gear)return
+  hud()
+  music.tone(5+old*3,0,.18,.105,'triangle',5+round.gear*3)
 }
 function steer(lane){
   if(phase==='play'&&sync())round.steer(lane)
@@ -133,6 +203,9 @@ $('sound').onclick=()=>{
   soundLabel()
 }
 $('start').onclick=()=>start(true)
+$('choose').onclick=$('swap').onclick=garage
+$('leave').onclick=leaveGarage
+$('drive').onclick=()=>start(garageFrom!=='pause')
 $('pause').onclick=pause
 $('again').onclick=()=>start(true)
 $('back').onclick=()=>show('home')
@@ -143,9 +216,14 @@ modal.oncancel=e=>{
   if(phase==='pause')start(false)
   else show('home')
 }
-for(const [button,delta] of [[$('left'),-1],[$('right'),1]]){
-  button.onpointerdown=e=>{if(e.button===0)steer(round.lane+delta)}
-  button.onclick=e=>{if(e.detail===0)steer(round.lane+delta)}
+const actions={
+  left:()=>steer(round.lane-1),right:()=>steer(round.lane+1),
+  up:()=>shift(1),down:()=>shift(-1)
+}
+for(const [id,action] of Object.entries(actions)){
+  const button=$(id)
+  button.onpointerdown=e=>{if(e.button===0)action()}
+  button.onclick=e=>{if(e.detail===0)action()}
 }
 let finger=null
 $('world').onpointerdown=e=>{
@@ -168,11 +246,14 @@ $('world').onpointercancel=()=>finger=null
 window.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
   const key=e.key.toLowerCase()
-  const dx=({arrowleft:-1,arrowright:1,a:-1,d:1})[key]
-  if(phase==='play'&&dx){
+  const direction=({arrowleft:'left',arrowright:'right',arrowup:'up',arrowdown:'down',a:'left',d:'right',w:'up',s:'down'})[key]
+  if(key==='escape'&&phase==='garage'){
     e.preventDefault()
-    steer(round.lane+dx)
-    const b=$(dx<0?'left':'right')
+    leaveGarage()
+  }else if(phase==='play'&&direction){
+    e.preventDefault()
+    actions[direction]()
+    const b=$(direction)
     b.classList.add('held')
     setTimeout(()=>b.classList.remove('held'),130)
   }else if(key==='escape'&&phase==='play'){
@@ -192,7 +273,8 @@ window.addEventListener('blur',pause)
 function resize(){
   if(!view||lost)return
   view.resize()
-  view.draw(round)
+  if(phase==='garage')view.preview($('stage').getBoundingClientRect())
+  else view.draw(round)
 }
 window.addEventListener('resize',resize)
 $('world').addEventListener('webglcontextlost',e=>{
@@ -216,7 +298,9 @@ soundLabel()
 try {
   view=createView($('world'),skies,reduce)
   round=new Round()
+  createChoices()
   view.draw(round)
+  $('choose').disabled=false
   $('start').disabled=false
   $('start').querySelector('span').textContent='开始游戏'
 } catch (error) {

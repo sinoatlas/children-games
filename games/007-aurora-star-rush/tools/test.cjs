@@ -7,37 +7,63 @@ fs.mkdirSync(dir,{recursive:true})
 
 ;(async()=>{
  const {Round}=await import('../src/round.js')
- for(let i=1;i<=128;i++){
-   let seed=i
-   const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
-   const perfect=new Round(undefined,random)
-   const evade=new Round()
-   evade.rows=perfect.rows
-   assert.equal(perfect.rows.length,42)
-   assert.equal(perfect.rows.filter(r=>r.foe!=null).length,16)
-   for(const row of perfect.rows){
+ for(let i=1;i<=128;i++)for(let gear=1;gear<=3;gear++){
+   const random=()=>{
+     let seed=i
+     return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+   }
+   const perfect=new Round(undefined,random()), evade=new Round(undefined,random())
+   for(const game of [perfect,evade]){
+     game.shift(-1)
+     assert.equal(game.gear,1)
+     for(let j=1;j<gear;j++)game.shift(1)
+   }
+   const rate=perfect.speed/8
+   while(perfect.rows[0].at/rate<60){
+     const row=perfect.rows[0]
      assert.notEqual(row.foe,row.lane)
      assert.ok(Math.abs(row.lane-perfect.lane)<=1)
-     assert.ok(row.at-perfect.time>=1&&row.at<60)
+     assert.ok(perfect.rows.length<=5)
      perfect.steer(row.lane)
      evade.steer(row.foe??(row.lane?0:-1))
-     perfect.advance(row.at)
-     evade.advance(row.at)
+     const now=row.at/rate+.0001
+     perfect.advance(now)
+     evade.advance(now)
      assert.equal(evade.score,0)
    }
-   assert.equal(evade.bumps,16)
-   assert.equal(perfect.score,600)
-   assert.equal(perfect.stars,24)
-   assert.equal(perfect.notes,18)
+   assert.ok(evade.bumps>=16)
    assert.equal(perfect.bumps,0)
+   assert.equal(perfect.score,perfect.stars*10+perfect.notes*20)
+   if(gear===1)assert.deepEqual([perfect.stars,perfect.notes],[24,18])
+   if(gear>1)assert.ok(perfect.score>600)
    perfect.advance(59.999)
    assert.equal(perfect.done,false)
    perfect.advance(60)
    assert.equal(perfect.done,true)
+   const result=perfect.score
    perfect.advance(61)
-   assert.equal(perfect.score,600)
+   assert.equal(perfect.score,result)
+   assert.ok(Math.abs(perfect.distance-60*perfect.speed)<1e-6)
  }
- console.log('128 charts, perfect runs and zero-floor collisions passed')
+ const test=new Round()
+ test.advance(4)
+ test.shift(1)
+ test.advance(6)
+ test.shift(1)
+ test.shift(1)
+ test.advance(7)
+ assert.equal(test.distance,72)
+ test.shift(-1)
+ test.advance(8)
+ assert.equal(test.distance,84)
+ const continuous=new Round(undefined,()=>.32), skipped=new Round(undefined,()=>.32)
+ for(let j=0;j<60;++j){
+   for(const g of [continuous,skipped])g.shift(j%4<2?1:-1)
+   for(let tick=1;tick<=60;tick++)continuous.advance(j+tick/60)
+   skipped.advance(j+1)
+ }
+ assert.deepEqual([continuous.score,continuous.notes,continuous.bumps],[skipped.score,skipped.notes,skipped.bumps])
+ console.log('128 courses x 3 gears, high scores, floor, shifting and dropped frames passed')
  if(process.argv.includes('--sim'))return
  const browser=await chromium.launch({executablePath:process.env.CHROME||(fs.existsSync(edge)?edge:undefined),args:['--enable-unsafe-swiftshader']})
  try{
@@ -87,7 +113,10 @@ fs.mkdirSync(dir,{recursive:true})
    await shot('home')
    for(const [w,h] of [[320,568],[667,375],[768,1024],[1024,768],[844,390],[390,844]]){
      await size(w,h)
-     await inside('sound','help','start','legend')
+     await inside('sound','help','start','choose','legend')
+     await tap('choose')
+     await inside('leave','drivers','rides','drive','sound')
+     await tap('leave')
      if(w===390) await shot('portrait')
      await tap('help');await phase('help')
      await inside('primary','rules')
@@ -96,7 +125,7 @@ fs.mkdirSync(dir,{recursive:true})
    await tap('sound')
    await tap('start')
    await phase('play')
-   await inside('left','right','sound','pause','hud')
+   await inside('left','right','sound','pause','hud','up','down','meter')
    await time(2000)
    assert.equal(await txt('points'),'10')
    assert.equal(await page.evaluate(()=>sounds),0)
@@ -138,7 +167,7 @@ fs.mkdirSync(dir,{recursive:true})
    await key('ArrowRight')
    await size(844,390)
    await time(17400)
-   await inside('left','right','pause','sound','hud')
+   await inside('left','right','pause','sound','hud','up','down','meter')
    await shot('landscape')
    await size(1366,768)
    await time(26800)

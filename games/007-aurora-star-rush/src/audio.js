@@ -43,18 +43,18 @@ export class Music {
     source.start(t)
     source.stop(t + duration + .01)
   }
-  tick(time) {
+  tick(time,rate) {
     const beat = Math.floor(time * 2)
-    if (beat === this.last || beat >= 120) return
+    if (beat === this.last) return
     this.last = beat
-    const chord = chords[harmony[Math.floor(beat / 20)][Math.floor(beat % 20 / 4)]]
+    const chord = chords[harmony[Math.floor(beat / 20) % harmony.length][Math.floor(beat % 20 / 4)]]
     const k = beat % 4
     if (k % 2 === 0) this.tone(chord[k] - 12, 0, 1.2, .14, 'triangle')
     else {
       this.tone(chord[1], 0, .7, .066)
       this.tone(chord[2], .03, .65, .051)
     }
-    if (time > 20) this.tone(24 + chord[k % 3], .25, .21, .024)
+    if (time > 20) this.tone(24 + chord[k % 3], .25 / rate, .21, .024)
   }
   pickup(key, result) {
     const hit = result === 'star' || result === 'note'

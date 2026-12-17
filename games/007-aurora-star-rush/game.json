@@ -1,7 +1,7 @@
 {
   "id": "007-aurora-star-rush",
   "title": "极光追星曲",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "web",
   "created_at": "2026-12-17",
   "audience": "3 岁起，家长可陪玩",
@@ -23,7 +23,10 @@
     "home": "references/首页.jpg",
     "desktop": "references/电脑预览.jpg",
     "mobile": "references/手机预览.jpg",
-    "result": "references/结算.jpg"
+    "result": "references/结算.jpg",
+    "garage": "references/选角色和座驾.jpg",
+    "garage_phone": "references/手机选择.jpg",
+    "speed": "references/三档.jpg"
   },
   "pdf_pages": {},
   "printing": {
@@ -36,12 +39,29 @@
     "orientation": "portrait-and-landscape",
     "seconds": 60,
     "lanes": 3,
-    "pickups": 42,
-    "max_points": 600,
-    "entry_sha256": "b2e7002d1d5cff57d362619e29cbc01ef2aa6f84bde4bae814c1436a972a3524"
+    "entry_sha256": "09c68a202f398e4c032e07c3c14347151e47684f1b8d8c4e87daadddcc3d1db4",
+    "drivers": [
+      "小兔",
+      "熊猫",
+      "小狐狸",
+      "小猫"
+    ],
+    "rides": [
+      "冰晶车",
+      "麋鹿",
+      "白马",
+      "火箭雪橇"
+    ],
+    "speeds": [
+      8,
+      12,
+      16
+    ],
+    "scoring": "continuous"
   },
   "assets": [
     "assets/key-art.png",
     "assets/sky.png"
-  ]
+  ],
+  "updated_at": "2026-12-17"
 }

@@ -1,3 +1,4 @@
+import {rules,baseSpeed,lap} from './round.js'
 import * as T from 'three'
 import {V,mesh,group,oval,box,cyl,ring,rod,bend,rock,star,gold,glow,light,bake,seed} from './shapes.js'
 const rand=seed(70),tau=Math.PI*2,snow=0xecf8ff,deep=0x344572
@@ -150,7 +151,8 @@ export function terrain(){
  const parent=new T.Group(), map=new Map(), rnd=seed(117)
  const pos=[],uv=[],indices=[],colors=[]
  const ground=0x9fbffe, road=0xc6eaff
- const base=-14,last=590
+ const base=-14,last=Math.ceil(rules.seconds*Math.max(...rules.speeds))+110
+ const period=lap*baseSpeed
  for(let s=base;s<=last;s++){
   const x=curve(s),k=(s-base)*8
   const row=[-115,-5.12,-3.88,-3.78,3.78,3.88,5.12,115]
@@ -175,20 +177,20 @@ export function terrain(){
  for(let side of [-1,1]){
    for(let s=base;s<last;s+=3.43){
      set(pile,side*(4.75+rnd()*.72),s,.42+.68*rnd(),rnd()*3)
-     if(s<150||s>322)set(fence,side*4.91,s,1,-Math.atan(slope(s)))
+     if(s%period<150||s%period>322)set(fence,side*4.91,s,1,-Math.atan(slope(s)))
    }
    for(let s=base;s<last;s+=5+rnd()*3){
-     const w=side*(6.7+rnd()*2.5)
-     if(s<143&&rnd()<.63) set(houses[Math.floor(rnd()*3)],w+.44*side,s,.97+rnd()*.24,-side*(.4+rnd()*.7))
-     else if(s>146&&s<315&&rnd()<.68)set(ice,w,s,.66+rnd()*1.35,rnd())
-     else if(s>322&&rnd()<.35)set(spire,w,s,.61+rnd()*.48)
+     const w=side*(6.7+rnd()*2.5), segment=s%period
+     if(segment<143&&rnd()<.63) set(houses[Math.floor(rnd()*3)],w+.44*side,s,.97+rnd()*.24,-side*(.4+rnd()*.7))
+     else if(segment>146&&segment<315&&rnd()<.68)set(ice,w,s,.66+rnd()*1.35,rnd())
+     else if(segment>322&&rnd()<.35)set(spire,w,s,.61+rnd()*.48)
      else set(trees[rnd()>.5?0:1],w,s,.66+rnd()*.704,rnd()*6)
    }
    for(let s=base;s<last;s+=4.51)set(trees[1],side*(13+rnd()*14),s,.77+rnd()*1.09,rnd()*6)
-   for(let s=3.5;s<last;s+=13)set(lightposts[s<152?1:3],side*4.234,s,1,.3)
-   for(let s=162;s<300;s+=20)set(ice,side*5.2,s,.43)
+   for(let s=3.5;s<last;s+=13)set(lightposts[s%period<152?1:3],side*4.234,s,1,.3)
+   for(let s=162;s<last;s+=20)if(s%period>150&&s%period<300)set(ice,side*5.2,s,.43)
  }
- for(let s=25;s<=490;s+=38)if(s<165||s>305){
+ for(let s=25;s<last;s+=38)if(s%period<165||s%period>305){
    for(let side of [-1,1])set(rope,side*4.54,s,.89,Math.PI/2)
  }
  // Batch by road section so objects behind the player can be culled as a group.
