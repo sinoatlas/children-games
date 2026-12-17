@@ -63,6 +63,22 @@
       "download": "downloads/005-mulan-wardrobe/花木兰的锦绣衣橱完整套装.zip",
       "url": "https://youyoustar.cn/mulan/",
       "entry": "games/005-mulan-wardrobe/花木兰的锦绣衣橱.html"
+    },
+    {
+      "id": "007-aurora-star-rush",
+      "title": "极光追星曲",
+      "version": "1.0.0",
+      "type": "web",
+      "audience": "3 岁起，家长可陪玩",
+      "duration": "每局 60 秒，可暂停",
+      "themes": [
+        "音乐收集",
+        "左右换道",
+        "冰雪驾驶"
+      ],
+      "path": "games/007-aurora-star-rush",
+      "download": "downloads/007-aurora-star-rush/极光追星曲完整套装.zip",
+      "entry": "games/007-aurora-star-rush/极光追星曲.html"
     }
   ]
 }

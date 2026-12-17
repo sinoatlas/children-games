@@ -10,6 +10,7 @@
 | [诗画小舞会](games/002-poetry-dance/README.md) | 3岁女孩与父母 | 舞蹈动作、古诗、汉字、亲子合作 | [ZIP](downloads/002-poetry-dance/诗画小舞会亲子套装.zip?raw=true) |
 | [艾莎的冰雪衣橱](games/004-elsa-dress-up/README.md) | 3岁女孩，家长可协助 | [在线玩](https://youyoustar.cn/prince/) · [离线 HTML](games/004-elsa-dress-up/艾莎的冰雪衣橱.html?raw=true) · 15 类 109 项 · 无需打印 | [ZIP](downloads/004-elsa-dress-up/艾莎的冰雪衣橱完整套装.zip?raw=true) |
 | [花木兰的锦绣衣橱](games/005-mulan-wardrobe/README.md) | 3岁起，家长可陪玩 | [在线玩](https://youyoustar.cn/mulan/) · [离线 HTML](games/005-mulan-wardrobe/花木兰的锦绣衣橱.html?raw=true) · 101 项搭配 · 6 张花笺 · 无需打印 | [ZIP](downloads/005-mulan-wardrobe/花木兰的锦绣衣橱完整套装.zip?raw=true) |
+| [极光追星曲](games/007-aurora-star-rush/README.md) | 3 岁起，家长可陪玩 | [离线 HTML](games/007-aurora-star-rush/极光追星曲.html?raw=true) · 60 秒换道接星星和音符 · 无需打印 | [ZIP](downloads/007-aurora-star-rush/极光追星曲完整套装.zip?raw=true) |
 
 点击游戏名称查看玩法与开始步骤。纸面游戏下载ZIP后打开其中的“开始这里”，直接使用PDF；网页游戏可下载单文件 HTML 离线打开，完整套装另含源码与家长说明。
 
@@ -24,6 +25,7 @@ children-games/
 │   ├── 002-poetry-dance/       诗画小舞会
 │   ├── 004-elsa-dress-up/      艾莎的冰雪衣橱（网页）
 │   ├── 005-mulan-wardrobe/    花木兰的锦绣衣橱（网页）
+│   ├── 007-aurora-star-rush/  极光追星曲（网页）
 │   └── 三位编号-游戏短名/     以后新增的游戏
 │       ├── README.md          这款游戏的玩法入口与首局打印页码
 │       ├── game.json          版本、对象、材料与生成配置
@@ -56,6 +58,7 @@ children-games/
 - **诗画小舞会**：小鹅池塘。规则书第2页；材料第1、2、5、7、10页，共五页，只拿水图与水字这一对。
 - **艾莎的冰雪衣橱 2.0.0**　[直接打开衣橱](https://youyoustar.cn/prince/)，点一件礼服试穿，再选发型和背景。也可下载 HTML 离线玩。无需打印，可选家长说明只有 1 页。
 - **花木兰的锦绣衣橱 1.0.1**　[直接打开衣橱](https://youyoustar.cn/mulan/)，选裙装或骑装。也可以点「花笺」，和木兰一起找齐三样图案，收集花印。可离线玩，无需打印。
+- **极光追星曲 1.0.0**　打开[本地游戏](games/007-aurora-star-rush/极光追星曲.html)，点「开始游戏」，用左右箭头帮小兔接星星和音符，躲开捣蛋鬼。每局 60 秒，无需打印。
 
 纸面材料按A4、实际大小100%、单面打印，图卡建议彩色。孩子可以指图、坐着做动作或观看，任何环节都能跳过、休息或提前结束。已有两套纸面PDF已核对排版；游戏均尚未实际家庭试玩。
 
@@ -74,6 +77,9 @@ node games/004-elsa-dress-up/tools/offline.cjs
 node games/004-elsa-dress-up/tools/test-offline.cjs
 node games/005-mulan-wardrobe/tools/build.cjs
 node games/005-mulan-wardrobe/tools/test.cjs
+npm --prefix games/007-aurora-star-rush ci
+node games/007-aurora-star-rush/tools/build.cjs
+node games/007-aurora-star-rush/tools/test.cjs
 python scripts/package_game.py 001-puppet-hospital
 python scripts/check_library.py
 ```
@@ -82,4 +88,4 @@ python scripts/check_library.py
 
 新增游戏见[新增游戏规范](docs/新增游戏规范.md)。古诗、生物核对资料和内置ImageGen生成提示词保留在每款游戏的`references/`目录中，插画为虚构人物。
 
-整理日期为 2026 年 12 月 12 日。
+整理日期为 2026 年 12 月 17 日。

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>极光追星曲</title>
+<style>/*STYLE*/</style>
+</head>
+<body data-phase="home">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<defs>
+ <symbol id="speaker" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9H7L13 4V20L7 15H3Z"/><path class="waves" d="M16 8Q20 12 16 16 M19 5Q26 12 19 19"/><path class="cross" d="M17 9L22 15M17 15L22 9"/></symbol>
+ <symbol id="cup" viewBox="0 0 24 24"><path d="M5 5H2Q2 12 8 12 M19 5H22Q22 12 16 12 M12 14V20 M7 21H17"/><path d="M6 3H18V7C18 18 6 18 6 7Z" fill="#ffcb41"/><path stroke="#fffde2" d="M9 5V8"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="9"/><path d="M12 13L16 9 M10 1H14M12 1V4 M19 6L21 4"/></symbol>
+ <symbol id="star" viewBox="0 0 40 40"><path fill="#ffdb3f" stroke="#fff5a3" stroke-width="2" d="M20 2Q21 2 26 13L38 15Q39 16 30 25L32 37Q31 38 20 32L8 37Q7 37 10 25L2 15Q2 14 14 13Z"/><g stroke="#7f380d" stroke-width="2.6"><path d="M15 20V22M25 20V22M18 25Q20 28 22 25"/></g></symbol>
+ <symbol id="note" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ff489d" stroke="#ffcfef"/><g fill="white" stroke="white"><ellipse cx="13" cy="27" rx="4.1" ry="3"/><ellipse cx="25" cy="23" rx="4.1" ry="3"/><path d="M16.5 27V14L28.5 10V23 M16.5 16L28.5 12" stroke-width="2.8"/></g></symbol>
+ <symbol id="imp" viewBox="0 0 48 40"><path stroke="#de9cff" stroke-width="1.7" fill="#7233bf" d="M12 15Q8 9 1 10L3 20Q8 19 10 25H38Q40 19 45 20L47 10Q40 9 36 15"/><circle cx="24" cy="22" r="14" fill="#8f3ce2" stroke="#cf9aff"/><path stroke="#ff83be" fill="#ff3b87" d="M12 13L12 3L19 9ZM29 9L36 3L36 13Z"/><path stroke="white" fill="white" d="M15 18L21 21Q16 26 15 18M27 21L33 18Q32 26 27 21"/><path stroke="#340e62" d="M20 27Q24 30 28 27"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 3L20 12 6 21Z" fill="currentColor"/></symbol>
+ <symbol id="arrow" viewBox="0 0 32 32"><path d="M20 6L10 16L20 26" stroke-width="6"/></symbol>
+</defs>
+</svg>
+<div id="sky"><div></div><div></div><div></div></div>
+<canvas id="world" aria-label="小兔的三条冰雪车道"></canvas>
+<div id="effects" aria-hidden="true"></div>
+<section id="home">
+  <div class="record glass"><svg><use href="#cup"/></svg>最高分 <b class="best">0</b></div>
+  <h1>/*LOGO*/</h1>
+  <div id="launch">
+    <div id="legend" aria-label="星星加10，音符加20，捣蛋鬼扣10">
+      <span><svg><use href="#star"/></svg>+10</span>
+      <span><svg><use href="#note"/></svg>+20</span>
+      <span><svg><use href="#imp"/></svg>−10</span>
+    </div>
+    <button id="start" class="gold" disabled><svg><use href="#play"/></svg><span>准备中…</span></button>
+    <p>60 秒挑战<i></i>左右换道</p>
+  </div>
+</section>
+<div id="hud" hidden>
+  <div class="glass score"><svg><use href="#star"/></svg><b id="points">0</b><small>分</small></div>
+  <div class="glass time"><svg><use href="#clock"/></svg><b id="time">60</b><small>秒</small></div>
+</div>
+<div id="steer" hidden>
+  <button class="pad" id="left" aria-label="向左换道"><svg><use href="#arrow"/></svg></button>
+  <button class="pad" id="right" aria-label="向右换道"><svg><use href="#arrow"/></svg></button>
+</div>
+<div id="tools">
+  <button class="glass tool" id="sound" aria-label="静音"><svg><use href="#speaker"/></svg></button>
+  <button class="glass tool" id="help" aria-label="怎么玩"><svg viewBox="0 0 24 24"><path d="M6.8 7C7 0 19 1 17.3 8Q17 10 14 11Q12 12 12 14" stroke-width="3.6"/><circle cx="12" cy="19" r="1.9" fill="currentColor" stroke="none"/></svg></button>
+  <button class="glass tool" id="pause" hidden aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="5"/></svg></button>
+</div>
+<dialog id="modal" aria-labelledby="heading">
+  <h2 id="heading"></h2>
+  <div id="result" hidden>
+    <div class="total"><strong id="final">0</strong> 分</div>
+    <div class="high"><svg><use href="#cup"/></svg>最高分 <b class="best">0</b></div>
+    <div class="tally">
+      <span><svg><use href="#star"/></svg><b id="stars"></b></span>
+      <span><svg><use href="#note"/></svg><b id="notes"></b></span>
+      <span><svg><use href="#imp"/></svg><b id="bumps"></b></span>
+    </div>
+  </div>
+  <div id="rules" hidden>
+    <p>小兔会自己往前开。点左右箭头换道，也可以直接点星星和音符。</p>
+    <div><svg><use href="#star"/></svg>接住小星星<b>+10</b></div>
+    <div><svg><use href="#note"/></svg>接住音符<b>+20</b></div>
+    <div><svg><use href="#imp"/></svg>碰到捣蛋鬼<b>−10</b></div>
+    <p class="hint">一局 60 秒，漏接不扣分。<br>电脑用 ← → 换道，空格暂停。</p>
+  </div>
+  <p id="pauseInfo" hidden></p>
+  <button class="gold" id="primary"></button>
+  <div class="options"><button id="again">重新开始</button><button id="back">回到首页</button></div>
+</dialog>
+<div id="failure" hidden>游戏暂时无法显示，请用支持 WebGL 2 的浏览器打开。</div>
+<script>/*CODE*/</script>
+</body></html>

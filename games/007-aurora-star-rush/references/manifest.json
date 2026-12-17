@@ -1,0 +1,13 @@
+{
+  "assets": [
+    {
+      "file": "assets/key-art.png",
+      "sha256": "0298d89a5c611f09100b6fdb1ec853a4b8393818a5b5a9bcbf7eb900d723cbb5"
+    },
+    {
+      "file": "assets/sky.png",
+      "sha256": "040f0a896925024696a70eb9758a535a286255e63a853643dd4861ce483c256b"
+    }
+  ],
+  "rules_sha256": "88c7807d6d731fc8b0e6cb1676dc3d3253b64e706cb83f6776c85938b7c69a93"
+}

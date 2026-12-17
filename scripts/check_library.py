@@ -41,7 +41,39 @@ def pdf_pages(game,meta,kinds):
         total+=len(pages)
     return total
 
+def check_music_rush(game,meta):
+    gid=meta['id']
+    stats=meta['web']
+    def raw(key):
+        return game_file(game,meta['files'][key]).read_bytes()
+    entry=raw('web_entry')
+    require(stats.get('offline') and b'<canvas' in entry and b'<script src=' not in entry
+            and b'/*CODE*/' not in entry and entry.count(b'data:image/webp;base64,')==4,
+            'Invalid offline music game: '+gid)
+    require(hashlib.sha256(entry).hexdigest()==stats['entry_sha256'],'Stale HTML: '+gid)
+    manifest=json.loads(raw('manifest'))
+    require(hashlib.sha256(raw('rules')).hexdigest()==manifest['rules_sha256'],'Stale rules: '+gid)
+    assets=manifest['assets']
+    require([a['file'] for a in assets]==meta['assets'] and len(set(meta['assets']))==len(assets),
+            'Music game manifest mismatch: '+gid)
+    for asset in assets:
+        data=game_file(game,asset['file']).read_bytes()
+        require(hashlib.sha256(data).hexdigest()==asset['sha256'],'Stale asset: '+asset['file'])
+    rules=json.loads(raw('rules'))
+    phrases=rules['phrases']
+    count=sum(map(len,phrases))
+    notes=len(phrases)*len(set(rules['noteSlots']))
+    points=rules['points']
+    require(stats['seconds']==rules['seconds']==len(phrases)*10==60 and stats['pickups']==count
+            and all(len(p)==len(rules['beats']) for p in phrases)
+            and all(0<=i<count for i in rules['trickSlots'])
+            and stats['max_points']==notes*points['note']+(count-notes)*points['star'],
+            'Music game timing or score mismatch: '+gid)
+    return pdf_pages(game,meta,meta.get('pdf_pages',{}))
+
 def check_web(game,meta):
+    if meta.get('web',{}).get('kind')=='music-rush':
+        return check_music_rush(game,meta)
     gid=meta['id']
     for key in ['web_entry','wardrobe','asset_layout']:
         require(key in meta['files'],'Missing web metadata field: '+key)

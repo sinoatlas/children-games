@@ -1,0 +1,41 @@
+<svg viewBox="0 0 450 284" role="img" aria-label="极光追星曲" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="frost" x2="0" y2="1">
+   <stop stop-color="#fff"/><stop offset=".48" stop-color="#fff"/><stop offset="1" stop-color="#90efff"/>
+ </linearGradient>
+ <linearGradient id="sun" x2="0" y2="1">
+   <stop stop-color="#fff9c6"/><stop offset=".5" stop-color="#ffe459"/><stop offset="1" stop-color="#ffad2b"/>
+ </linearGradient>
+ <path id="flare" d="M0 -19Q2 -2 14 0Q2 2 0 19Q-2 2 -14 0Q-2 -2 0 -19" fill="#fff2a2"/>
+ <g id="topline">
+   <path transform="translate(105 23) rotate(-5 50 50)" d="M5 30L39 28 M24 10L23 92 M21 37L4 67 M26 44L36 56 M47 15L84 13 73 42 92 41Q82 77 52 92 M55 18Q56 66 35 86 M55 32Q63 73 94 89"/>
+   <path transform="translate(222 15) rotate(4 50 50)" d="M50 7V42 M14 16L27 32 M85 13L72 30 M7 47L93 45 M35 51Q35 80 9 91 M61 50V79Q61 89 73 89L82 89Q94 89 94 72"/>
+ </g>
+ <g id="base">
+   <path transform="translate(49 142) rotate(-6 50 50)" d="M10 12L23 24 M6 46L22 45V76 M6 90Q18 73 29 81Q47 91 95 87 M62 5L56 16 M43 17L85 16V37L44 38 M42 19L42 70 89 69 89 51 43 52"/>
+   <path transform="translate(170 134) rotate(-1 50 50) scale(1.06)" d="M21 41L21 8 81 8 81 41Z M24 24L78 24 M23 55L12 70 M24 59L87 58 M24 75L81 74 M53 47L53 91 M8 92L95 91"/>
+   <path transform="translate(300 129) rotate(5 50 50)" d="M11 92L11 29 90 27 90 91 M36 8L36 85 M64 6L64 84 M12 58L88 57 M13 88L89 87"/>
+ </g>
+</defs>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="skewX(-4) translate(10 0)">
+ <use href="#topline" stroke="#2d2284" stroke-width="31" y="7"/>
+ <use href="#topline" stroke="#296cce" stroke-width="28" y="4"/>
+ <use href="#topline" stroke="#68dfff" stroke-width="25"/>
+ <use href="#topline" stroke="#3261ba" stroke-width="21"/>
+ <use href="#topline" stroke="#228ce8" stroke-width="15" y="3"/>
+ <use href="#topline" stroke="url(#frost)" stroke-width="12"/>
+ <use href="#base" stroke="#301e74" stroke-width="32" y="7"/>
+ <use href="#base" stroke="#9b3b48" stroke-width="29" y="4"/>
+ <use href="#base" stroke="#fff2bf" stroke-width="25"/>
+ <use href="#base" stroke="#a74428" stroke-width="21"/>
+ <use href="#base" stroke="#ee751e" stroke-width="14" y="3"/>
+ <use href="#base" stroke="url(#sun)" stroke-width="12"/>
+</g>
+<path fill="#ffc233" d="M54 273Q188 243 334 251Q362 254 381 266Q207 250 54 273"/>
+<path fill="#fff6a5" d="M59 272Q220 238 364 257Q169 246 59 272"/>
+<use href="#flare" x="52" y="122"/><use href="#flare" x="373" y="83"/>
+<use href="#flare" transform="translate(394 58) scale(.57)"/>
+<use href="#flare" transform="translate(415 214) scale(.66)"/>
+<g transform="translate(54 51) rotate(-16)" fill="#ff87c7" stroke="#ffe3fd" stroke-width="2"><path d="M0 25V-4L26 0V29C25 38 9 37 10 29Q10 23 20 23V9L6 6V27C5 36 -10 35 -10 28Q-9 21 0 22Z"/></g>
+<path transform="translate(350 116) rotate(13) scale(1.4)" fill="url(#sun)" stroke="#fffadc" stroke-width="2" stroke-linejoin="round" d="M0 -17L5 -6L17 -5L8 3L10 15L0 9L-10 15L-8 3L-17 -5L-5 -6Z"/>
+</svg>

@@ -1,0 +1,47 @@
+{
+  "id": "007-aurora-star-rush",
+  "title": "极光追星曲",
+  "version": "1.0.0",
+  "type": "web",
+  "created_at": "2026-12-17",
+  "audience": "3 岁起，家长可陪玩",
+  "duration": "每局 60 秒，可暂停",
+  "themes": [
+    "音乐收集",
+    "左右换道",
+    "冰雪驾驶"
+  ],
+  "status": "家庭离线版，未上线，未实际家庭试玩。",
+  "files": {
+    "web_entry": "极光追星曲.html",
+    "rules": "editable/rules.json",
+    "rules_source": "editable/玩法说明.md",
+    "sources": "references/创作与验收.md",
+    "prompts": "references/prompts.json",
+    "manifest": "references/manifest.json",
+    "license": "references/Three-LICENSE.txt",
+    "home": "references/首页.jpg",
+    "desktop": "references/电脑预览.jpg",
+    "mobile": "references/手机预览.jpg",
+    "result": "references/结算.jpg"
+  },
+  "pdf_pages": {},
+  "printing": {
+    "required": false
+  },
+  "first_session_material_pages": [],
+  "web": {
+    "kind": "music-rush",
+    "offline": true,
+    "orientation": "portrait-and-landscape",
+    "seconds": 60,
+    "lanes": 3,
+    "pickups": 42,
+    "max_points": 600,
+    "entry_sha256": "b2e7002d1d5cff57d362619e29cbc01ef2aa6f84bde4bae814c1436a972a3524"
+  },
+  "assets": [
+    "assets/key-art.png",
+    "assets/sky.png"
+  ]
+}

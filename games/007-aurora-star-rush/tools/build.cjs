@@ -1,0 +1,27 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
+const sharp=require('sharp'),esbuild=require('esbuild')
+process.chdir(path.resolve(__dirname,'..'))
+const read=f=>fs.readFileSync(f,'utf8')
+const json=(f,data)=>fs.writeFileSync(f,JSON.stringify(data,null,2)+'\n')
+const sha=data=>crypto.createHash('sha256').update(data).digest('hex')
+const uri=async image=>'data:image/webp;base64,'+(await image.webp({quality:94}).toBuffer()).toString('base64')
+;(async()=>{
+ const meta=JSON.parse(read('game.json'))
+ const atlas=sharp('assets/sky.png')
+ const {width,height}=await atlas.metadata(), w=Math.floor(width/2),h=Math.floor(height/2)
+ const assets={cover:await uri(sharp('assets/key-art.png')),skies:[]}
+ for (let i of [1,2,3]) assets.skies.push(await uri(atlas.clone().extract({left:i%2*w+2,top:(i>>1)*h+2,width:w-4,height:h-4})))
+ const bundle=esbuild.buildSync({absWorkingDir:process.cwd(),entryPoints:['src/app.js'],write:false,bundle:true,minify:true,format:'iife',target:'es2020',charset:'utf8',legalComments:'inline'}).outputFiles[0].text
+ const code='const ASSETS='+JSON.stringify(assets)+';\n'+bundle
+ const html=read('src/index.html')
+   .replace('/*LOGO*/',()=>read('src/logo.svg'))
+   .replace('/*STYLE*/',()=>read('src/style.css'))
+   .replace('/*CODE*/',()=>code.replace(/<\/script/gi,'<\\/script'))
+   .replace('</body>',()=>'<!--\n'+read('references/Three-LICENSE.txt')+'\n-->\n</body>')
+ fs.writeFileSync(meta.files.web_entry,html)
+ const files=meta.assets.map(file=>({file,sha256:sha(fs.readFileSync(file))}))
+ json(meta.files.manifest,{assets:files,rules_sha256:sha(read(meta.files.rules))})
+ meta.web.entry_sha256=sha(html)
+ json('game.json',meta)
+ console.log(meta.title,Buffer.byteLength(html),'bytes',meta.web.entry_sha256)
+})().catch(e=>{console.error(e);process.exitCode=1})
