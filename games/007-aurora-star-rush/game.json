@@ -11,7 +11,7 @@
     "左右换道",
     "冰雪驾驶"
   ],
-  "status": "家庭离线版，未上线，未实际家庭试玩。",
+  "status": "1.1.0 已上线，另提供离线单文件。未进行家庭实际试玩。",
   "files": {
     "web_entry": "极光追星曲.html",
     "rules": "editable/rules.json",
@@ -26,7 +26,9 @@
     "result": "references/结算.jpg",
     "garage": "references/选角色和座驾.jpg",
     "garage_phone": "references/手机选择.jpg",
-    "speed": "references/三档.jpg"
+    "speed": "references/三档.jpg",
+    "deployment": "references/deployment-2026-12-17.md",
+    "qr": "references/手机扫码玩.png"
   },
   "pdf_pages": {},
   "printing": {
@@ -57,7 +59,8 @@
       12,
       16
     ],
-    "scoring": "continuous"
+    "scoring": "continuous",
+    "url": "https://youyoustar.cn/star/"
   },
   "assets": [
     "assets/key-art.png",
