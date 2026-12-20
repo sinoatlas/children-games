@@ -1,0 +1,18 @@
+{
+  "name": "bunny-ice-cream",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "test": "node tools/test.cjs"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "sharp": "0.35.5",
+    "playwright": "1.62.1"
+  }
+}

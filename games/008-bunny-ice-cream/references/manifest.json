@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "file": "assets/canal.png",
+      "sha256": "bc9aa524f1da55c4539881bf7df6ab2d2142a9173261e30a8d473746f8e1f6b7"
+    },
+    {
+      "file": "assets/coast.png",
+      "sha256": "5217b668976ef94786c2bd0533a6d8908da889fec372932c8a2b204331fe2d7e"
+    },
+    {
+      "file": "assets/cone.svg",
+      "sha256": "4dc5c18aec4c1c80ebef220df4a7dd54e3704d1574913800cdb200c834766714"
+    },
+    {
+      "file": "assets/mobile.png",
+      "sha256": "23135ea893d3c8868ffdd3882467364a0cba234b04c2313d2f49f3513b815b43"
+    },
+    {
+      "file": "assets/rabbits.png",
+      "sha256": "a4cbc17d173a1a66e5c841d800ef2384ef3887268c50ffafdda95f766c1e5782"
+    },
+    {
+      "file": "assets/title.woff",
+      "sha256": "1593699a682e9d28edc61cf551c29c0a88fb19387f853f870a2dd85dd75f5c4d"
+    }
+  ],
+  "rules_sha256": "c7bc80275d8cc384145d58fa017332adc225ae3348f0fbce8d5e1365587cdbc3",
+  "keys": [
+    "wide0",
+    "wide1",
+    "wide2",
+    "tall0",
+    "tall1",
+    "tall2",
+    "bun0",
+    "bun1",
+    "bun2",
+    "bun3",
+    "bun4",
+    "bun5",
+    "cone"
+  ]
+}

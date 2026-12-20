@@ -1,0 +1,79 @@
+{
+  "id": "008-bunny-ice-cream",
+  "title": "兔兔冰激凌",
+  "version": "1.1.0",
+  "type": "web",
+  "created_at": "2026-12-19",
+  "audience": "3 岁起，家长可陪玩",
+  "duration": "每站约半分钟，挑战模式不限时",
+  "themes": [
+    "兔兔叠叠乐",
+    "盐城风景",
+    "星星的明信片"
+  ],
+  "status": "1.1.0 已在优优星星网站上线，另提供离线单文件。尚未进行实体手机与家庭试玩。",
+  "files": {
+    "web_entry": "兔兔冰激凌.html",
+    "rules": "editable/rules.json",
+    "rules_source": "editable/玩法说明.md",
+    "sources": "references/创作与验收.md",
+    "prompts": "references/prompts.json",
+    "manifest": "references/manifest.json",
+    "license": "references/Phaser-LICENSE.txt",
+    "font_license": "references/OFL.txt",
+    "home": "references/首页.jpg",
+    "mobile": "references/手机预览.jpg",
+    "result": "references/星星的明信片.png",
+    "panorama": "references/兔兔塔全景.jpg",
+    "contact": "references/落地瞬间.jpg",
+    "music": "references/小星星试听.wav",
+    "demo": "references/兔兔叠高演示.mp4",
+    "deployment": "references/deployment-2026-12-20.md",
+    "qr": "references/手机扫码玩.png"
+  },
+  "pdf_pages": {},
+  "printing": {
+    "required": false
+  },
+  "first_session_material_pages": [],
+  "web": {
+    "kind": "bunny-stack",
+    "offline": true,
+    "orientation": "portrait-and-landscape",
+    "lives": 3,
+    "places": [
+      "盐镇水街",
+      "荷兰花海",
+      "黄海湿地"
+    ],
+    "flavors": [
+      "牛奶兔",
+      "草莓兔",
+      "开心果兔",
+      "蜜桃兔",
+      "蓝莓兔",
+      "可可兔"
+    ],
+    "modes": [
+      "叠叠乐",
+      "挑战模式"
+    ],
+    "entry_sha256": "8ca7939a2204b6dec7d02c60ff157379a4a10f064647bfd4c222411c49a7757b",
+    "goals": [
+      6,
+      8,
+      12
+    ],
+    "music": "小星星",
+    "url": "https://youyoustar.cn/bunny/"
+  },
+  "assets": [
+    "assets/canal.png",
+    "assets/coast.png",
+    "assets/cone.svg",
+    "assets/mobile.png",
+    "assets/rabbits.png",
+    "assets/title.woff"
+  ],
+  "updated_at": "2026-12-20"
+}

@@ -11,6 +11,7 @@
 | [艾莎的冰雪衣橱](games/004-elsa-dress-up/README.md) | 3岁女孩，家长可协助 | [在线玩](https://youyoustar.cn/prince/) · [离线 HTML](games/004-elsa-dress-up/艾莎的冰雪衣橱.html?raw=true) · 15 类 109 项 · 无需打印 | [ZIP](downloads/004-elsa-dress-up/艾莎的冰雪衣橱完整套装.zip?raw=true) |
 | [花木兰的锦绣衣橱](games/005-mulan-wardrobe/README.md) | 3岁起，家长可陪玩 | [在线玩](https://youyoustar.cn/mulan/) · [离线 HTML](games/005-mulan-wardrobe/花木兰的锦绣衣橱.html?raw=true) · 101 项搭配 · 6 张花笺 · 无需打印 | [ZIP](downloads/005-mulan-wardrobe/花木兰的锦绣衣橱完整套装.zip?raw=true) |
 | [极光追星曲](games/007-aurora-star-rush/README.md) | 3 岁起，家长可陪玩 | [在线玩](https://youyoustar.cn/star/) · [离线 HTML](games/007-aurora-star-rush/极光追星曲.html?raw=true) · 4 位角色 × 4 种座驾 · 三档变速 · 60 秒挑战 · 无需打印 | [ZIP](downloads/007-aurora-star-rush/极光追星曲完整套装.zip?raw=true) |
+| [兔兔冰激凌](games/008-bunny-ice-cream/README.md) | 3 岁起，家长可陪玩 | [在线玩](https://youyoustar.cn/bunny/) · [离线 HTML](games/008-bunny-ice-cream/兔兔冰激凌.html?raw=true) · 6 只兔兔 · 3 幅盐城风景 · 星星的明信片 · 无需打印 | [ZIP](downloads/008-bunny-ice-cream/兔兔冰激凌完整套装.zip?raw=true) |
 
 点击游戏名称查看玩法与开始步骤。纸面游戏下载ZIP后打开其中的“开始这里”，直接使用PDF；网页游戏可下载单文件 HTML 离线打开，完整套装另含源码与家长说明。
 
@@ -26,6 +27,7 @@ children-games/
 │   ├── 004-elsa-dress-up/      艾莎的冰雪衣橱（网页）
 │   ├── 005-mulan-wardrobe/    花木兰的锦绣衣橱（网页）
 │   ├── 007-aurora-star-rush/  极光追星曲（网页）
+│   ├── 008-bunny-ice-cream/   兔兔冰激凌（网页）
 │   └── 三位编号-游戏短名/     以后新增的游戏
 │       ├── README.md          这款游戏的玩法入口与首局打印页码
 │       ├── game.json          版本、对象、材料与生成配置
@@ -59,6 +61,7 @@ children-games/
 - **艾莎的冰雪衣橱 2.0.0**　[直接打开衣橱](https://youyoustar.cn/prince/)，点一件礼服试穿，再选发型和背景。也可下载 HTML 离线玩。无需打印，可选家长说明只有 1 页。
 - **花木兰的锦绣衣橱 1.0.1**　[直接打开衣橱](https://youyoustar.cn/mulan/)，选裙装或骑装。也可以点「花笺」，和木兰一起找齐三样图案，收集花印。可离线玩，无需打印。
 - **极光追星曲 1.1.0**　[手机直接打开](https://youyoustar.cn/star/)或[扫码玩](games/007-aurora-star-rush/references/手机扫码玩.png)，点「选角色和座驾」，搭配好再出发。左右换道，上键加速，下键减速，60 秒计分不封顶。无需打印。
+- **兔兔冰激凌 1.1.0**　[手机直接打开](https://youyoustar.cn/bunny/)或[扫码玩](games/008-bunny-ice-cream/references/手机扫码玩.png)，点「开始叠叠乐」。对准金圈点一下，跟着《小星星》叠到 6、8、12 层。完成后看全景、存明信片。无需打印。
 
 纸面材料按A4、实际大小100%、单面打印，图卡建议彩色。孩子可以指图、坐着做动作或观看，任何环节都能跳过、休息或提前结束。已有两套纸面PDF已核对排版；游戏均尚未实际家庭试玩。
 
@@ -80,6 +83,9 @@ node games/005-mulan-wardrobe/tools/test.cjs
 npm --prefix games/007-aurora-star-rush ci
 node games/007-aurora-star-rush/tools/build.cjs
 npm --prefix games/007-aurora-star-rush test
+npm --prefix games/008-bunny-ice-cream ci
+npm --prefix games/008-bunny-ice-cream run build
+npm --prefix games/008-bunny-ice-cream test
 python scripts/package_game.py 001-puppet-hospital
 python scripts/check_library.py
 ```
@@ -88,4 +94,4 @@ python scripts/check_library.py
 
 新增游戏见[新增游戏规范](docs/新增游戏规范.md)。古诗、生物核对资料和内置ImageGen生成提示词保留在每款游戏的`references/`目录中，插画为虚构人物。
 
-整理日期为 2026 年 12 月 17 日。
+整理日期为 2026 年 12 月 20 日。

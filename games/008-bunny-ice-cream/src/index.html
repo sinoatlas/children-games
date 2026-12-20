@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff3da"><title>兔兔冰激凌 · 星星的盐城甜品铺</title>
+<style>/*STYLES*/</style>
+</head>
+<body data-view="home">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+ <symbol id="star" viewBox="0 0 48 48"><path d="M20 6Q24 -1 28 6L33 15 43 17Q50 18 44 25L37 32 38 42Q38 48 31 44L24 40 14 44Q9 47 10 40L11 31 4 24Q-1 18 6 17L16 15Z" fill="currentColor" stroke="#994820" stroke-width="3"/><path d="M12 22L19 21 23 13" stroke="#fffbe0" stroke-width="3.5"/></symbol>
+ <symbol id="heart" viewBox="0 0 48 48"><path d="M24 43Q-3 26 4 12C9 2 19 4 24 12C30 3 40 3 44 13Q50 27 24 43Z" fill="currentColor" stroke="#8e4242" stroke-width="3"/><path d="M10 18Q10 13 15 12" stroke="#fff" stroke-width="4"/></symbol>
+ <symbol id="pin" viewBox="0 0 32 32"><path d="M16 30Q4 19 4 13A12 12 0 0 1 28 13Q28 19 16 30Z" fill="#fe8691"/><circle cx="16" cy="13" r="4.6" fill="#fffaeb"/></symbol>
+ <symbol id="play" viewBox="0 0 30 30"><path d="M7 5Q7 1 11 4L25 13Q28 15 25 17L11 26Q7 29 7 25Z" fill="currentColor"/></symbol>
+ <symbol id="pause" viewBox="0 0 30 30"><path d="M9 6V24M21 6V24" stroke-width="6"/></symbol>
+ <symbol id="sound" viewBox="0 0 32 32"><path d="M4 12H9L16 5V27L9 20H4Z" fill="#ffb660"/><path d="M21 11q5 5 0 10m4-14q10 9 0 18"/></symbol>
+ <symbol id="silent" viewBox="0 0 32 32"><path d="M4 12H9L16 5V27L9 20H4Z" fill="#d3b5a6"/><path d="M22 12l7 8m-7 0 7-8"/></symbol>
+ <symbol id="help" viewBox="0 0 32 32"><path d="M9 10C10 1 23 2 23 10Q23 14 19 16T16 21M16 27v.1" stroke-width="4"/></symbol>
+ <symbol id="close" viewBox="0 0 32 32"><path d="M7 7l18 18M25 7L7 25" stroke-width="4"/></symbol>
+ <symbol id="down" viewBox="0 0 32 32"><path d="M6 12l10 10 10-10" stroke-width="4"/></symbol>
+ <symbol id="cup" viewBox="0 0 36 36"><path d="M9 8H3q-1 12 10 11m14-11h6q1 12-10 11M18 23v6m-7 2h14"/><path d="M8 4h20q0 19-10 19T8 4Z" fill="#ffd253"/><path d="M14 8l1 7" stroke="#fff9ba"/></symbol>
+ <symbol id="save" viewBox="0 0 32 32"><path d="M16 4v16M9 14l7 7 7-7M4 21v6h24v-6" stroke-width="3.2"/></symbol>
+ <symbol id="house" viewBox="0 0 32 32"><path d="M2 15L16 3l14 12M6 13v15h7V18h6v10h7V13" stroke-width="3"/></symbol>
+ <symbol id="mail" viewBox="0 0 34 32"><rect x="2" y="6" width="30" height="21" rx="4" fill="#fff"/><path d="M3 8l14 11L31 8M4 25l9-9M30 25l-9-9"/><path d="M17 22Q9 15 14 13L17 14Q26 11 17 22" stroke="#d85e61" fill="#ff9395"/></symbol>
+</defs></svg>
+<main id="game">
+ <div id="back" aria-hidden="true"></div>
+ <div id="counter" aria-hidden="true"></div>
+ <div id="scene"><canvas id="world" aria-hidden="true"></canvas></div>
+ <div id="ui" hidden>
+  <section id="home" aria-label="星星的甜品铺">
+   <div id="brand">
+    <h1 aria-label="兔兔冰激凌"></h1>
+    <div class="ribbon"><span><i>✦</i> 星星的盐城甜品铺 <i>✦</i></span></div>
+   </div>
+   <button id="place" class="chip"><svg><use href="#pin"/></svg><span>盐城 · 盐镇水街</span><svg class="arrow"><use href="#down"/></svg></button>
+   <div id="startRow" class="row">
+    <button id="playEasy" class="btn big"><svg><use href="#play"/></svg>开始叠叠乐</button>
+    <button id="playHard" class="btn yellow"><svg><use href="#cup"/></svg>挑战模式</button>
+   </div>
+  </section>
+  <section id="playArea" hidden aria-label="游戏中">
+   <button id="drop" aria-label="放下兔兔"><span id="tip"></span></button>
+   <div id="tally" class="chip"><span id="layers"></span><span id="marks"></span></div>
+   <div id="where"></div>
+   <div id="toast" role="status"></div>
+  </section>
+  <section id="vista" hidden aria-label="兔兔塔全景">
+   <div id="summary" role="status"><strong id="total"></strong><span id="caption"></span></div>
+   <div id="finishRow" class="row"></div>
+  </section>
+  <div id="tools" class="row">
+   <button id="album" class="icon" aria-label="星星的明信片"><svg><use href="#mail"/></svg><em id="count">0</em></button>
+   <button id="soundBtn" class="icon" aria-label="关闭声音"><svg><use href="#sound"/></svg></button>
+   <button id="helpBtn" class="icon" aria-label="怎么玩"><svg><use href="#help"/></svg></button>
+   <button id="pauseBtn" class="icon" aria-label="暂停" hidden><svg><use href="#pause"/></svg></button>
+  </div>
+ </div>
+ <div id="loading"><span>星星的甜品铺正在开门…</span></div>
+ <dialog id="dialog" aria-labelledby="heading">
+   <header><h2 id="heading"></h2><button class="icon" id="closeBtn" aria-label="关闭"><svg><use href="#close"/></svg></button></header>
+   <div id="body"></div><div id="actions" class="row"></div>
+ </dialog>
+</main>
+<script>/*JS*/</script>
+</body></html>

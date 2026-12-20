@@ -77,7 +77,44 @@ def check_music_rush(game,meta):
             'Music game gears mismatch: '+gid)
     return pdf_pages(game,meta,meta.get('pdf_pages',{}))
 
+def check_bunny_stack(game,meta):
+    gid=meta['id']
+    stats=meta['web']
+    def raw(key):
+        return game_file(game,meta['files'][key]).read_bytes()
+    entry=raw('web_entry')
+    require(stats.get('offline') and b'<canvas' in entry and b'<script src=' not in entry
+            and b'const MEDIA=' in entry and b'data:font/woff;base64,' in entry,
+            'Invalid offline stacking game: '+gid)
+    require(hashlib.sha256(entry).hexdigest()==stats['entry_sha256'],'Stale HTML: '+gid)
+    manifest=json.loads(raw('manifest'))
+    require(hashlib.sha256(raw('rules')).hexdigest()==manifest['rules_sha256'],'Stale rules: '+gid)
+    assets=manifest['assets']
+    require([a['file'] for a in assets]==meta['assets'] and len(set(meta['assets']))==len(assets),
+            'Stacking game manifest mismatch: '+gid)
+    for asset in assets:
+        data=game_file(game,asset['file']).read_bytes()
+        require(hashlib.sha256(data).hexdigest()==asset['sha256'],'Stale asset: '+asset['file'])
+    rules=json.loads(raw('rules'))
+    places=rules['places']
+    require(rules['title']==meta['title'] and rules['goals']==stats['goals']==[6,8,12]
+            and len(rules['song'])==12 and all(re.fullmatch('[1-6-]{4}',bar) for bar in rules['song'])
+            and raw('music').startswith(b'RIFF')
+            and rules['lives']==stats['lives']==3 and len(places)==3
+            and rules['flavors']==stats['flavors'] and len(set(rules['flavors']))==6
+            and [s['name'] for s in places]==stats['places']
+            and all(len(s['set'])==len(rules['flavors']) and s['name'].encode() in entry for s in places)
+            and {i for s in places for i in s['set']}==set(range(6)),'Stacking game rules mismatch: '+gid)
+    media=json.JSONDecoder().raw_decode(entry.split(b'const MEDIA=',1)[1].decode())[0]
+    keys={f'bun{i}' for i in range(6)}|{f'{k}{i}' for k in ('wide','tall') for i in range(3)}
+    require(set(media)==keys|{'cone'} and list(media)==manifest['keys']
+            and all(media[k].startswith('data:image/webp;base64,') for k in keys)
+            and media['cone'].startswith('data:image/png;base64,'),'Missing embedded art: '+gid)
+    return pdf_pages(game,meta,meta.get('pdf_pages',{}))
+
 def check_web(game,meta):
+    if meta.get('web',{}).get('kind')=='bunny-stack':
+        return check_bunny_stack(game,meta)
     if meta.get('web',{}).get('kind')=='music-rush':
         return check_music_rush(game,meta)
     gid=meta['id']
