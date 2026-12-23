@@ -97,6 +97,22 @@
       "download": "downloads/008-bunny-ice-cream/兔兔冰激凌完整套装.zip",
       "entry": "games/008-bunny-ice-cream/兔兔冰激凌.html",
       "url": "https://youyoustar.cn/bunny/"
+    },
+    {
+      "id": "009-mulan-poem",
+      "title": "木兰辞·四市备马",
+      "version": "1.0.0",
+      "type": "web",
+      "audience": "3 岁起，家长可陪玩",
+      "duration": "每遍约 1 至 2 分钟，不限时",
+      "themes": [
+        "木兰辞",
+        "听诗接句",
+        "方位与马具"
+      ],
+      "path": "games/009-mulan-poem",
+      "download": "downloads/009-mulan-poem/木兰辞·四市备马完整套装.zip",
+      "entry": "games/009-mulan-poem/木兰辞·四市备马.html"
     }
   ]
 }

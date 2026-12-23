@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 92" width="240" height="184">
+<defs>
+<g id="cloud" stroke="#ffd597" stroke-width="1.7" fill="none" stroke-linecap="round">
+<path d="M-43 14H15Q34 14 33 2C31 -11 15 -7 17 2C18 6 24 6 25 2M15 -4C10 -23 -12 -17 -12 -7C-12 3 1 4 1 -3C1 -8 -4 -8 -5 -5M-10 -14C-24 -22 -34 -6 -26 1M-38 7H6M19 22H-23"/>
+</g></defs>
+<g opacity=".18"><use href="#cloud" x="60" y="25"/><use href="#cloud" x="0" y="71"/><use href="#cloud" x="120" y="71"/></g></svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="304" viewBox="0 0 210 152">
+<defs>
+<path id="w" d="M20 128L145 31Q174 11 191 37C211 71 173 119 155 100C141 82 173 61 189 92Q200 119 168 135"/>
+</defs>
+<g fill="none" stroke-linecap="round">
+<use href="#w" stroke="#57210d" stroke-width="11"/><use href="#w" stroke="#bc5629" stroke-width="6"/><use href="#w" stroke="#ffb643" stroke-width="3" stroke-dasharray="4 5"/>
+<path d="M16 131L82 80" stroke="#5f280f" stroke-width="22"/><path d="M16 131L82 80" stroke="#cd3326" stroke-width="15"/><path d="M16 131L82 80" stroke="#ffa835" stroke-width="15" stroke-dasharray="4 8"/>
+<path d="M8 122L24 140M74 71L90 89" stroke="#ffdf75" stroke-width="8"/><path d="M55 102Q46 123 58 137" stroke="#ae1511" stroke-width="5"/>
+</g><path d="M54 125L44 145 72 141Z" fill="#e82715"/><circle cx="54" cy="125" r="6" fill="#ffd456"/></svg>

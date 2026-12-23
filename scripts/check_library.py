@@ -112,7 +112,41 @@ def check_bunny_stack(game,meta):
             and media['cone'].startswith('data:image/png;base64,'),'Missing embedded art: '+gid)
     return pdf_pages(game,meta,meta.get('pdf_pages',{}))
 
+def check_poem_quest(game,meta):
+    gid=meta['id']
+    stats=meta['web']
+    def raw(key):
+        return game_file(game,meta['files'][key]).read_bytes()
+    entry=raw('web_entry')
+    require(stats.get('offline') and b'<canvas' in entry and b'<script src=' not in entry
+            and b'data:font/woff;base64,' in entry and b'const MEDIA=' in entry
+            and hashlib.sha256(entry).hexdigest()==stats['entry_sha256'],'Stale poem game: '+gid)
+    rules=json.loads(raw('rules'))
+    cues=json.loads(raw('voice'))
+    manifest=json.loads(raw('manifest'))
+    require([a['file'] for a in manifest['assets']]==meta['assets'] and
+            len(meta['assets'])==len(set(meta['assets'])),'Poem assets mismatch: '+gid)
+    for item in manifest['assets']:
+        require(hashlib.sha256(game_file(game,item['file']).read_bytes()).hexdigest()==item['sha256'],
+                'Stale asset: '+item['file'])
+    for file,digest in manifest['sources'].items():
+        require(hashlib.sha256(game_file(game,file).read_text(encoding='utf8').encode()).hexdigest()==digest,
+                'Rebuild poem game after changing '+file)
+    media=json.JSONDecoder().raw_decode(entry.split(b'const MEDIA=',1)[1].decode())[0]
+    require(list(media)==manifest['keys'] and stats['modes']==len(rules['modes'])==3 and
+            stats['horses']==len(rules['horses'])==2 and rules['title']==meta['title'] and
+            stats['verses']==len(rules['markets'])==len(rules['goods'])==4,'Poem metadata mismatch: '+gid)
+    for i,(market,goods) in enumerate(zip(rules['markets'],rules['goods'])):
+        line=market+'买'+goods
+        require(cues['p'+str(i)]==line+'。' and cues['q'+str(i)]==line[:3]+'……' and
+                line.encode() in entry and rules['assets'][i] in media,'Poem cue mismatch: '+line)
+    require(all(media.get(k,'').startswith('data:audio/mpeg;base64,') and
+                'assets/voice/'+k+'.mp3' in meta['assets'] for k in cues),'Missing narration: '+gid)
+    return pdf_pages(game,meta,meta.get('pdf_pages',{}))
+
 def check_web(game,meta):
+    if meta.get('web',{}).get('kind')=='poem-quest':
+        return check_poem_quest(game,meta)
     if meta.get('web',{}).get('kind')=='bunny-stack':
         return check_bunny_stack(game,meta)
     if meta.get('web',{}).get('kind')=='music-rush':

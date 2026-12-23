@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="608" height="548" viewBox="0 0 304 274">
+<defs>
+<linearGradient id="strap" x2="0" y2="1"><stop stop-color="#fa5131"/><stop offset="1" stop-color="#941d13"/></linearGradient>
+<path id="band" d="M17 100Q55 111 63 178M54 150L167 99L140 12M167 99Q159 140 108 169M140 12Q97 4 51 58"/>
+<path id="rope" d="M54 150C132 256 258 244 286 196"/>
+</defs>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<use href="#rope" stroke="#541c11" stroke-width="13"/><use href="#rope" stroke="#db3615" stroke-width="8"/><use href="#rope" stroke="#ffba4a" stroke-dasharray="3 8" stroke-width="4"/>
+<use href="#band" stroke="#521e18" stroke-width="18"/><use href="#band" stroke="#ffbe4a" stroke-width="13"/><use href="#band" stroke="url(#strap)" stroke-width="8"/>
+<circle cx="55" cy="150" r="13" stroke="#853800" stroke-width="10"/><circle cx="55" cy="150" r="13" stroke="#ffcf53" stroke-width="6"/>
+<circle cx="167" cy="99" r="19" stroke="#7d3510" fill="#ffe982" stroke-width="4"/><circle cx="167" cy="99" r="12" fill="#16897c"/><circle cx="164" cy="95" r="4" fill="white"/>
+<path d="M166 119L166 137" stroke="#a61b1d" stroke-width="5"/><path d="M166 129Q151 140 155 169Q170 174 183 166Q179 137 166 129" fill="url(#strap)"/><circle cx="166" cy="130" r="6" fill="#ffdf52"/>
+</g></svg>
