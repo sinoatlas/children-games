@@ -69,3 +69,18 @@ export function theme(){
    const t=i*.255;tone(v,1,.047,t);tone(v*2,.6,.013,t+.009);if(i%3===0)tone(v/2,1.3,.036,t)
  })
 }
+
+export function drum(gain=.17){
+ tone(138,.39,gain,0,46,'sine');tone(268,.13,gain*.29,0,66,'triangle')
+}
+export function river(){
+ if(!enabled||!ctx)return
+ const a=ctx.createBuffer(1,ctx.sampleRate*1.25,ctx.sampleRate),arr=a.getChannelData(0)
+ let prev=0
+ for(let i=0;i<arr.length;i++){
+  prev=prev*.83+Math.random()*.18-.09
+  arr[i]=prev*Math.sin(i/arr.length*Math.PI)*.55
+ }
+ const src=ctx.createBufferSource();src.buffer=a;src.connect(ctx.destination);src.start()
+ tone(480,.27,.044,0,910);tone(715,.24,.04,.18,1180)
+}

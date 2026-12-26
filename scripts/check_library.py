@@ -144,7 +144,55 @@ def check_poem_quest(game,meta):
                 'assets/voice/'+k+'.mp3' in meta['assets'] for k in cues),'Missing narration: '+gid)
     return pdf_pages(game,meta,meta.get('pdf_pages',{}))
 
+def check_poem_journey(game,meta):
+    """Validate the eight story chapters and both standalone files."""
+    import base64
+    gid=meta['id']
+    stats=meta['web']
+    def raw(key):
+        return game_file(game,meta['files'][key]).read_bytes()
+    entry=raw('web_entry')
+    require(stats.get('offline') and b'<canvas' in entry and b'<script src=' not in entry
+            and b'data:font/woff;base64,' in entry and b'const MEDIA=' in entry
+            and hashlib.sha256(entry).hexdigest()==stats['entry_sha256'],'Rebuild full poem: '+gid)
+    require(hashlib.sha256(raw('legacy')).hexdigest()==stats['legacy_sha256'],'Original game changed: '+gid)
+    manifest=json.loads(raw('manifest'))
+    require([a['file'] for a in manifest['assets']]==meta['assets'] and
+            len(meta['assets'])==len(set(meta['assets'])),'Poem assets mismatch: '+gid)
+    for item in manifest['assets']:
+        require(hashlib.sha256(game_file(game,item['file']).read_bytes()).hexdigest()==item['sha256'],
+                'Stale asset: '+item['file'])
+    for file,digest in manifest['sources'].items():
+        require(hashlib.sha256(game_file(game,file).read_text(encoding='utf8').encode()).hexdigest()==digest,
+                'Rebuild poem game after changing '+file)
+    chapters=json.loads(raw('chapters'))
+    reading=json.loads(raw('reading'))
+    media=json.JSONDecoder().raw_decode(entry.split(b'const MEDIA=',1)[1].decode())[0]
+    require(list(media)==manifest['keys'] and len(chapters)==stats['chapters']==8 and
+            all(len(c['tasks'])==2 and c['bg'] in media for c in chapters),'Poem chapters mismatch')
+    lines=[key for chapter in chapters for key in chapter['lines']]
+    tasks=[t['id'] for c in chapters for t in c['tasks']]
+    poem=''.join(reading[l] for l in lines)
+    require(lines==[f'line{i:02d}' for i in range(33)] and len(lines)==stats['verses'] and
+            hashlib.sha256(poem.encode()).hexdigest()==stats['poem_sha256'],'Poem text mismatch')
+    require(len(tasks)==len(set(tasks))==stats['activities']==16 and
+            all(t+'Hint' in reading for t in tasks) and all(0<=t['line']<len(c['lines']) for c in chapters for t in c['tasks']),
+            'Activity list mismatch')
+    require(json.JSONDecoder().raw_decode(entry.split(b'const CHAPTERS=',1)[1].decode())[0]==chapters,
+            'Stale chapter data')
+    for folder,cues in [('reading',reading),('voice',json.loads(raw('voice')))]:
+        for key,cue in cues.items():
+            src='assets/'+folder+'/'+key+'.mp3'
+            require(src in meta['assets'] and cue.encode() in entry and
+                    media.get(key,'').startswith('data:audio/mpeg;base64,') and
+                    base64.b64decode(media[key].split(',',1)[1])==game_file(game,src).read_bytes(),
+                    'Missing poem audio: '+key)
+    return pdf_pages(game,meta,meta.get('pdf_pages',{}))
+
+
 def check_web(game,meta):
+    if meta.get('web',{}).get('kind')=='poem-journey':
+        return check_poem_journey(game,meta)
     if meta.get('web',{}).get('kind')=='poem-quest':
         return check_poem_quest(game,meta)
     if meta.get('web',{}).get('kind')=='bunny-stack':

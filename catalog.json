@@ -100,19 +100,19 @@
     },
     {
       "id": "009-mulan-poem",
-      "title": "木兰辞·四市备马",
-      "version": "1.0.0",
+      "title": "木兰辞·替父从军",
+      "version": "2.0.0",
       "type": "web",
       "audience": "3 岁起，家长可陪玩",
-      "duration": "每遍约 1 至 2 分钟，不限时",
+      "duration": "八幕约 8 至 12 分钟，随时可停",
       "themes": [
-        "木兰辞",
-        "听诗接句",
-        "方位与马具"
+        "木兰辞全诗",
+        "八幕互动故事",
+        "听诗与跟读"
       ],
       "path": "games/009-mulan-poem",
-      "download": "downloads/009-mulan-poem/木兰辞·四市备马完整套装.zip",
-      "entry": "games/009-mulan-poem/木兰辞·四市备马.html"
+      "download": "downloads/009-mulan-poem/木兰辞·替父从军完整套装.zip",
+      "entry": "games/009-mulan-poem/木兰辞·替父从军.html"
     }
   ]
 }

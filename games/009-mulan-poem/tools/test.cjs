@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'),{pathToFileURL}=require('node:url')
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const meta=require('../game.json')
-const entry=pathToFileURL(meta.files.web_entry).href
+const entry=pathToFileURL(meta.files.legacy||meta.files.web_entry).href
 const edge='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const errors=[]
 async function test(browser,mobile){

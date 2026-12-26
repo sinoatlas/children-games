@@ -1,11 +1,11 @@
 {
   "name": "mulan-poem",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node tools/build.cjs",
-    "test": "node tools/test.cjs"
+    "build": "node tools/book.cjs",
+    "test": "node tools/play.cjs"
   },
   "dependencies": {
     "phaser": "3.90.0"

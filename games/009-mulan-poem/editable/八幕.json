@@ -1,0 +1,187 @@
+[
+  {
+    "name": "织机声声",
+    "bg": "house",
+    "lines": [
+      "line00",
+      "line01",
+      "line02",
+      "line03",
+      "line04",
+      "line05",
+      "line06",
+      "line07"
+    ],
+    "tasks": [
+      {
+        "id": "loom",
+        "title": "穿梭织锦",
+        "line": 0
+      },
+      {
+        "id": "orders",
+        "title": "展开军书",
+        "line": 4
+      }
+    ],
+    "ending": "木兰决定替阿爷出征。"
+  },
+  {
+    "name": "四市备马",
+    "bg": "market",
+    "lines": [
+      "line08",
+      "line09"
+    ],
+    "tasks": [
+      {
+        "id": "pick",
+        "title": "挑选骏马",
+        "line": 0
+      },
+      {
+        "id": "gear",
+        "title": "配齐马具",
+        "line": 1
+      }
+    ],
+    "ending": "小马备好了，该和爹娘道别了。"
+  },
+  {
+    "name": "暮宿黄河",
+    "bg": "river",
+    "lines": [
+      "line10",
+      "line11",
+      "line12",
+      "line13",
+      "line14",
+      "line15"
+    ],
+    "tasks": [
+      {
+        "id": "ride",
+        "title": "策马赶路",
+        "line": 0
+      },
+      {
+        "id": "row",
+        "title": "划船渡河",
+        "line": 3
+      }
+    ],
+    "ending": "远处传来马儿的叫声。"
+  },
+  {
+    "name": "万里关山",
+    "bg": "snow",
+    "lines": [
+      "line16",
+      "line17",
+      "line18"
+    ],
+    "tasks": [
+      {
+        "id": "light",
+        "title": "点亮烽火",
+        "line": 1
+      },
+      {
+        "id": "beat",
+        "title": "四季战鼓",
+        "line": 2
+      }
+    ],
+    "ending": "好多年过去了，木兰终于踏上归途。"
+  },
+  {
+    "name": "明堂辞官",
+    "bg": "court",
+    "lines": [
+      "line19",
+      "line20",
+      "line21",
+      "line22"
+    ],
+    "tasks": [
+      {
+        "id": "stamp",
+        "title": "盖上功印",
+        "line": 1
+      },
+      {
+        "id": "wish",
+        "title": "选出心愿",
+        "line": 2
+      }
+    ],
+    "ending": "木兰想要一匹快马，早些见到家人。"
+  },
+  {
+    "name": "家人相迎",
+    "bg": "yard",
+    "lines": [
+      "line23",
+      "line24",
+      "line25"
+    ],
+    "tasks": [
+      {
+        "id": "door",
+        "title": "敲开家门",
+        "line": 0
+      },
+      {
+        "id": "meal",
+        "title": "团圆宴",
+        "line": 2
+      }
+    ],
+    "ending": "阿爷、阿娘、阿姊和小弟都来啦！"
+  },
+  {
+    "name": "对镜花黄",
+    "bg": "room",
+    "lines": [
+      "line26",
+      "line27",
+      "line28",
+      "line29",
+      "line30"
+    ],
+    "tasks": [
+      {
+        "id": "dress",
+        "title": "换回旧裳",
+        "line": 1
+      },
+      {
+        "id": "flower",
+        "title": "贴上花黄",
+        "line": 2
+      }
+    ],
+    "ending": "一路同行的伙伴，今天才认出女装的木兰。"
+  },
+  {
+    "name": "双兔傍地",
+    "bg": "meadow",
+    "lines": [
+      "line31",
+      "line32"
+    ],
+    "tasks": [
+      {
+        "id": "chase",
+        "title": "追踪铃铛兔",
+        "line": 0
+      },
+      {
+        "id": "hug",
+        "title": "抱兔回家",
+        "line": 1
+      }
+    ],
+    "ending": "木兰和两只小兔都回家了。"
+  }
+]

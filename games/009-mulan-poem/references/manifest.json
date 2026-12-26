@@ -17,6 +17,104 @@
     "shadow",
     "petal",
     "spark",
+    "lamp",
+    "pin",
+    "room",
+    "festival",
+    "meadow",
+    "bamboo",
+    "rose",
+    "jadeDress",
+    "river",
+    "snow",
+    "court",
+    "yard",
+    "father",
+    "mother",
+    "sister",
+    "brother",
+    "king",
+    "friend",
+    "loom",
+    "shuttle",
+    "orders",
+    "boat",
+    "drum",
+    "hat",
+    "meal",
+    "door",
+    "mirror",
+    "ride00",
+    "ride01",
+    "ride02",
+    "ride10",
+    "ride11",
+    "ride12",
+    "bunny00",
+    "bunny01",
+    "bunny02",
+    "bunny10",
+    "bunny11",
+    "bunny12",
+    "line00",
+    "line01",
+    "line02",
+    "line03",
+    "line04",
+    "line05",
+    "line06",
+    "line07",
+    "loomHint",
+    "ordersHint",
+    "line08",
+    "line09",
+    "pickHint",
+    "gearHint",
+    "line10",
+    "line11",
+    "line12",
+    "line13",
+    "line14",
+    "line15",
+    "rideHint",
+    "rowHint",
+    "line16",
+    "line17",
+    "line18",
+    "lightHint",
+    "beatHint",
+    "line19",
+    "line20",
+    "line21",
+    "line22",
+    "stampHint",
+    "wishHint",
+    "line23",
+    "line24",
+    "line25",
+    "doorHint",
+    "mealHint",
+    "line26",
+    "line27",
+    "line28",
+    "line29",
+    "line30",
+    "dressHint",
+    "flowerHint",
+    "line31",
+    "line32",
+    "chaseHint",
+    "hugHint",
+    "wrongHat",
+    "again",
+    "last",
+    "team",
+    "found",
+    "horses",
+    "march",
+    "riverSound",
+    "family",
+    "surprise",
     "start",
     "intro",
     "p0",
@@ -67,7 +165,209 @@
       555
     ]
   },
+  "atlases": {
+    "journey": {
+      "river": [
+        1,
+        1,
+        766,
+        510
+      ],
+      "snow": [
+        769,
+        1,
+        766,
+        510
+      ],
+      "court": [
+        1,
+        513,
+        766,
+        510
+      ],
+      "yard": [
+        769,
+        513,
+        766,
+        510
+      ]
+    },
+    "family": {
+      "father": [
+        100,
+        0,
+        350,
+        505
+      ],
+      "mother": [
+        550,
+        0,
+        440,
+        505
+      ],
+      "sister": [
+        1090,
+        0,
+        345,
+        505
+      ],
+      "brother": [
+        85,
+        515,
+        340,
+        509
+      ],
+      "king": [
+        558,
+        513,
+        424,
+        511
+      ],
+      "friend": [
+        1082,
+        511,
+        406,
+        513
+      ]
+    },
+    "props": {
+      "loom": [
+        0,
+        0,
+        416,
+        413
+      ],
+      "shuttle": [
+        422,
+        113,
+        406,
+        193
+      ],
+      "orders": [
+        831,
+        101,
+        423,
+        300
+      ],
+      "boat": [
+        0,
+        502,
+        422,
+        240
+      ],
+      "drum": [
+        428,
+        426,
+        387,
+        391
+      ],
+      "hat": [
+        821,
+        488,
+        433,
+        228
+      ],
+      "meal": [
+        0,
+        818,
+        408,
+        418
+      ],
+      "door": [
+        408,
+        826,
+        435,
+        421
+      ],
+      "mirror": [
+        860,
+        830,
+        394,
+        420
+      ]
+    },
+    "gallop": {
+      "ride00": [
+        0,
+        20,
+        451,
+        450
+      ],
+      "ride01": [
+        465,
+        20,
+        500,
+        450
+      ],
+      "ride02": [
+        980,
+        20,
+        556,
+        450
+      ],
+      "ride10": [
+        0,
+        532,
+        451,
+        450
+      ],
+      "ride11": [
+        465,
+        532,
+        500,
+        450
+      ],
+      "ride12": [
+        980,
+        532,
+        556,
+        450
+      ]
+    },
+    "leap": {
+      "bunny00": [
+        0,
+        5,
+        510,
+        499
+      ],
+      "bunny01": [
+        512,
+        5,
+        510,
+        499
+      ],
+      "bunny02": [
+        1024,
+        5,
+        510,
+        499
+      ],
+      "bunny10": [
+        0,
+        517,
+        510,
+        499
+      ],
+      "bunny11": [
+        512,
+        517,
+        510,
+        499
+      ],
+      "bunny12": [
+        1024,
+        517,
+        510,
+        499
+      ]
+    }
+  },
   "assets": [
+    {
+      "file": "assets/bamboo.png",
+      "sha256": "2763a5b5caeb38939350c172b14bf3468026284ac41c0681cd12d5e95eb2340b"
+    },
     {
       "file": "assets/bridle.svg",
       "sha256": "c918311a6269732f21c6681d74e335e5ecc13ab77e72950eed8903fdcda170b2"
@@ -75,6 +375,18 @@
     {
       "file": "assets/brocade.svg",
       "sha256": "f7c2504a96a3c4edb3b39f6c931123bc44dc41208ee3c687ba0346f7d61a438b"
+    },
+    {
+      "file": "assets/family.png",
+      "sha256": "52fcda08bc28232e3b52520686de62935ea13998e425fbdacb248121b82716c5"
+    },
+    {
+      "file": "assets/festival.png",
+      "sha256": "586e8bcdac0990c78411a321f441900ab6fa5c3166a8df058fe354d251bac3f3"
+    },
+    {
+      "file": "assets/gallop.png",
+      "sha256": "083ea48c56e6b7954cd3765a4f53b1041e319602691d0cf02b82b8ca61d8acaf"
     },
     {
       "file": "assets/garden.png",
@@ -97,6 +409,22 @@
       "sha256": "a0a30551b25d78e04aec78fabeec53343c8df4ff4e75565ebe03cacab6c1f3d4"
     },
     {
+      "file": "assets/jadeDress.png",
+      "sha256": "91c33bd6775b45a9d706d1f5e23aabcbb94eca50a08a0ebe152f7c5833f43703"
+    },
+    {
+      "file": "assets/journey.png",
+      "sha256": "dfa6818bb4f96a53be99464af3b6766000a3b0382bc0829969877d42bfa607f3"
+    },
+    {
+      "file": "assets/lamp.png",
+      "sha256": "d372b8997947436ecb1826cb086cd7e1a1b7b6c053365066a721339ddce001ed"
+    },
+    {
+      "file": "assets/leap.png",
+      "sha256": "092ddc75c8092e6f91dc33554cfbd2b47510ade86302f81579bd0ac1ea6e3586"
+    },
+    {
       "file": "assets/market-sprites.png",
       "sha256": "088d5398c731e85088e05f5671859786ad4e1a64d8a6a589314c6704d47dc001"
     },
@@ -105,8 +433,268 @@
       "sha256": "470d129a55364a5a1a51fd4c3af7d6389018fdf2979512551a4610fcfd2d73da"
     },
     {
+      "file": "assets/meadow.png",
+      "sha256": "b54acf38e8ea16fd395ac17ff3cf1c1f11397372968dd2a45fecdddc51277e23"
+    },
+    {
+      "file": "assets/pin.png",
+      "sha256": "83c5b4ffbf0d80fc3204ba3285417b5f6672efac8cdb814d756c5e8bbaf99666"
+    },
+    {
+      "file": "assets/poem.woff",
+      "sha256": "9a8625d212a814c000919ff7b4d5c865444054f903a30234048a790681e12c36"
+    },
+    {
+      "file": "assets/props.png",
+      "sha256": "b17642d1aa8e61f3f4e348ce2c993220dfbd798787eff9ebf3a55c5d45d46999"
+    },
+    {
+      "file": "assets/reading/again.mp3",
+      "sha256": "58a8db68c1806df430ea1aff6d86c5aeb39e36157891b9b435241264be9d452a"
+    },
+    {
+      "file": "assets/reading/beatHint.mp3",
+      "sha256": "50efe57ab5fcb119702e5eef8588e7d6a167e75912acef40b83a50178599bf89"
+    },
+    {
+      "file": "assets/reading/chaseHint.mp3",
+      "sha256": "2ff0da4f069865b3961eefe9a37abdd1ca08dfe48bf2d302787655e5410b6479"
+    },
+    {
+      "file": "assets/reading/doorHint.mp3",
+      "sha256": "0508f51ed80d330a5ea02b5cf632b9a2cbdd5f7babd8d167249ddf7dd03bce30"
+    },
+    {
+      "file": "assets/reading/dressHint.mp3",
+      "sha256": "4d34c2961dc7945b382d02a1c8191471e2678d6fc1a594bb63184c7d9e71720d"
+    },
+    {
+      "file": "assets/reading/family.mp3",
+      "sha256": "24908d29407887b961bec4b89e6b5b9ce2641d7cc41946d4ed565792f41749fe"
+    },
+    {
+      "file": "assets/reading/flowerHint.mp3",
+      "sha256": "8f8fc062ad460f0995f4fb8d207f9d3681708122f82b6229054b9f11b8f3f8e5"
+    },
+    {
+      "file": "assets/reading/found.mp3",
+      "sha256": "1da84aa9699dbce654b797eaff0b9c972f3c9ae36dd177a804628938085d8332"
+    },
+    {
+      "file": "assets/reading/gearHint.mp3",
+      "sha256": "86a28b1045e0ced9840b8d18a51d2cfc09438377626e32034a034bac097db70c"
+    },
+    {
+      "file": "assets/reading/horses.mp3",
+      "sha256": "8dc650aa58fbc9f5c92c4d6dc7bd4f4b22a317f7391253f4e04af95b6b36b1d3"
+    },
+    {
+      "file": "assets/reading/hugHint.mp3",
+      "sha256": "a1edcc8e59c891c54269d672211848c6f5238ef922903195e8067c02419688c2"
+    },
+    {
+      "file": "assets/reading/last.mp3",
+      "sha256": "1ad739ce86ff26d3ad787db5ffccdc23d2d0818718a7de27df7ca877e86b663f"
+    },
+    {
+      "file": "assets/reading/lightHint.mp3",
+      "sha256": "e77708d48ad0bbe6024b7b25066eeacac6a38a5f856202639d41b5a9e2dd8b36"
+    },
+    {
+      "file": "assets/reading/line00.mp3",
+      "sha256": "828f022fe10444ae9d2a6d6d148f279bff41af499bf3bde80c895beeecb4c3a0"
+    },
+    {
+      "file": "assets/reading/line01.mp3",
+      "sha256": "50f5bc1863920c2b0181d444db667b60c0fd44c47cc9884552404af1152dc922"
+    },
+    {
+      "file": "assets/reading/line02.mp3",
+      "sha256": "2f451b3217d417e672fef3e469875ba9d3419c0bb518b23c0ed748a65fd3c0f6"
+    },
+    {
+      "file": "assets/reading/line03.mp3",
+      "sha256": "c24e74797fc796476505d726d4a026eac2c5df95ce6db3f47de6ade81b0f47f3"
+    },
+    {
+      "file": "assets/reading/line04.mp3",
+      "sha256": "8365189fefa6133369ee8a7c6923089291443d114885e41e2753240b1853a0b3"
+    },
+    {
+      "file": "assets/reading/line05.mp3",
+      "sha256": "8f186f7ab9c1677b8850169692179a17beb9dc59f67139720ff18c4cfa653528"
+    },
+    {
+      "file": "assets/reading/line06.mp3",
+      "sha256": "45642f3225185f4da50ffa15a8250cb3c466f0c278a029805370e82fa6243340"
+    },
+    {
+      "file": "assets/reading/line07.mp3",
+      "sha256": "8550003145002387bffd679ac502861f92fa3d8123fec1aa80dfaa4891d6b137"
+    },
+    {
+      "file": "assets/reading/line08.mp3",
+      "sha256": "2018e3257026f86bdd83fdacf409b1470dc815c77165e20d5e2aa0f53c44a601"
+    },
+    {
+      "file": "assets/reading/line09.mp3",
+      "sha256": "9e5b001dc879b8e605107b3045cd107e5a2b87f14ee074cf8d5345183ec54384"
+    },
+    {
+      "file": "assets/reading/line10.mp3",
+      "sha256": "cb1c14162b85b3d8dab12452ca5a67e690beda438c052ad29e3cae80186bb965"
+    },
+    {
+      "file": "assets/reading/line11.mp3",
+      "sha256": "42a4f822dc01cb3a7d31d497adb97fd5343be462027a7779a729a60dece9902c"
+    },
+    {
+      "file": "assets/reading/line12.mp3",
+      "sha256": "5515de3f119c376389451a44392213176ad5772025d6dd455a736bcc8ad9488d"
+    },
+    {
+      "file": "assets/reading/line13.mp3",
+      "sha256": "871440267c569ab1bbc4c86424d62e847c3f9fc65ce53453d85d1bcfffff0cbb"
+    },
+    {
+      "file": "assets/reading/line14.mp3",
+      "sha256": "42a4f822dc01cb3a7d31d497adb97fd5343be462027a7779a729a60dece9902c"
+    },
+    {
+      "file": "assets/reading/line15.mp3",
+      "sha256": "a580456bab1648456051d6968e51bcff2795505fdc52bd01a94f6eb9242736eb"
+    },
+    {
+      "file": "assets/reading/line16.mp3",
+      "sha256": "2b64d35d433a3beff2f066cdc6f3118cb8edf18b66a497259be07063cf7ee6b5"
+    },
+    {
+      "file": "assets/reading/line17.mp3",
+      "sha256": "c1879fa8ed698e30c01120f130e1b1aae7d528b834e5cd551acea0ff6af05230"
+    },
+    {
+      "file": "assets/reading/line18.mp3",
+      "sha256": "6739ab0e6290e97b3c9dfefc5898a4961fbef584ecbd61ce4f7b25c5606d7cb0"
+    },
+    {
+      "file": "assets/reading/line19.mp3",
+      "sha256": "0fa9ce46bbf10975d706f259c94ab6cceba5c687ad020c387bd820c507fb667c"
+    },
+    {
+      "file": "assets/reading/line20.mp3",
+      "sha256": "ace0e583f8fdd5df5610805ffbe72771e89592c3cddbf68ebda0d78d79a00c76"
+    },
+    {
+      "file": "assets/reading/line21.mp3",
+      "sha256": "928eff5a40c003eb53c82841ef5661696702f75c3a4f110892b0cf470155f962"
+    },
+    {
+      "file": "assets/reading/line22.mp3",
+      "sha256": "08ca804845179178dcfc7b6573f4733bdf939762101c19c21578dfe3ac6fee6b"
+    },
+    {
+      "file": "assets/reading/line23.mp3",
+      "sha256": "d4a6cd2a4a15673ab827e1d77443977e740b6921f1d27013ead8e3011000ac54"
+    },
+    {
+      "file": "assets/reading/line24.mp3",
+      "sha256": "bf60af16298ec85f057bd5ce46d9e1a93ebb8eac701620f32f5d9f6def27f2bd"
+    },
+    {
+      "file": "assets/reading/line25.mp3",
+      "sha256": "78b717f830d007a84715d563e280de1260303211c5318bb1adfe9db59d16bd6f"
+    },
+    {
+      "file": "assets/reading/line26.mp3",
+      "sha256": "e17a7ff91b49971e61696c00271921e1c4fbce12c8290886c8aa911b02a7abd9"
+    },
+    {
+      "file": "assets/reading/line27.mp3",
+      "sha256": "87898c11557346e1c6d25c6617b5b0ef74d38c4af42aab69bb787408cc48d4cd"
+    },
+    {
+      "file": "assets/reading/line28.mp3",
+      "sha256": "cbc54b189396ef98e4b068aab12634b9720f6f124c65a4d2d28358372b1605ec"
+    },
+    {
+      "file": "assets/reading/line29.mp3",
+      "sha256": "28e5fc572514d8b565217704dc88fa715235a5570c7f2ae03a64a1e115772877"
+    },
+    {
+      "file": "assets/reading/line30.mp3",
+      "sha256": "5fb075e7ffa4111ffff2e470e0b21e68b2434b541af412fd5a37be0faaffeda1"
+    },
+    {
+      "file": "assets/reading/line31.mp3",
+      "sha256": "29d759043c7a15921d295c4fc5f475f1c17a3c0400119074324e6d9f2c1727f8"
+    },
+    {
+      "file": "assets/reading/line32.mp3",
+      "sha256": "98311a6183c16f8b210440b3c6c36738c6bad653219256f76b46f08d3b9a9473"
+    },
+    {
+      "file": "assets/reading/loomHint.mp3",
+      "sha256": "74de346bb15cc44a076149b2d4eea2180ea65204c355bbc14f77b3277098e20a"
+    },
+    {
+      "file": "assets/reading/march.mp3",
+      "sha256": "183789911ccef6c1c454a269d0afb0051cad1f409732e4a2a0fc902d1621bc0a"
+    },
+    {
+      "file": "assets/reading/mealHint.mp3",
+      "sha256": "d61efd0b0bf5b86d9e7f74b12a428b2bae7d44f6cab953153f9255a9f04fe883"
+    },
+    {
+      "file": "assets/reading/ordersHint.mp3",
+      "sha256": "27b0d779b5ea146cf563b7bde051698418a248335b8f583edbebba5a2e00a48c"
+    },
+    {
+      "file": "assets/reading/pickHint.mp3",
+      "sha256": "446fad9448d82bdc887f67b05ba2c2241eb9de469f88234cc4c51f3aa907723a"
+    },
+    {
+      "file": "assets/reading/rideHint.mp3",
+      "sha256": "77e470943ef8198c5b52677b2dd3a9c97e6f578c755dc317e5b3fa79d7742023"
+    },
+    {
+      "file": "assets/reading/riverSound.mp3",
+      "sha256": "a4fd3f1a5bc27cac697ac29d58f3c4ad0e4a79790150b8430b725936904e30ac"
+    },
+    {
+      "file": "assets/reading/rowHint.mp3",
+      "sha256": "2351a6022f70519baf238e5f1f7ffea3d9d990eca8b9cc0079fcb7b607cfeb93"
+    },
+    {
+      "file": "assets/reading/stampHint.mp3",
+      "sha256": "c3981e2d11f264c5b0cc71334c69ed1b1a6cb6e55f8ae69dcb6fb61c24974402"
+    },
+    {
+      "file": "assets/reading/surprise.mp3",
+      "sha256": "83dfddc66aad58cd29597a9cd814c0fac466b29f59e356aa5a07897cb8114066"
+    },
+    {
+      "file": "assets/reading/team.mp3",
+      "sha256": "8f3f5dd76054d459c3e36da450a57cec11e20f6d670ea57f86644d8186a0c0f7"
+    },
+    {
+      "file": "assets/reading/wishHint.mp3",
+      "sha256": "4b284b615421c1f2909dc353189fe83a556d494d86ff08e208ed3fbae400b101"
+    },
+    {
+      "file": "assets/reading/wrongHat.mp3",
+      "sha256": "1ee312e17cea8775cdb4790118a7eff87a542d454157241711218de27a20a1b6"
+    },
+    {
       "file": "assets/ridge.png",
       "sha256": "c3c2f01c03b434b360805fe335f43336e9792b9c77f5d1ecdcae86044c6f1902"
+    },
+    {
+      "file": "assets/room.png",
+      "sha256": "d769bde7fb4a688fd3e357b9e24c730caffcb44770f05b7bfcefa4f591a7ac92"
+    },
+    {
+      "file": "assets/rose.png",
+      "sha256": "784a5df197c88b9e97941cceeb1d209d1e31f31e97245d45fb2b93a7438452b1"
     },
     {
       "file": "assets/saddle.svg",
@@ -215,13 +803,21 @@
   ],
   "sources": {
     "src/app.js": "2d1ab174892a9f14e4fecddc11f48ad9ad9d5e01050f4b1380f3fbee19302e03",
-    "src/audio.js": "e8f0ceec03cb89222210b41f8ca167e18c62a063f1987e6691ddde9f638f5f67",
+    "src/audio.js": "ad20741e36d36e4f590476f71ca9d55bf017e75933d8dbd9b99b29a05cd7e656",
+    "src/full.css": "daab05989bbd3219f587d526b3f40f866aeaa001f99ee0eb8600c6076d8f190b",
+    "src/full.html": "2c0ca1dc1f3a1eb0bc93e91afcbaea66940d985d29651174b0f19be36c3af925",
     "src/index.html": "9d7cd4f75aab58d43a7634267e3bfc113d024a9340244b560f22f2135ce6313d",
+    "src/journey.js": "e1c588ce9515b5c5106f760abd1a61722073c50a8133238ca782b36009543e52",
+    "src/land.js": "cce8e533b871f5e0983c6e6475ede059b7dfc58382ce0ba383fea665ecfe4435",
+    "src/objects.js": "5cd8cbac7ac2b53b5300d1aea6370289a706d73f8e6b8667bf8d7f685efe8fb1",
+    "src/path.js": "0a8efb9903fa7cb66a221cc480e80b42fbd7ddf999ce075b1cfd23ab6f554dd7",
     "src/state.js": "0f1d77e9f5545b164f269cb5b849390334292d7ebb4540f7edc73168db5aeed2",
     "src/style.css": "3265c37d56d8464f6110eadcce75121822dd6eba88cf8eb90557ce3a09a5f076",
     "src/world.js": "cf4a1c04097d3d6e0145981c424c0ecacf40a6b836a0ffaa7222d0f79f103b09",
     "editable/rules.json": "abeed6088a002c3e2da53bf818f6a88d184ccda3fcd35a2dba25d06361049dbc",
     "editable/旁白.json": "4ad6e7cb4831bc769a81c669881b585b0fa5d5c5efee15d57afa96c9a2e034b7",
-    "tools/build.cjs": "abcecd88eefdac21fb81ab033bac1b5cc6dcb522156dddeebd48d8e7e0a57aac"
+    "editable/八幕.json": "2b7757b2de1847dc13a620a7715fffbac294f0fbeb5af69dfec8f2967277c0c6",
+    "editable/全篇朗读.json": "0f3df44d822fdc175f9fddc1f9801bd83d083f1064c6ea89d790baf0dcf91e88",
+    "tools/book.cjs": "9a95f3897780b1c586a5ce1a7e0d4065eac69cdece25e0aa56e6f27d50a12643"
   }
 }

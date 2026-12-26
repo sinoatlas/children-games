@@ -12,7 +12,7 @@
 | [花木兰的锦绣衣橱](games/005-mulan-wardrobe/README.md) | 3岁起，家长可陪玩 | [在线玩](https://youyoustar.cn/mulan/) · [离线 HTML](games/005-mulan-wardrobe/花木兰的锦绣衣橱.html?raw=true) · 101 项搭配 · 6 张花笺 · 无需打印 | [ZIP](downloads/005-mulan-wardrobe/花木兰的锦绣衣橱完整套装.zip?raw=true) |
 | [极光追星曲](games/007-aurora-star-rush/README.md) | 3 岁起，家长可陪玩 | [在线玩](https://youyoustar.cn/star/) · [离线 HTML](games/007-aurora-star-rush/极光追星曲.html?raw=true) · 4 位角色 × 4 种座驾 · 三档变速 · 60 秒挑战 · 无需打印 | [ZIP](downloads/007-aurora-star-rush/极光追星曲完整套装.zip?raw=true) |
 | [兔兔冰激凌](games/008-bunny-ice-cream/README.md) | 3 岁起，家长可陪玩 | [在线玩](https://youyoustar.cn/bunny/) · [离线 HTML](games/008-bunny-ice-cream/兔兔冰激凌.html?raw=true) · 6 只兔兔 · 3 幅盐城风景 · 星星的明信片 · 无需打印 | [ZIP](downloads/008-bunny-ice-cream/兔兔冰激凌完整套装.zip?raw=true) |
-| [木兰辞·四市备马](games/009-mulan-poem/README.md) | 3 岁起，家长可陪玩 | [离线 HTML](games/009-mulan-poem/木兰辞·四市备马.html?raw=true) · 听诗、接句、备马 · 无需打印 | [ZIP](downloads/009-mulan-poem/木兰辞·四市备马完整套装.zip?raw=true) |
+| [木兰辞·替父从军](games/009-mulan-poem/README.md) | 3 岁起，家长可陪玩 | [离线 HTML](games/009-mulan-poem/木兰辞·替父从军.html?raw=true) · 八幕十六种玩法 · 全诗跟读 | [ZIP](downloads/009-mulan-poem/木兰辞·替父从军完整套装.zip?raw=true) |
 
 点击游戏名称查看玩法与开始步骤。纸面游戏下载ZIP后打开其中的“开始这里”，直接使用PDF；网页游戏可下载单文件 HTML 离线打开，完整套装另含源码与家长说明。
 
@@ -29,7 +29,7 @@ children-games/
 │   ├── 005-mulan-wardrobe/    花木兰的锦绣衣橱（网页）
 │   ├── 007-aurora-star-rush/  极光追星曲（网页）
 │   ├── 008-bunny-ice-cream/   兔兔冰激凌（网页）
-│   ├── 009-mulan-poem/        木兰辞·四市备马（网页）
+│   ├── 009-mulan-poem/        木兰辞·替父从军（网页，含四市备马单关）
 │   └── 三位编号-游戏短名/     以后新增的游戏
 │       ├── README.md          这款游戏的玩法入口与首局打印页码
 │       ├── game.json          版本、对象、材料与生成配置
@@ -64,7 +64,7 @@ children-games/
 - **花木兰的锦绣衣橱 1.0.1**　[直接打开衣橱](https://youyoustar.cn/mulan/)，选裙装或骑装。也可以点「花笺」，和木兰一起找齐三样图案，收集花印。可离线玩，无需打印。
 - **极光追星曲 1.1.0**　[手机直接打开](https://youyoustar.cn/star/)或[扫码玩](games/007-aurora-star-rush/references/手机扫码玩.png)，点「选角色和座驾」，搭配好再出发。左右换道，上键加速，下键减速，60 秒计分不封顶。无需打印。
 - **兔兔冰激凌 1.1.0**　[手机直接打开](https://youyoustar.cn/bunny/)或[扫码玩](games/008-bunny-ice-cream/references/手机扫码玩.png)，点「开始叠叠乐」。对准金圈点一下，跟着《小星星》叠到 6、8、12 层。完成后看全景、存明信片。无需打印。
-- **木兰辞·四市备马 1.0.0**　[打开离线游戏](games/009-mulan-poem/木兰辞·四市备马.html?raw=true)，点「拆开军帖」，听木兰念诗，挑一匹小马，集齐马具后拍拍马背。左上角可切换接诗或听音。无需打印。
+- **木兰辞·替父从军 2.0.0**　[和木兰出发](games/009-mulan-poem/木兰辞·替父从军.html?raw=true)，从织机前玩到双兔并跑，每幕两个玩法。可选幕、跟读全诗、续玩。保留[原版四市备马](games/009-mulan-poem/木兰辞·四市备马.html?raw=true)。无需打印。
 
 纸面材料按A4、实际大小100%、单面打印，图卡建议彩色。孩子可以指图、坐着做动作或观看，任何环节都能跳过、休息或提前结束。已有两套纸面PDF已核对排版；游戏均尚未实际家庭试玩。
 
@@ -100,4 +100,4 @@ python scripts/check_library.py
 
 新增游戏见[新增游戏规范](docs/新增游戏规范.md)。古诗、生物核对资料和内置ImageGen生成提示词保留在每款游戏的`references/`目录中，插画为虚构人物。
 
-整理日期为 2026 年 12 月 23 日。
+整理日期为 2026 年 12 月 26 日。

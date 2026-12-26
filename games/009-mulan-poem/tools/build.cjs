@@ -5,6 +5,7 @@ const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 const entry=JSON.parse(read('game.json')),rules=JSON.parse(read(entry.files.rules)),cues=JSON.parse(read(entry.files.voice))
 const url=(mime,buf)=>'data:'+mime+';base64,'+buf.toString('base64')
 async function build(){
+ if(entry.web.kind!=='poem-quest')throw new Error('Legacy source. Use npm run build for the full story.')
  const media={}
  const add=async(id,img,q=88)=>media[id]=url('image/webp',await img.webp({quality:q,alphaQuality:94,effort:4}).toBuffer())
  for(const id of ['garden','market','house','ridge','girl','warrior','hare'])await add(id,sharp('assets/'+id+'.png'),id==='market'?92:89)
